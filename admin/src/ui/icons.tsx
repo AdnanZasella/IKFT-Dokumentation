@@ -23,7 +23,7 @@ function Icon({ size = 20, children }: { size?: number; children: ReactNode }) {
   );
 }
 
-export type IconName = "home" | "logout" | "warning" | "menu" | "close" | "mosque";
+export type IconName = "home" | "users" | "plus" | "logout" | "warning" | "menu" | "close" | "mosque";
 
 const PATHS: Record<IconName, ReactNode> = {
   home: (
@@ -33,6 +33,15 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M10 21v-6h4v6" />
     </>
   ),
+  users: (
+    <>
+      <circle cx="9" cy="7" r="4" />
+      <path d="M2 21a7 7 0 0 1 14 0" />
+      <path d="M16 3.5a4 4 0 0 1 0 7.5" />
+      <path d="M22 21a7 7 0 0 0-4-6.3" />
+    </>
+  ),
+  plus: <path d="M12 5v14M5 12h14" />,
   logout: (
     <>
       <path d="M14 4h5v16h-5" />

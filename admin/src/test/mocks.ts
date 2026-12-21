@@ -3,6 +3,7 @@ import { HttpResponse } from "msw";
 import { CSRF_COOKIE } from "../api/csrf";
 import type { paths } from "../api/schema";
 import type { AccountInfo, ProblemDetail } from "../api/types";
+import type { AuditEntry, MemberAdminListItem, MemberDetails } from "../members/memberApi";
 import type { CurrentAssignment } from "../overview/useCurrentAssignment";
 
 /**
@@ -21,6 +22,54 @@ export function accountInfo(overrides: Partial<AccountInfo> = {}): AccountInfo {
 /** Svaret på `GET /documenter-assignment/current`. Som standard är ingen utsedd. Typad efter kontraktet. */
 export function currentAssignment(overrides: Partial<CurrentAssignment> = {}): CurrentAssignment {
   return { assigned: false, ...overrides };
+}
+
+/** En rad i `GET /members` som Admin får den. Påhittad person. Typad efter kontraktet. */
+export function memberAdminItem(overrides: Partial<MemberAdminListItem> = {}): MemberAdminListItem {
+  return {
+    id: "11111111-1111-1111-1111-111111111111",
+    firstName: "Berit",
+    lastName: "Exempelsson",
+    birthDate: "1980-04-12",
+    ageGroup: "OLDER",
+    homeMunicipality: "Trollhättan",
+    status: "ACTIVE",
+    ...overrides,
+  };
+}
+
+/** Svaret på `GET /members/{id}`. Påhittad person. Typad efter kontraktet. */
+export function memberDetails(overrides: Partial<MemberDetails> = {}): MemberDetails {
+  return {
+    id: "11111111-1111-1111-1111-111111111111",
+    firstName: "Berit",
+    lastName: "Exempelsson",
+    birthDate: "1980-04-12",
+    ageGroup: "OLDER",
+    homeMunicipality: "Trollhättan",
+    address: null,
+    memberSince: "2020-01-15",
+    guardianConsent: false,
+    status: "ACTIVE",
+    roles: [],
+    fifsFees: [],
+    ...overrides,
+  };
+}
+
+/** En post i `GET /audit-log`. Typad efter kontraktet. */
+export function auditEntry(overrides: Partial<AuditEntry> = {}): AuditEntry {
+  return {
+    id: "22222222-2222-2222-2222-222222222222",
+    entityType: "MEMBER",
+    entityId: "11111111-1111-1111-1111-111111111111",
+    action: "CREATED",
+    createdAt: "2026-12-21T13:05:00Z",
+    accountRole: "ADMIN",
+    holderName: "Test Testsson",
+    changes: [],
+    ...overrides,
+  };
 }
 
 const TITLES: Record<number, string> = {

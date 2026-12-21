@@ -25,3 +25,26 @@ export function formatDate(isoDate: string, language: keyof typeof DATE_FORMATS 
   }
   return DATE_FORMATS[language].format(date);
 }
+
+const DATE_TIME_OPTIONS: Intl.DateTimeFormatOptions = {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "Europe/Stockholm",
+};
+
+const DATE_TIME_FORMATS = {
+  sv: new Intl.DateTimeFormat("sv-SE", DATE_TIME_OPTIONS),
+  ar: new Intl.DateTimeFormat("ar-u-nu-latn", DATE_TIME_OPTIONS),
+} as const;
+
+/**
+ * En tidpunkt ur API:et (ISO 8601 med tidszon) i svensk tid, till exempel "21 december 2026 kl. 14:05". Tiden visas alltid
+ * i Europe/Stockholm, oavsett datorns tidszon. Ett värde som inte går att tolka visas som det är.
+ */
+export function formatDateTime(isoDateTime: string, language: keyof typeof DATE_TIME_FORMATS = "sv"): string {
+  const date = new Date(isoDateTime);
+  return Number.isNaN(date.getTime()) ? isoDateTime : DATE_TIME_FORMATS[language].format(date);
+}

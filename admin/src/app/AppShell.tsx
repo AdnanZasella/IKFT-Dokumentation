@@ -68,7 +68,8 @@ export function AppShell() {
                   <li key={item.to}>
                     <NavLink
                       to={item.to}
-                      end
+                      // Översikt är aktiv bara på startsidan. Övriga sektioner är aktiva även på sina undersidor.
+                      end={item.to === "/"}
                       onClick={() => setMenuOpenOn(null)}
                       className={({ isActive }) =>
                         `flex min-h-11 items-center gap-3 rounded-[10px] px-3 text-[15px] ${

@@ -2,6 +2,9 @@ import type { RouteObject } from "react-router";
 
 import { ChangePasswordPage } from "../auth/ChangePasswordPage";
 import { LoginPage } from "../auth/LoginPage";
+import { MemberDetailPage } from "../members/MemberDetailPage";
+import { MemberFormPage } from "../members/MemberFormPage";
+import { MembersPage } from "../members/MembersPage";
 import { OverviewPage } from "../overview/OverviewPage";
 import { AppShell } from "./AppShell";
 import { Placeholder } from "./Placeholder";
@@ -27,9 +30,13 @@ export const routes: RouteObject[] = [
         element: <AppShell />,
         children: [
           { path: "/", element: <OverviewPage /> },
+          { path: "/members", element: <MembersPage /> },
           {
             element: <RequireRole roles={["ADMIN"]} />,
             children: [
+              { path: "/members/new", element: <MemberFormPage /> },
+              { path: "/members/:id", element: <MemberDetailPage /> },
+              { path: "/members/:id/edit", element: <MemberFormPage /> },
               { path: "/documenters", element: <Placeholder titleKey="nav.documenters" /> },
               { path: "/audit-log", element: <Placeholder titleKey="nav.auditLog" /> },
             ],

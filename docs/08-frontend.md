@@ -83,6 +83,19 @@ Admin-appen är ett verktyg: lugn och läsbar.
   `icons.tsx` (linjer i textens färg, dolda för skärmläsare). Mobilmenyn i skalet (#49) är en
   enkel utfällbar knapp (`aria-expanded`) och behöver inte Radix. Radix läggs till när första dialogen behövs.
 
+### Medlemmar (grenen `prototyp/design`)
+
+- **Listan** (`/members`, Admin och Dokumenterare) visar det som `GET /members` ger: namn, åldersgrupp och för Admin
+  hemkommun och status. Sökning och filter (åldersgrupp, status) görs i sidan. Roller och moskéavgift finns bara per
+  medlem i API:et och visas därför på medlemmens sida, inte som kolumner som i designförslaget.
+- **Åldersgrupperna** heter Yngre, Ungdom och Äldre. Gränserna är konfigurerbara i backenden och skrivs inte ut i appen.
+- **Medlemmens sida** (`/members/:id`, bara Admin) har uppgifter, föreningsroller (lägg till), moskéavgift via FIFS
+  (markera ett år som betalt), inaktivera i två steg, aktivera igen (`PUT` med status `ACTIVE`) och ändringsloggen.
+- **Ändringsloggen** visas per medlem, eftersom `GET /audit-log` kräver `entity` och `id`. Någon samlad sida för alla
+  ändringar finns inte förrän backenden har en sådan endpoint (görs på main).
+- **Formuläret** (`/members/new` och `/members/:id/edit`) tar bara födelsedatum, aldrig personnummer. Fel per fält
+  från backenden visas vid fältet.
+
 ### Språk (grenen `prototyp/design`)
 
 På main är admin-appen bara på svenska ([Flerspråkighet](02-hemsida.md#flerspråkighet-svenska-och-arabiska)). Prototypen

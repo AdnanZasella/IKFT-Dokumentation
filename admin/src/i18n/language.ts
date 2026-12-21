@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext } from "react";
 
 import type { Failure } from "../api/errors";
 import { waitAmount } from "../api/errors";
-import { formatDate } from "../ui/formatDate";
+import { formatDate, formatDateTime } from "../ui/formatDate";
 import { ar } from "./ar";
 import { type MessageKey, sv } from "./sv";
 
@@ -47,6 +47,12 @@ export function useT(): (key: MessageKey, params?: Record<string, string>) => st
 export function useFormatDate(): (isoDate: string) => string {
   const { language } = useLanguage();
   return useCallback((isoDate) => formatDate(isoDate, language), [language]);
+}
+
+/** En tidpunkt ur API:et i svensk tid, på valt språk. */
+export function useFormatDateTime(): (isoDateTime: string) => string {
+  const { language } = useLanguage();
+  return useCallback((isoDateTime) => formatDateTime(isoDateTime, language), [language]);
 }
 
 /** En väntetid som "om 15 minuter" eller "خلال 15 دقيقة". Språkets egna böjningar kommer från webbläsaren. */
