@@ -1,0 +1,109 @@
+---
+/**
+ * Veckans verksamhet på startsidan: en rad per verksamhet med veckodag, tid, namn, målgrupp och plats, som i en
+ * kursplan (docs/08-frontend.md). En lista i stället för en tabell, så att raderna kan brytas på mobil utan att sidan
+ * skrollar i sidled. Fredagen markeras, som i bönetiderna.
+ */
+import type { Activity } from "../data";
+import { type Language, t } from "../i18n";
+import { formatTimeRange, sortByWeek } from "../lib/activities";
+import { formatWeekday } from "../lib/dates";
+
+interface Props {
+  lang: Language;
+  activities: readonly Activity[];
+}
+
+const { lang, activities } = Astro.props;
+const sorted = sortByWeek(activities);
+---
+
+<ul class="schedule">
+  {
+    sorted.map((activity, index) => (
+      <li class:list={["item", { friday: activity.weekday === 5 }]}>
+        <span class="day">
+          {/* Veckodagen skrivs bara ut för dagens första verksamhet, men finns för skärmläsare på varje rad. */}
+          <span class:list={{ "visually-hidden": sorted[index - 1]?.weekday === activity.weekday }}>
+            {formatWeekday(activity.weekday, lang)}
+          </span>
+        </span>
+        <span class="time tabular">{formatTimeRange(activity)}</span>
+        <span class="name">{activity.name[lang]}</span>
+        <span class="meta">
+          <span>{t(lang, `audience.${activity.audience}`)}</span>
+          <span class="separator" aria-hidden="true">{" · "}</span>
+          <span>{activity.place[lang]}</span>
+        </span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .schedule {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--color-card-line);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    overflow: hidden;
+  }
+
+  /* Mobil: dag och tid på första raden, namnet under, målgrupp och plats sist. */
+  .item {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    grid-template-areas:
+      "day time"
+      "day name"
+      "day meta";
+    column-gap: 16px;
+    padding: 14px 20px;
+    border-block-end: 1px solid var(--color-row-line);
+  }
+
+  .item:last-child {
+    border-block-end: 0;
+  }
+
+  .friday {
+    background-color: var(--color-highlight);
+  }
+
+  .day {
+    grid-area: day;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .time {
+    grid-area: time;
+  }
+
+  .name {
+    grid-area: name;
+    font-weight: 600;
+  }
+
+  .meta {
+    grid-area: meta;
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+  }
+
+  /* Bred skärm: allt på en rad, som i designförslaget. */
+  @media (min-width: 48rem) {
+    .item {
+      grid-template-columns: 8rem 7.5rem minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas: "day time name meta";
+      align-items: center;
+      padding: 16px 24px;
+    }
+
+    .meta {
+      font-size: 1rem;
+    }
+  }
+</style>

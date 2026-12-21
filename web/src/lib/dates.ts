@@ -39,6 +39,26 @@ export function formatWeekdayShort(date: string, language: Language): string {
   return capitalize(text.replace(/\.$/, ""));
 }
 
+/** Veckodag, dag och månad: "Måndag 21 december" eller "الاثنين، 21 ديسمبر". */
+export function formatDayMonth(date: string, language: Language): string {
+  const text = new Intl.DateTimeFormat(intlLocale(language), {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  }).format(utcDate(date));
+  return capitalize(text);
+}
+
+/** Veckodagens namn för 1 (måndag) till 7 (söndag), som i verksamhetens schema: "Måndag" eller "الاثنين". */
+export function formatWeekday(weekday: number, language: Language): string {
+  // 2026-12-21 är en måndag.
+  const text = new Intl.DateTimeFormat(intlLocale(language), { weekday: "long", timeZone: "UTC" }).format(
+    new Date(Date.UTC(2026, 11, 20 + weekday)),
+  );
+  return capitalize(text);
+}
+
 /** Fredag: fredagsbönen. Fredagar markeras i månadstabellen. */
 export function isFriday(date: string): boolean {
   return utcDate(date).getUTCDay() === 5;

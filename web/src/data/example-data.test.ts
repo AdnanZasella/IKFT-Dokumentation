@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { nextDate, toMinutes } from "../lib/stockholm";
-import { getAllPrayerDays, getPrayerMonth, getPrayerMonths, type PrayerDay } from "./index";
+import { getActivities, getAllPrayerDays, getPrayerMonth, getPrayerMonths, type PrayerDay } from "./index";
 
 // Samma kontroller som importen av moskéns fil ska göra (docs/02-hemsida.md, Bönetider: import och visning).
 describe("exempelbönetiderna", () => {
@@ -33,6 +33,30 @@ describe("exempelbönetiderna", () => {
     const dhuhr = (date: string) => toMinutes(days.find((day) => day.date === date)?.dhuhr ?? "");
     expect(dhuhr("2027-03-28") - dhuhr("2027-03-27")).toBeGreaterThan(50);
     expect(dhuhr("2027-10-30") - dhuhr("2027-10-31")).toBeGreaterThan(50);
+  });
+});
+
+describe("exempelverksamheten", () => {
+  const activities = getActivities();
+
+  it("har unika id, veckodag 1–7 och giltiga tider där slutet kommer efter starten", () => {
+    expect(new Set(activities.map(({ id }) => id)).size).toBe(activities.length);
+    for (const { id, weekday, start, end } of activities) {
+      expect(weekday, id).toBeGreaterThanOrEqual(1);
+      expect(weekday, id).toBeLessThanOrEqual(7);
+      expect(start, id).toMatch(/^([01]\d|2[0-3]):[0-5]\d$/);
+      if (end !== null) {
+        expect(toMinutes(end), id).toBeGreaterThan(toMinutes(start));
+      }
+    }
+  });
+
+  it("har namn och plats på båda språken", () => {
+    for (const { id, name, place } of activities) {
+      for (const text of [name.sv, name.ar, place.sv, place.ar]) {
+        expect(text.trim(), id).not.toBe("");
+      }
+    }
   });
 });
 

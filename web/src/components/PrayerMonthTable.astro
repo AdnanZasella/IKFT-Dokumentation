@@ -131,6 +131,19 @@ const captionId = `caption-${month}`;
     border-block-end: 0;
   }
 
+  /* Mobil: tätare celler, så att fler av bönetiderna syns innan tabellen behöver skrollas i sidled. */
+  @media (max-width: 47.99rem) {
+    table {
+      min-width: 32rem;
+      font-size: 0.875rem;
+    }
+
+    thead th,
+    tbody :is(th, td) {
+      padding: 8px 8px;
+    }
+  }
+
   .sunrise {
     color: var(--color-muted);
   }

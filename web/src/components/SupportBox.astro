@@ -1,0 +1,63 @@
+---
+/**
+ * Rutan "Stöd moskén" på startsidan: kort text, Swish och Bankgiro och en länk till sidan Stöd moskén, där länken till
+ * FIFS finns. Swish och Bankgiro är platshållare tills föreningen har gett sina uppgifter (design/README.md).
+ */
+import { type Language, localizedPath, t } from "../i18n";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+---
+
+<section class="box on-dark" aria-labelledby="support-heading">
+  <h2 id="support-heading">{t(lang, "support.title")}</h2>
+  <p>{t(lang, "home.supportText")}</p>
+  <dl>
+    <dt>{t(lang, "support.swish")}</dt>
+    <dd>{t(lang, "support.swishNumber")}</dd>
+    <dt>{t(lang, "support.bankgiro")}</dt>
+    <dd>{t(lang, "support.bankgiroNumber")}</dd>
+  </dl>
+  <a class="button button--gold" href={localizedPath(lang, "/stod-mosken/")}>{t(lang, "home.supportLink")}</a>
+</section>
+
+<style>
+  .box {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 32px;
+    border-radius: var(--radius-card);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent-muted);
+  }
+
+  h2 {
+    font-size: 1.75rem;
+    color: var(--color-on-accent);
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 16px;
+    margin: 0;
+  }
+
+  dt {
+    color: var(--color-gold-light);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 700;
+    color: var(--color-on-accent);
+  }
+
+  .button {
+    align-self: flex-start;
+  }
+</style>

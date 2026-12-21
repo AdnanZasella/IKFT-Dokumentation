@@ -25,6 +25,30 @@ export const sv = {
   "home.eyebrow": "Välkommen till moskén i Trollhättan",
   "home.heading": "En plats för bön, kunskap och gemenskap",
   "home.lead": "Föreningen samlar barn, unga och vuxna till bön, studier och möten. Alla är välkomna.",
+  "home.weekHeading": "Veckans verksamhet",
+  "home.fullSchedule": "Hela schemat",
+  "home.supportText":
+    "Moskén drivs av gåvor och medlemsavgifter. Varje bidrag håller lokalen öppen för bön och undervisning.",
+  "home.supportLink": "Så stöder du moskén",
+  "home.memberText": "Som medlem är du med och bestämmer på årsmötet och stöttar föreningens verksamhet.",
+  "home.memberLink": "Så blir du medlem",
+
+  "prayerToday.heading": "Bönetider i dag",
+  "prayerToday.next": "Nästa bön: {prayer}",
+  "prayerToday.missing": "Det finns inga exempeltider för i dag.",
+  "prayerToday.noScript": "Dagens tider och nästa bön visas med JavaScript. Hela månaden finns i tabellen.",
+  "prayerToday.fullMonth": "Hela månaden och utskrift",
+
+  "audience.children": "Barn 7–12",
+  "audience.youth": "Unga 13–25",
+  "audience.adults": "Vuxna",
+  "audience.women": "Kvinnor",
+  "audience.all": "Alla",
+
+  "support.swish": "Swish",
+  "support.swishNumber": "[SWISH-NUMMER]",
+  "support.bankgiro": "Bankgiro",
+  "support.bankgiroNumber": "[BANKGIRO]",
 
   "prayer.fajr": "Fajr",
   "prayer.shuruq": "Soluppgång",

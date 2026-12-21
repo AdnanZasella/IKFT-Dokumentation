@@ -1,0 +1,202 @@
+---
+/**
+ * "Bönetider i dag" på startsidan: dagens sex tider med nästa bön markerad och en nedräkning (docs/02-hemsida.md).
+ *
+ * Kortets ram och bönernas namn byggs statiskt. Vilken dag det är vet bara webbläsaren, så skriptet fyller i datum,
+ * tider, nästa bön och nedräkningen, och gör om det varje minut. Allt räknas i svensk tid (lib/prayer.ts). Utan
+ * JavaScript visas en hänvisning till månadstabellen.
+ */
+import { type Language, localizedPath, t } from "../i18n";
+import { DAY_TIMES } from "../lib/prayer";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+---
+
+<section class="card" aria-labelledby="prayer-today-heading" data-prayer-today data-lang={lang}>
+  <div class="head">
+    <h2 id="prayer-today-heading">{t(lang, "prayerToday.heading")}</h2>
+    <span class="date" data-date></span>
+  </div>
+
+  <p class="next" data-next hidden data-template={t(lang, "prayerToday.next")}>
+    <strong data-next-name></strong>{" "}<span data-next-in></span>
+  </p>
+
+  <p class="missing" data-missing hidden>{t(lang, "prayerToday.missing")}</p>
+
+  <dl class="times" data-times hidden>
+    {
+      DAY_TIMES.map((name) => (
+        <div class:list={["row", { sunrise: name === "shuruq" }]} data-time={name}>
+          <dt>{t(lang, `prayer.${name}`)}</dt>
+          <dd>
+            <time data-value />
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <noscript>
+    <p class="missing">{t(lang, "prayerToday.noScript")}</p>
+  </noscript>
+
+  <a class="month-link" href={localizedPath(lang, "/bonetider/")}>
+    {t(lang, "prayerToday.fullMonth")}
+    <span class="flip-rtl" aria-hidden="true">→</span>
+  </a>
+</section>
+
+<script>
+  import { getAllPrayerDays } from "../data";
+  import { isLanguage } from "../i18n";
+  import { formatCountdown } from "../lib/countdown";
+  import { formatDayMonth } from "../lib/dates";
+  import { DAY_TIMES, nextPrayer } from "../lib/prayer";
+  import { stockholmTime } from "../lib/stockholm";
+
+  function update(card: HTMLElement) {
+    const lang = isLanguage(card.dataset.lang) ? card.dataset.lang : "sv";
+    const now = new Date();
+    const today = stockholmTime(now).date;
+    const day = getAllPrayerDays().find((candidate) => candidate.date === today);
+
+    const dateLabel = card.querySelector<HTMLElement>("[data-date]");
+    if (dateLabel) {
+      dateLabel.textContent = formatDayMonth(today, lang);
+    }
+
+    const times = card.querySelector<HTMLElement>("[data-times]");
+    const missing = card.querySelector<HTMLElement>("[data-missing]");
+    const nextLine = card.querySelector<HTMLElement>("[data-next]");
+    if (!times || !missing || !nextLine) {
+      return;
+    }
+
+    times.hidden = !day;
+    missing.hidden = Boolean(day);
+    if (day) {
+      for (const name of DAY_TIMES) {
+        const time = card.querySelector<HTMLTimeElement>(`[data-time="${name}"] time`);
+        if (time) {
+          time.textContent = day[name];
+          time.dateTime = `${day.date}T${day[name]}`;
+        }
+      }
+    }
+
+    // Nästa bön markeras bara när den är i dag. Efter isha är den i morgon, och då står den bara i raden ovanför.
+    const next = nextPrayer(now, getAllPrayerDays());
+    card.querySelectorAll(".row").forEach((row) => row.classList.toggle("is-next", false));
+    nextLine.hidden = !next;
+    if (next) {
+      const name = card.querySelector(`[data-time="${next.prayer}"] dt`)?.textContent ?? next.prayer;
+      const nameElement = nextLine.querySelector("[data-next-name]");
+      const inElement = nextLine.querySelector("[data-next-in]");
+      if (nameElement && inElement) {
+        nameElement.textContent = (nextLine.dataset.template ?? "{prayer}").replace("{prayer}", name);
+        inElement.textContent = formatCountdown(next.minutesUntil, lang);
+      }
+      if (next.date === today) {
+        card.querySelector(`[data-time="${next.prayer}"]`)?.classList.add("is-next");
+      }
+    }
+  }
+
+  const card = document.querySelector<HTMLElement>("[data-prayer-today]");
+  if (card) {
+    update(card);
+    setInterval(() => update(card), 60_000);
+  }
+</script>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px;
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+  }
+
+  h2 {
+    font-size: 1.375rem;
+  }
+
+  .date {
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+
+  .next {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background-color: var(--color-reminder);
+    color: var(--color-reminder-ink);
+    font-size: 0.875rem;
+  }
+
+  .missing {
+    color: var(--color-muted);
+  }
+
+  .times {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .times[hidden] {
+    display: none;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 12px;
+    border-radius: 10px;
+  }
+
+  dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sunrise {
+    color: var(--color-muted);
+  }
+
+  /* Nästa bön: mörkgrön rad med vit text. Raden ovanför säger också vilken bön det är. */
+  .row.is-next {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 700;
+  }
+
+  .month-link {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+</style>

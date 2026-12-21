@@ -1,7 +1,16 @@
 ---
-/** Startsidan. Bönetider i dag, veckans verksamhet och rutorna Stöd moskén och Bli medlem kommer i steg 3. */
-import PageIntro from "../../components/PageIntro.astro";
-import { languageFrom, languagePaths, t } from "../../i18n";
+/**
+ * Startsidan (docs/02-hemsida.md, docs/08-frontend.md): först dagens bönetider och nästa bön, sedan veckans
+ * verksamhet, och knapparna "Stöd moskén" och "Bli medlem". Senaste artiklarna är inte med i prototypen, eftersom
+ * hemsidan ännu inte har några artiklar.
+ */
+import MemberBox from "../../components/MemberBox.astro";
+import PrayerToday from "../../components/PrayerToday.astro";
+import StarPattern from "../../components/StarPattern.astro";
+import SupportBox from "../../components/SupportBox.astro";
+import WeeklyActivities from "../../components/WeeklyActivities.astro";
+import { getActivities } from "../../data";
+import { languageFrom, languagePaths, localizedPath, t } from "../../i18n";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 export const getStaticPaths = languagePaths;
@@ -10,8 +19,136 @@ const lang = languageFrom(Astro.params.lang);
 ---
 
 <BaseLayout lang={lang} title={t(lang, "home.title")}>
-  <div class="container">
-    <PageIntro title={t(lang, "home.heading")} lead={t(lang, "home.lead")} />
-    <p>{t(lang, "page.comingSoon")}</p>
+  <section class="hero on-dark" aria-labelledby="home-heading">
+    <StarPattern />
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">{t(lang, "home.eyebrow")}</p>
+        <h1 id="home-heading">{t(lang, "home.heading")}</h1>
+        <p class="lead">{t(lang, "home.lead")}</p>
+        <div class="actions">
+          <a class="button button--gold" href={localizedPath(lang, "/stod-mosken/")}>{t(lang, "nav.support")}</a>
+          <a class="button button--outline-on-dark" href={localizedPath(lang, "/bli-medlem/")}>
+            {t(lang, "nav.membership")}
+          </a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <PrayerToday lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="week-heading">
+    <div class="section-head">
+      <h2 id="week-heading">{t(lang, "home.weekHeading")}</h2>
+      <a class="more" href={localizedPath(lang, "/verksamhet/")}>
+        {t(lang, "home.fullSchedule")}
+        <span class="flip-rtl" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <WeeklyActivities lang={lang} activities={getActivities()} />
+  </section>
+
+  <div class="container section boxes">
+    <SupportBox lang={lang} />
+    <MemberBox lang={lang} />
   </div>
 </BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .hero-inner {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 32px 48px;
+    padding-block: 40px;
+  }
+
+  @media (min-width: 48rem) {
+    .hero-inner {
+      padding-block: 64px;
+    }
+  }
+
+  .hero-text {
+    flex: 1 1 26rem;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .eyebrow {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-gold-light);
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+    color: var(--color-on-accent);
+  }
+
+  .lead {
+    max-width: 34rem;
+    font-size: 1.125rem;
+    color: var(--color-on-accent-muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero-card {
+    flex: 1 1 22rem;
+    max-width: 28rem;
+  }
+
+  .section {
+    padding-block: 48px 0;
+  }
+
+  @media (min-width: 48rem) {
+    .section {
+      padding-block-start: 64px;
+    }
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-block-end: 20px;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 4vw, 2.125rem);
+  }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-weight: 600;
+  }
+
+  .boxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 20px;
+    padding-block-end: 64px;
+  }
+</style>

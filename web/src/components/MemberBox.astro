@@ -1,0 +1,38 @@
+---
+/** Rutan "Bli medlem" på startsidan, med en länk till sidan Bli medlem. Hur medlemskapet går till är inte bestämt än. */
+import { type Language, localizedPath, t } from "../i18n";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+---
+
+<section class="box" aria-labelledby="member-heading">
+  <h2 id="member-heading">{t(lang, "membership.title")}</h2>
+  <p>{t(lang, "home.memberText")}</p>
+  <a class="button button--primary" href={localizedPath(lang, "/bli-medlem/")}>{t(lang, "home.memberLink")}</a>
+</section>
+
+<style>
+  .box {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 32px;
+    border: 1px solid var(--color-card-line);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    color: var(--color-body);
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  .button {
+    align-self: flex-start;
+    margin-block-start: auto;
+  }
+</style>

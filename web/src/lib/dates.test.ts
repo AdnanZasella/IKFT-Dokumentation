@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { dayOfMonth, formatMonth, formatMonthYear, formatWeekdayShort, isFriday } from "./dates";
+import {
+  dayOfMonth,
+  formatDayMonth,
+  formatMonth,
+  formatMonthYear,
+  formatWeekday,
+  formatWeekdayShort,
+  isFriday,
+} from "./dates";
 
 // Vitest körs i America/New_York, där ett datum tolkat i lokal tid skulle hamna en dag fel.
 describe("datum på svenska och arabiska", () => {
@@ -14,6 +22,15 @@ describe("datum på svenska och arabiska", () => {
     expect(formatWeekdayShort("2026-12-21", "sv")).toBe("Mån");
     expect(formatWeekdayShort("2026-12-01", "sv")).toBe("Tis");
     expect(formatWeekdayShort("2026-12-21", "ar")).toBe("الاثنين");
+  });
+
+  it("skriver dagens datum och veckodagarna i schemat", () => {
+    expect(formatDayMonth("2026-12-21", "sv")).toBe("Måndag 21 december");
+    expect(formatDayMonth("2026-12-21", "ar")).toBe("الاثنين، 21 ديسمبر");
+    expect(formatWeekday(1, "sv")).toBe("Måndag");
+    expect(formatWeekday(5, "sv")).toBe("Fredag");
+    expect(formatWeekday(7, "sv")).toBe("Söndag");
+    expect(formatWeekday(5, "ar")).toBe("الجمعة");
   });
 
   it("känner igen fredagar och dagen i månaden", () => {

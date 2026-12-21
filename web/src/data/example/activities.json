@@ -1,0 +1,86 @@
+{
+  "description": "Påhittad exempelverksamhet för hemsidans prototyp, efter designförslaget. Inte föreningens riktiga schema.",
+  "activities": [
+    {
+      "id": "koranlasning",
+      "weekday": 1,
+      "start": "16:00",
+      "end": "17:30",
+      "audience": "children",
+      "name": { "sv": "Koranläsning", "ar": "تلاوة القرآن" },
+      "place": { "sv": "Lilla salen", "ar": "القاعة الصغيرة" }
+    },
+    {
+      "id": "laxhjalp",
+      "weekday": 2,
+      "start": "16:00",
+      "end": "17:00",
+      "audience": "children",
+      "name": { "sv": "Läxhjälp", "ar": "المساعدة في الواجبات المدرسية" },
+      "place": { "sv": "Studierummet", "ar": "غرفة الدراسة" }
+    },
+    {
+      "id": "arabiska",
+      "weekday": 2,
+      "start": "18:30",
+      "end": "20:00",
+      "audience": "adults",
+      "name": { "sv": "Arabiska", "ar": "اللغة العربية" },
+      "place": { "sv": "Studierummet", "ar": "غرفة الدراسة" }
+    },
+    {
+      "id": "ungdomstraff",
+      "weekday": 3,
+      "start": "17:30",
+      "end": "19:00",
+      "audience": "youth",
+      "name": { "sv": "Ungdomsträff", "ar": "لقاء الشباب" },
+      "place": { "sv": "Stora salen", "ar": "القاعة الكبيرة" }
+    },
+    {
+      "id": "studiecirkel",
+      "weekday": 4,
+      "start": "18:00",
+      "end": "19:30",
+      "audience": "women",
+      "name": { "sv": "Studiecirkel", "ar": "حلقة دراسية" },
+      "place": { "sv": "Lilla salen", "ar": "القاعة الصغيرة" }
+    },
+    {
+      "id": "fredagsbon",
+      "weekday": 5,
+      "start": "12:15",
+      "end": null,
+      "audience": "all",
+      "name": { "sv": "Fredagsbön med predikan", "ar": "صلاة الجمعة والخطبة" },
+      "place": { "sv": "Bönesalen", "ar": "قاعة الصلاة" }
+    },
+    {
+      "id": "islamkunskap",
+      "weekday": 6,
+      "start": "11:00",
+      "end": "12:30",
+      "audience": "children",
+      "name": { "sv": "Islamkunskap", "ar": "العلوم الإسلامية" },
+      "place": { "sv": "Lilla salen", "ar": "القاعة الصغيرة" }
+    },
+    {
+      "id": "fotboll",
+      "weekday": 6,
+      "start": "13:00",
+      "end": "15:00",
+      "audience": "youth",
+      "name": { "sv": "Fotboll", "ar": "كرة القدم" },
+      "place": { "sv": "Idrottshallen", "ar": "الصالة الرياضية" }
+    },
+    {
+      "id": "koranskola",
+      "weekday": 7,
+      "start": "10:00",
+      "end": "12:00",
+      "audience": "children",
+      "name": { "sv": "Koranskola", "ar": "مدرسة القرآن" },
+      "place": { "sv": "Hela huset", "ar": "المبنى كله" }
+    }
+  ]
+}
