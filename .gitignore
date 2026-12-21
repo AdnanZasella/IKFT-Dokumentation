@@ -6,3 +6,5 @@ node_modules/
 .vite/
 dist/
 *.tsbuildinfo
+# Förebilder för designen med andras namn och produkter. Bara lokalt, repot är publikt (design/README.md).
+design/referens-privat/
