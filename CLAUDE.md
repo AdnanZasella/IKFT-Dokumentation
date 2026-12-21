@@ -18,7 +18,9 @@ granskar tester och [docs/08-frontend.md](docs/08-frontend.md) innan du bygger a
 - `admin/` – admin-appen (React, Vite, strikt TypeScript). Grunden är klar (#47): typad API-klient (`src/api/`),
   session och routing (`src/app/`), Vitest med MSW (`src/test/`) och API-kontraktet (`src/api/openapi.json` och
   `schema.d.ts`). Inloggning och tvingat lösenordsbyte finns (#48, `src/auth/`, byggstenar i `src/ui/`, Tailwind med
-  designvariabler i `src/styles.css`). Övriga sidor är platshållare och byggs i #49–#52.
+  designvariabler i `src/styles.css`). Skalet med vänsternavigering och Översikt finns (#49, `src/app/AppShell.tsx`,
+  sektionerna med roller i `src/app/navigation.ts`, `src/overview/`). Sidor för bara Admin ligger bakom `RequireRole`.
+  `/documenters` och `/audit-log` är platshållare och byggs i #51–#52, Medlemmar i #50.
 - `e2e/` – Playwright-tester (#48): `tests/` (specar och `auth.setup.ts`), `support/` (`ApiSession` för förberedelser via
   API:et, testkontona). Backenden startas med profilen `e2e`, se Kommandon.
 - `web/` (hemsidan, Astro) finns inte än (#53).
@@ -42,8 +44,12 @@ admin först och hemsidan som prototyp med exempeldata). Issues #46–#53, ordni
 klart, liksom #47 (admin-appens grund, med typade felsvar: `ProblemDetail` är `default`-svar i kontraktet) och #48
 (inloggning, tvingat lösenordsbyte och första E2E-flödet med profilen `e2e`, `e2e/` och CI-jobbet `e2e.yml`).
 Inloggningen lägger kontot ur svaret i cachen (`ME_KEY`, `staleTime: Infinity`) i stället för att invalidera den, och
-redan inloggade skickas bort från `/login`. Nästa är #49 (skal med navigering och Översikt, där Radix läggs till om en
-dialog eller meny behövs), därefter #50–#52. Det finns ännu ingen sida i admin-appen för `POST /auth/set-password`
+redan inloggade skickas bort från `/login`. #49 (skal och Översikt) är klart. Mobilmenyn är en enkel utfällbar knapp,
+så Radix är inte tillagt än (görs vid första dialogen). Vid inloggning, utloggning och när sessionen går ut byts kontot
+med `setSession` (`src/app/services.ts`), som först tar bort all annan cachad data, eftersom svaren beror på rollen.
+Vitest körs i tidszonen `America/New_York` och med längre väntetider (`asyncUtilTimeout` 3 s, `testTimeout` 15 s), så
+att testerna inte fallerar på en belastad dator. Nästa är #50 (Medlemmar), därefter #51–#52. E2E som öppnar
+mobilmenyn läggs till i #50. Det finns ännu ingen sida i admin-appen för `POST /auth/set-password`
 (engångskod), som behövs för att sätta Admins första lösenord utan API-anrop. Hemsidans prototyp (#53) tas efter
 admin-spåret.
 Backendens API för sammankomster, möten och det publika API:et finns inte än (Fas 2–4).
