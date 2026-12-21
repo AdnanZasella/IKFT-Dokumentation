@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 
 import { outcome } from "../api/errors";
-import { ME_KEY, useApi, useServices } from "../app/services";
+import { setSession, useApi, useServices } from "../app/services";
 
 /**
  * Loggar ut: rensar cookies hos backenden och gör kontot till "utloggat", varpå `RequireSession` skickar användaren
@@ -19,8 +19,7 @@ export function useLogout() {
       }
     },
     onSuccess: () => {
-      queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== ME_KEY[0] });
-      queryClient.setQueryData(ME_KEY, null);
+      setSession(queryClient, null);
     },
   });
 }

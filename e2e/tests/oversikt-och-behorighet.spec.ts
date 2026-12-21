@@ -3,8 +3,9 @@ import { expect, test } from "@playwright/test";
 
 import { ADMIN, DOKUMENTERARE } from "../support/konton";
 
-// Rollmatrisen och vad endpointen svarar testas i backenden. Här prövas bara att skalet och rollspärren fungerar i en
-// riktig webbläsare, mot den riktiga backenden.
+// Rollmatrisen och vad endpointen svarar testas i backenden. Här prövas bara att Översikt och rollspärren fungerar i
+// en riktig webbläsare, mot den riktiga backenden. Ett test som öppnar mobilmenyn läggs till när det finns fler sidor
+// att navigera till (#50).
 
 test.describe("som admin", () => {
   test.use({ storageState: ADMIN.sparadInloggning });
@@ -32,9 +33,4 @@ test.describe("som dokumenterare", () => {
   });
 });
 
-test("utloggad skickas till inloggningen från en sida i appen", async ({ page }) => {
-  await page.goto("/documenters");
-
-  await expect(page.getByRole("heading", { name: "Inloggning" })).toBeVisible();
-  await expect(page).toHaveURL(/\/login$/);
-});
+// Att en utloggad skickas till inloggningen prövas redan i forsta-inloggningen.spec.ts och i RequireRole.test.tsx.

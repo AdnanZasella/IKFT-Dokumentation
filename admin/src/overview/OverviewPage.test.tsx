@@ -1,13 +1,16 @@
 import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { http, HttpResponse } from "msw";
+import { delay, http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 
-import { accountInfo, currentAssignment, endpoint, problem } from "../test/mocks";
+import { accountInfo, currentAssignment, endpoint, problem, setCsrfCookie } from "../test/mocks";
 import { renderApp } from "../test/renderApp";
 import { server } from "../test/server";
+import { CURRENT_ASSIGNMENT_KEY } from "./useCurrentAssignment";
 
 const ME = endpoint("/api/v1/auth/me");
+const REFRESH = endpoint("/api/v1/auth/refresh");
+const LOGIN = endpoint("/api/v1/auth/login");
 const CURRENT = endpoint("/api/v1/documenter-assignment/current");
 
 const REMINDER_TEXT = /Nästa års dokumenterare är inte utsedd/;
@@ -53,7 +56,10 @@ describe("Översikt", () => {
   });
 
   it("säger när ingen dokumenterare är utsedd", async () => {
-    server.use(http.get(ME, () => HttpResponse.json(accountInfo())));
+    server.use(
+      http.get(ME, () => HttpResponse.json(accountInfo())),
+      http.get(CURRENT, () => HttpResponse.json(currentAssignment({ assigned: false }))),
+    );
 
     renderApp("/");
 
@@ -85,7 +91,8 @@ describe("Översikt", () => {
     expect(screen.queryByText(REMINDER_TEXT)).not.toBeInTheDocument();
   });
 
-  it("visar aldrig påminnelsen för en Dokumenterare, som inte får fälten", async () => {
+  // Frontenden läser inte rollen: backenden skickar fälten bara till Admin, och utan dem visas ingen påminnelse.
+  it("visar ingen påminnelse när svaret saknar fälten, som för en Dokumenterare", async () => {
     server.use(
       http.get(ME, () => HttpResponse.json(accountInfo({ role: "DOCUMENTER" }))),
       http.get(CURRENT, () =>
@@ -117,5 +124,52 @@ describe("Översikt", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("Det gick inte att hämta dokumenteraren");
     await userEvent.click(screen.getByRole("button", { name: "Försök igen" }));
     expect(await screen.findByText("Berit Exempelsson")).toBeInTheDocument();
+  });
+});
+
+describe("när användaren byts i samma webbläsare", () => {
+  it("tar bort Admins svar ur cachen när sessionen går ut", async () => {
+    server.use(
+      http.get(ME, () => HttpResponse.json(accountInfo({ role: "ADMIN" }))),
+      http.get(CURRENT, () => HttpResponse.json(currentAssignment({ reminder: true }))),
+    );
+    const { services, router } = renderApp("/");
+    expect(await screen.findByText(REMINDER_TEXT)).toBeInTheDocument();
+
+    // Ett senare anrop får 401 och förnyelsen avslås: sessionen är slut.
+    server.use(
+      http.get(endpoint("/api/v1/members"), () => problem(401, "Inloggning krävs.")),
+      http.post(REFRESH, () => problem(401, "Förnyelsen gäller inte längre.")),
+    );
+    await services.api.GET("/api/v1/members");
+
+    expect(await screen.findByRole("heading", { name: "Inloggning" })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe("/login");
+    expect(services.queryClient.getQueryData(CURRENT_ASSIGNMENT_KEY)).toBeUndefined();
+  });
+
+  it("visar inte en Dokumenterare påminnelsen som Admin fick, ens medan Översikt hämtas", async () => {
+    setCsrfCookie("csrf-token");
+    server.use(
+      http.get(ME, () => problem(401, "Inloggning krävs.")),
+      http.post(REFRESH, () => problem(401, "Förnyelsen gäller inte längre.")),
+      http.post(LOGIN, () => HttpResponse.json(accountInfo({ role: "DOCUMENTER" }))),
+      // Svaret till Dokumenteraren dröjer, så att testet ser vad som visas innan det kommer.
+      http.get(CURRENT, async () => {
+        await delay("infinite");
+        return HttpResponse.json(currentAssignment());
+      }),
+    );
+    const { services } = renderApp("/login");
+    // Kvar i cachen från en Admin som använde webbläsaren tidigare.
+    services.queryClient.setQueryData(CURRENT_ASSIGNMENT_KEY, currentAssignment({ reminder: true }));
+
+    await userEvent.type(await screen.findByLabelText("Användarnamn"), "dokumenterare");
+    await userEvent.type(screen.getByLabelText("Lösenord"), "ett-losenord-12345");
+    await userEvent.click(screen.getByRole("button", { name: "Logga in" }));
+
+    expect(await screen.findByRole("heading", { name: "Översikt" })).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Laddar");
+    expect(screen.queryByText(REMINDER_TEXT)).not.toBeInTheDocument();
   });
 });

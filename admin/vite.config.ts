@@ -17,5 +17,8 @@ export default defineConfig({
     environmentOptions: { jsdom: { url: "https://localhost:5173" } },
     setupFiles: ["./src/test/setup.ts"],
     restoreMocks: true,
+    // En tidszon efter UTC, både lokalt och i CI. Där flyttar `new Date("2026-12-31")` datumet en dag bakåt, så
+    // testerna fångar datumfel som inte syns i Stockholm eller UTC.
+    env: { TZ: "America/New_York" },
   },
 });

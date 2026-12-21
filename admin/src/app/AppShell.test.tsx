@@ -61,6 +61,20 @@ describe("skalet", () => {
     expect(button).toHaveAttribute("aria-expanded", "false");
   });
 
+  it("fäller ihop menyn när användaren byter sida på annat sätt än via menyn", async () => {
+    server.use(http.get(ME, () => HttpResponse.json(accountInfo({ role: "DOCUMENTER" }))));
+    const { router } = renderApp("/documenters");
+
+    const button = await screen.findByRole("button", { name: "Meny" });
+    await userEvent.click(button);
+    expect(button).toHaveAttribute("aria-expanded", "true");
+
+    await userEvent.click(screen.getByRole("link", { name: "Till Översikt" }));
+
+    expect(router.state.location.pathname).toBe("/");
+    expect(screen.getByRole("button", { name: "Meny" })).toHaveAttribute("aria-expanded", "false");
+  });
+
   it("loggar ut och skickar användaren till inloggningen", async () => {
     server.use(
       http.get(ME, () => HttpResponse.json(accountInfo())),

@@ -16,7 +16,7 @@ describe("rollspärren", () => {
     const { router } = renderApp(path);
 
     expect(await screen.findByRole("heading", { name: "Ingen behörighet" })).toBeInTheDocument();
-    expect(screen.getByText("Sidan är bara för Admin.")).toBeInTheDocument();
+    expect(screen.getByText("Din roll har inte tillgång till den här sidan.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Till Översikt" })).toHaveAttribute("href", "/");
     // Skalet finns kvar, så att Dokumenteraren kan navigera vidare eller logga ut.
     expect(screen.getByRole("navigation", { name: "Huvudmeny" })).toBeInTheDocument();

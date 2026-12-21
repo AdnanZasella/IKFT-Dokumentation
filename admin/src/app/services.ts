@@ -2,9 +2,20 @@ import { QueryClient } from "@tanstack/react-query";
 import { createContext, use } from "react";
 
 import { type ApiClient, createApiClient } from "../api/client";
+import type { AccountInfo } from "../api/types";
 
 /** Cache-nyckeln för det inloggade kontot (`GET /auth/me`). `null` betyder utloggad. */
 export const ME_KEY = ["me"] as const;
+
+/**
+ * Byter vem som är inloggad i cachen: vid inloggning, utloggning och när sessionen går ut. All annan cachad data tas
+ * bort först, eftersom den hör till förra kontot. Svaren beror på rollen (Admin får till exempel påminnelsen på
+ * Översikt), och nästa användare i samma webbläsare får inte se dem.
+ */
+export function setSession(queryClient: QueryClient, account: AccountInfo | null) {
+  queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== ME_KEY[0] });
+  queryClient.setQueryData(ME_KEY, account);
+}
 
 export interface Services {
   api: ApiClient;
@@ -28,7 +39,7 @@ export function createServices(options: { baseUrl?: string; fetch?: typeof globa
     ...options,
     // Sessionen är slut: gör kontot till "utloggat", och RequireSession skickar användaren till inloggningen.
     onSessionExpired: () => {
-      queryClient.setQueryData(ME_KEY, null);
+      setSession(queryClient, null);
     },
     // Hämta kontot på nytt, så att flaggan mustChangePassword syns och RequireSession skickar användaren
     // till lösenordsbytet.
