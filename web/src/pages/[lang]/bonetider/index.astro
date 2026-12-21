@@ -1,17 +1,69 @@
 ---
-/** Bönetider. Månadstabellen med utskrift kommer i steg 2. */
+/**
+ * `/sv/bonetider/` skickar vidare till innevarande månad, räknat i svensk tid. En statisk sida vet inte vilken månad
+ * det är när någon besöker den, så det görs av skriptet nedan. Före den första månaden med tider leder sidan till den
+ * första, efter den sista till den sista. Utan JavaScript visas en lista över månaderna.
+ */
 import PageIntro from "../../../components/PageIntro.astro";
-import { languageFrom, languagePaths, t } from "../../../i18n";
+import { getPrayerMonths } from "../../../data";
+import { languageFrom, languagePaths, localizedPath, t } from "../../../i18n";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { formatMonthYear } from "../../../lib/dates";
 
 export const getStaticPaths = languagePaths;
 
 const lang = languageFrom(Astro.params.lang);
+const months = getPrayerMonths();
 ---
 
 <BaseLayout lang={lang} title={t(lang, "prayerTimes.title")} section="prayerTimes">
-  <div class="container">
-    <PageIntro title={t(lang, "prayerTimes.title")} />
-    <p>{t(lang, "page.comingSoon")}</p>
+  <div class="container page">
+    <PageIntro title={t(lang, "prayerTimes.title")} lead={t(lang, "prayerTimes.chooseMonth")} />
+    <ul class="months">
+      {
+        months.map((month) => (
+          <li>
+            <a href={localizedPath(lang, `/bonetider/${month}/`)} data-month={month}>
+              {formatMonthYear(month, lang)}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </BaseLayout>
+
+<script>
+  import { stockholmTime } from "../../../lib/stockholm";
+
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("a[data-month]")];
+  const current = stockholmTime(new Date()).date.slice(0, 7);
+  const target =
+    links.find((link) => link.dataset.month === current) ??
+    ((links[0]?.dataset.month ?? "") > current ? links[0] : links.at(-1));
+  if (target) {
+    // replace, så att bakåtknappen inte leder tillbaka hit och vidare igen.
+    window.location.replace(target.href);
+  }
+</script>
+
+<style>
+  .page {
+    padding-block-end: 64px;
+  }
+
+  .months {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .months a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

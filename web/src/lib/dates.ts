@@ -1,0 +1,50 @@
+import { intlLocale, type Language } from "../i18n";
+
+/**
+ * Datum utan klockslag (`YYYY-MM-DD`) på valt språk. Datumen tolkas och formateras i UTC, så att de aldrig flyttas en
+ * dag av datorns tidszon. Arabiska får arabiska månadsnamn men västerländska siffror (`intlLocale`).
+ */
+function utcDate(date: string): Date {
+  const [year = 0, month = 1, day = 1] = date.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day));
+}
+
+function capitalize(text: string): string {
+  return text.charAt(0).toLocaleUpperCase("sv-SE") + text.slice(1);
+}
+
+/** `"2026-12"` ger "December 2026" eller "ديسمبر 2026". */
+export function formatMonthYear(month: string, language: Language): string {
+  const text = new Intl.DateTimeFormat(intlLocale(language), {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(utcDate(`${month}-01`));
+  return capitalize(text);
+}
+
+/** `"2026-12"` ger "December" eller "ديسمبر". */
+export function formatMonth(month: string, language: Language): string {
+  const text = new Intl.DateTimeFormat(intlLocale(language), { month: "long", timeZone: "UTC" }).format(
+    utcDate(`${month}-01`),
+  );
+  return capitalize(text);
+}
+
+/** Kort veckodag: "Mån" på svenska. Arabiskan har inga förkortade veckodagar, så där blir det hela namnet. */
+export function formatWeekdayShort(date: string, language: Language): string {
+  const text = new Intl.DateTimeFormat(intlLocale(language), { weekday: "short", timeZone: "UTC" }).format(
+    utcDate(date),
+  );
+  return capitalize(text.replace(/\.$/, ""));
+}
+
+/** Fredag: fredagsbönen. Fredagar markeras i månadstabellen. */
+export function isFriday(date: string): boolean {
+  return utcDate(date).getUTCDay() === 5;
+}
+
+/** Dagen i månaden som tal: `"2026-12-04"` ger 4. */
+export function dayOfMonth(date: string): number {
+  return utcDate(date).getUTCDate();
+}

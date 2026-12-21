@@ -6,5 +6,7 @@ node_modules/
 .vite/
 dist/
 *.tsbuildinfo
+# Skärmbilder och loggar från Playwright MCP (docs/07-teststrategi.md, nivå 5). Bara lokalt.
+.playwright-mcp/
 # Förebilder för designen med andras namn och produkter. Bara lokalt, repot är publikt (design/README.md).
 design/referens-privat/

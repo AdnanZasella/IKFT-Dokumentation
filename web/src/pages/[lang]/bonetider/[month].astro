@@ -1,0 +1,113 @@
+---
+/**
+ * Bönetider för en månad: `/sv/bonetider/2026-12/`. En sida per språk och månad som har tider. Föregående och nästa
+ * månad länkas när de finns, och "Skriv ut" ger en utskriftsvänlig tabell (docs/02-hemsida.md).
+ */
+import PageIntro from "../../../components/PageIntro.astro";
+import PrayerMonthTable from "../../../components/PrayerMonthTable.astro";
+import { getPrayerMonth, getPrayerMonths } from "../../../data";
+import { LANGUAGES, languageFrom, localizedPath, t } from "../../../i18n";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { formatMonth, formatMonthYear } from "../../../lib/dates";
+
+export function getStaticPaths() {
+  return LANGUAGES.flatMap((lang) => getPrayerMonths().map((month) => ({ params: { lang, month } })));
+}
+
+const lang = languageFrom(Astro.params.lang);
+const month = Astro.params.month;
+const months = getPrayerMonths();
+const index = months.indexOf(month);
+const previous = months[index - 1];
+const next = months[index + 1];
+const monthPath = (value: string) => localizedPath(lang, `/bonetider/${value}/`);
+---
+
+<BaseLayout lang={lang} title={`${t(lang, "prayerTimes.title")} – ${formatMonthYear(month, lang)}`} section="prayerTimes">
+  <div class="container page">
+    <PageIntro
+      title={t(lang, "prayerTimes.title")}
+      lead={`${formatMonthYear(month, lang)} · ${t(lang, "prayerTimes.place")}`}
+    >
+      <div class="actions no-print">
+        <nav class="month-nav" aria-label={t(lang, "prayerTimes.otherMonths")}>
+          {
+            previous && (
+              <a class="button button--outline" href={monthPath(previous)} rel="prev">
+                <span class="flip-rtl" aria-hidden="true">
+                  ←
+                </span>
+                {formatMonth(previous, lang)}
+              </a>
+            )
+          }
+          {
+            next && (
+              <a class="button button--outline" href={monthPath(next)} rel="next">
+                {formatMonth(next, lang)}
+                <span class="flip-rtl" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            )
+          }
+        </nav>
+        <!-- Dold tills skriptet har startat, eftersom knappen inte gör något utan JavaScript. -->
+        <button type="button" class="button button--primary" data-print hidden>
+          {t(lang, "prayerTimes.print")}
+        </button>
+      </div>
+    </PageIntro>
+
+    <PrayerMonthTable lang={lang} month={month} days={getPrayerMonth(month)} />
+
+    <p class="note">{t(lang, "prayerTimes.note")}</p>
+  </div>
+</BaseLayout>
+
+<script>
+  const printButton = document.querySelector<HTMLButtonElement>("button[data-print]");
+  if (printButton) {
+    printButton.hidden = false;
+    printButton.addEventListener("click", () => window.print());
+  }
+</script>
+
+<style>
+  .page {
+    padding-block-end: 64px;
+  }
+
+  .actions,
+  .month-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .month-nav .button {
+    gap: 8px;
+    min-height: 44px;
+    font-weight: 500;
+  }
+
+  .actions > .button {
+    min-height: 44px;
+  }
+
+  .note {
+    margin-block-start: 16px;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  @media print {
+    .page {
+      padding: 0;
+    }
+
+    .note {
+      color: #000000;
+    }
+  }
+</style>

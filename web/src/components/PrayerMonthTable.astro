@@ -1,0 +1,185 @@
+---
+/**
+ * Månadens bönetider som tabell. Tabellen byggs statiskt. Skriptet längst ned markerar i webbläsaren dagens rad
+ * (`aria-current="date"` och texten "i dag") och nästa bön, eftersom en statisk sida inte vet vilken dag det är.
+ * Utan JavaScript visas tabellen ändå, bara utan markeringarna.
+ */
+import type { PrayerDay } from "../data";
+import { type Language, t } from "../i18n";
+import { dayOfMonth, formatMonthYear, formatWeekdayShort, isFriday } from "../lib/dates";
+import { DAY_TIMES } from "../lib/prayer";
+
+interface Props {
+  lang: Language;
+  /** `YYYY-MM` */
+  month: string;
+  days: readonly PrayerDay[];
+}
+
+const { lang, month, days } = Astro.props;
+const captionId = `caption-${month}`;
+---
+
+<div class="table-wrap" role="region" aria-labelledby={captionId} tabindex="0">
+  <table data-prayer-month data-next-label={t(lang, "prayerTimes.next")}>
+    <caption id={captionId} class="visually-hidden">
+      {t(lang, "prayerTimes.caption", { month: formatMonthYear(month, lang) })}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{t(lang, "prayerTimes.date")}</th>
+        <th scope="col">{t(lang, "prayerTimes.day")}</th>
+        {DAY_TIMES.map((name) => <th scope="col">{t(lang, `prayer.${name}`)}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        days.map((day) => (
+          <tr data-date={day.date} class:list={{ friday: isFriday(day.date) }}>
+            <th scope="row">{dayOfMonth(day.date)}</th>
+            <td>
+              {formatWeekdayShort(day.date, lang)}
+              <span data-today-mark hidden>{` · ${t(lang, "prayerTimes.today")}`}</span>
+            </td>
+            {DAY_TIMES.map((name) => (
+              <td data-time={name} class:list={{ sunrise: name === "shuruq" }}>
+                <time datetime={`${day.date}T${day[name]}`}>{day[name]}</time>
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<script>
+  import { getAllPrayerDays } from "../data";
+  import { nextPrayer } from "../lib/prayer";
+  import { stockholmTime } from "../lib/stockholm";
+
+  /** Markerar dagens rad och nästa bön. Körs om varje minut, så att markeringen flyttar sig när en bön passerar. */
+  function mark(table: HTMLTableElement) {
+    const now = new Date();
+
+    table.querySelector("tr[aria-current]")?.removeAttribute("aria-current");
+    table.querySelectorAll<HTMLElement>("[data-today-mark]").forEach((element) => (element.hidden = true));
+    table.querySelectorAll(".next-mark").forEach((element) => element.remove());
+    table.querySelectorAll(".is-next").forEach((element) => element.classList.remove("is-next"));
+
+    const today = table.querySelector(`tr[data-date="${stockholmTime(now).date}"]`);
+    if (today) {
+      today.setAttribute("aria-current", "date");
+      const todayMark = today.querySelector<HTMLElement>("[data-today-mark]");
+      if (todayMark) {
+        todayMark.hidden = false;
+      }
+    }
+
+    const next = nextPrayer(now, getAllPrayerDays());
+    const cell = next && table.querySelector(`tr[data-date="${next.date}"] td[data-time="${next.prayer}"]`);
+    if (cell) {
+      cell.classList.add("is-next");
+      // Färgen syns inte för en skärmläsare, så cellen får också en dold text.
+      const label = document.createElement("span");
+      label.className = "visually-hidden next-mark";
+      label.textContent = `, ${table.dataset.nextLabel ?? ""}`;
+      cell.append(label);
+    }
+  }
+
+  const table = document.querySelector<HTMLTableElement>("table[data-prayer-month]");
+  if (table) {
+    mark(table);
+    setInterval(() => mark(table), 60_000);
+  }
+</script>
+
+<style>
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--color-card-line);
+    border-radius: 16px;
+    background-color: var(--color-surface);
+  }
+
+  table {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  thead th {
+    padding: 12px 14px;
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 600;
+    text-align: start;
+  }
+
+  tbody :is(th, td) {
+    padding: 9px 14px;
+    border-block-end: 1px solid var(--color-row-line);
+    text-align: start;
+    font-weight: 400;
+  }
+
+  tbody tr:last-child :is(th, td) {
+    border-block-end: 0;
+  }
+
+  .sunrise {
+    color: var(--color-muted);
+  }
+
+  .friday :is(th, td) {
+    background-color: var(--color-highlight);
+  }
+
+  /* Dagens rad: mörkgrön med vit text. Markeringen bärs också av texten "i dag" och aria-current. */
+  tr[aria-current="date"] :is(th, td) {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 700;
+  }
+
+  tr[aria-current="date"] .sunrise {
+    color: var(--color-on-accent-muted);
+    font-weight: 400;
+  }
+
+  /* Nästa bön: guld med mörkgrön text. */
+  td.is-next,
+  tr[aria-current="date"] td.is-next {
+    background-color: var(--color-gold);
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  @media print {
+    .table-wrap {
+      overflow: visible;
+      border: 0;
+    }
+
+    table {
+      min-width: 0;
+      font-size: 10pt;
+    }
+
+    thead th,
+    tbody :is(th, td),
+    .friday :is(th, td),
+    tr[aria-current="date"] :is(th, td),
+    tr[aria-current="date"] .sunrise,
+    td.is-next {
+      padding: 3px 6px;
+      background: none;
+      color: #000000;
+      border-block-end: 1px solid #999999;
+    }
+  }
+</style>
