@@ -22,6 +22,16 @@ export const ar: Record<MessageKey, string> = {
   "nav.members": "الأعضاء",
   "nav.documenters": "الموثّقون",
   "nav.auditLog": "سجل التغييرات",
+  "nav.account": "الحساب",
+
+  "account.signedInAs": "مسجّل الدخول باسم",
+  "account.noName": "لا يوجد اسم مسجّل",
+  "account.role": "الدور",
+  "account.documenterNote":
+    "حساب الموثّق يتبع المهمة. عندما تنتقل المهمة إلى شخص آخر، يختار ذلك الشخص كلمة مرور خاصة به.",
+  "account.passwordText": "عند تغيير كلمة المرور يُسجَّل خروج جلسات الحساب الأخرى، وتبقى مسجّلاً هنا.",
+  "account.passwordChanged": "تم تغيير كلمة المرور.",
+  "account.logoutText": "تسجيل الخروج من هذا المتصفح.",
 
   "role.ADMIN": "المسؤول",
   "role.DOCUMENTER": "موثّق",

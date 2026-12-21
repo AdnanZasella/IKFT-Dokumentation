@@ -17,12 +17,13 @@ export interface NavItem {
 
 /**
  * Sektionerna i vänsternavigeringen, i den ordning de visas. Bara det som är byggt står här (docs/08-frontend.md,
- * Layout): Dokumenterare och Konto läggs till när de är byggda.
+ * Layout). Sektioner för senare faser (Sammankomster, Möten med flera) läggs till när de är byggda.
  */
 export const NAV_ITEMS: readonly NavItem[] = [
   { to: "/", labelKey: "nav.overview", icon: "home", roles: ["ADMIN", "DOCUMENTER"] },
   { to: "/members", labelKey: "nav.members", icon: "users", roles: ["ADMIN", "DOCUMENTER"] },
   { to: "/documenters", labelKey: "nav.documenters", icon: "pen", roles: ["ADMIN"] },
+  { to: "/account", labelKey: "nav.account", icon: "user", roles: ["ADMIN", "DOCUMENTER"] },
 ];
 
 /** Sektionerna som rollen får använda. */

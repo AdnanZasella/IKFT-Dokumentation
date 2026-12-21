@@ -1,5 +1,6 @@
 import type { RouteObject } from "react-router";
 
+import { AccountPage } from "../account/AccountPage";
 import { ChangePasswordPage } from "../auth/ChangePasswordPage";
 import { LoginPage } from "../auth/LoginPage";
 import { DocumentersPage } from "../documenters/DocumentersPage";
@@ -32,6 +33,7 @@ export const routes: RouteObject[] = [
         children: [
           { path: "/", element: <OverviewPage /> },
           { path: "/members", element: <MembersPage /> },
+          { path: "/account", element: <AccountPage /> },
           {
             element: <RequireRole roles={["ADMIN"]} />,
             children: [

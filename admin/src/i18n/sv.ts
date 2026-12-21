@@ -18,6 +18,16 @@ export const sv = {
   "nav.members": "Medlemmar",
   "nav.documenters": "Dokumenterare",
   "nav.auditLog": "Ändringslogg",
+  "nav.account": "Konto",
+
+  "account.signedInAs": "Inloggad som",
+  "account.noName": "Inget namn registrerat",
+  "account.role": "Roll",
+  "account.documenterNote":
+    "Kontot Dokumenterare följer uppdraget. När uppdraget går över till någon annan väljer den personen ett eget lösenord.",
+  "account.passwordText": "När du byter lösenord loggas kontots andra inloggningar ut. Du förblir inloggad här.",
+  "account.passwordChanged": "Lösenordet är bytt.",
+  "account.logoutText": "Loggar ut från den här webbläsaren.",
 
   "role.ADMIN": "Admin",
   "role.DOCUMENTER": "Dokumenterare",

@@ -32,7 +32,7 @@ describe("skalet", () => {
     renderApp("/");
 
     const menu = await mainMenu();
-    expect(menu.getAllByRole("link").map((link) => link.textContent)).toEqual(["Översikt", "Medlemmar"]);
+    expect(menu.getAllByRole("link").map((link) => link.textContent)).toEqual(["Översikt", "Medlemmar", "Konto"]);
     expect(screen.getByText("Dokumenterare")).toBeInTheDocument();
   });
 

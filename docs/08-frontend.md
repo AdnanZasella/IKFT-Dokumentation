@@ -105,6 +105,15 @@ Admin-appen är ett verktyg: lugn och läsbar.
 - **Inget E2E-test** för att utse: det byter innehavare av kontot Dokumenterare och loggar ut dess sessioner, vilket
   fäller de andra E2E-testerna som använder den sparade inloggningen. Reglerna testas i backenden och sidan i Vitest.
 
+### Konto (grenen `prototyp/design`)
+
+- **Sidan** (`/account`, Admin och Dokumenterare) visar vem som är inloggad och rollen, byte av det egna lösenordet och
+  utloggning. Formuläret (`auth/ChangePasswordForm.tsx`) är detsamma som vid det tvingade bytet.
+- **Engångskoder** (`POST /accounts/{id}/setup-code`) finns inte på sidan: inget API ger kontonas id. Det kräver en ny
+  endpoint i backenden (görs på main).
+- **Inget nytt E2E-test** för bytet på Konto: det skulle byta E2E-kontots lösenord och logga ut den sparade
+  inloggningen som de andra testerna använder. Samma formulär prövas i `forsta-inloggningen.spec.ts`.
+
 ### Språk (grenen `prototyp/design`)
 
 På main är admin-appen bara på svenska ([Flerspråkighet](02-hemsida.md#flerspråkighet-svenska-och-arabiska)). Prototypen
