@@ -23,7 +23,10 @@ granskar tester och [docs/08-frontend.md](docs/08-frontend.md) innan du bygger a
   `/documenters` och `/audit-log` är platshållare och byggs i #51–#52, Medlemmar i #50.
 - `e2e/` – Playwright-tester (#48): `tests/` (specar och `auth.setup.ts`), `support/` (`ApiSession` för förberedelser via
   API:et, testkontona). Backenden startas med profilen `e2e`, se Kommandon.
-- `web/` (hemsidan, Astro) finns inte än (#53).
+- `web/` – hemsidans prototyp (Astro 7, statisk, bara på grenen `prototyp/design`): sidor på `/sv/` och `/ar/` under
+  `src/pages/[lang]/`, datalagret `src/data/` med påhittad exempeldata, logik i `src/lib/` (svensk tid, nästa bön,
+  nedräkning), texter i `src/i18n/`, vanlig CSS med variabler i `src/styles/tokens.css`. Se docs/08, avsnittet
+  Prototypen.
 
 ## Läget
 
@@ -51,7 +54,8 @@ Vitest körs i tidszonen `America/New_York` och med längre väntetider (`asyncU
 att testerna inte fallerar på en belastad dator. Nästa är #50 (Medlemmar), därefter #51–#52. E2E som öppnar
 mobilmenyn läggs till i #50. Det finns ännu ingen sida i admin-appen för `POST /auth/set-password`
 (engångskod), som behövs för att sätta Admins första lösenord utan API-anrop. Hemsidans prototyp (#53) tas efter
-admin-spåret.
+admin-spåret. På grenen `prototyp/design` pågår den i `web/`: grunden, Bönetider och startsidan är klara. Kvar är
+Verksamhet, Stöd moskén, Bli medlem, E2E med axe och CI.
 Backendens API för sammankomster, möten och det publika API:et finns inte än (Fas 2–4).
 
 Backend är uppdelad i paket per funktion under `se.ikft`. Varje paket har en `package-info.java`
@@ -92,6 +96,16 @@ Kör i `admin/` (Node 22):
 - `npm run lint`, `npm run typecheck`, `npm test` (Vitest) och `npm run build`
 - På Windows: kör Vitest från PowerShell eller en terminal där sökvägen har stor enhetsbokstav (`C:\`). I Git Bash
   (`/c/...`) hittar Vitest inte sin körare ("failed to find the runner").
+
+Kör i `web/` (Node 22.23 eller senare, krävs av Astro 7):
+
+- `npm install`, sedan `npm run dev` – Astro på `localhost:4321`, ingen backend behövs
+- `npm run lint`, `npm run typecheck` (`astro check`), `npm test` (Vitest, från PowerShell som i admin) och
+  `npm run build`
+- `npm run gen:example-data` – räknar fram exempelbönetiderna på nytt (`src/data/example/prayer-times.json`)
+- vitest står på 5.1.2: en ny installation av 5.1.1 kraschar npm ("Cannot read properties of null (reading
+  'edgesOut')").
+- Avsluta dev-servern ordentligt: att stoppa npm kan lämna Astros node-process kvar på port 4321.
 
 Kör i `e2e/` (Node 22, Docker igång, dev-backenden på port 8080 stoppad):
 

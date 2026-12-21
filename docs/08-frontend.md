@@ -190,6 +190,40 @@ Det första E2E-flödet är första inloggningen med tvingat lösenordsbyte
   Excel-fil importeras av backenden i Fas 4 ([Bönetider](02-hemsida.md#bönetider-import-och-visning)). Tills
   dess visas exempeldata.
 
+### Prototypen (grenen `prototyp/design`)
+
+Hemsidan finns som prototyp i `web/` (Astro 7, strikt TypeScript, statisk), med designförslaget i
+[design/README.md](../design/README.md). Allt är påhittad exempeldata, och varje sida säger det i en remsa under
+sidhuvudet. Sidorna har `noindex`.
+
+- **Byggt:** startsidan (hjälte med stjärnmönster, "Bönetider i dag" med nästa bön och nedräkning, veckans verksamhet,
+  rutorna Stöd moskén och Bli medlem) och Bönetider (en sida per månad, föregående och nästa månad, utskrift,
+  fredagar markerade). Verksamhet, Stöd moskén och Bli medlem är tomma sidor tills vidare.
+- **Adresser:** `/sv/...` och `/ar/...` byggs av sidorna under `src/pages/[lang]/` (`getStaticPaths`), inte av Astros
+  i18n-routing. `/` skickar vidare till `/sv/`, och `/sv/bonetider/` till innevarande månad, till exempel
+  `/sv/bonetider/2026-12/`. Språkväljaren är en länk till samma sida på det andra språket.
+- **Menyn** visar bara byggda sidor: Bönetider, Verksamhet, Bli medlem och Stöd moskén (guldknapp). Artiklar, Om oss
+  och Kontakt, och startsidans senaste artiklar, är inte med i prototypen.
+- **Data:** `src/data/index.ts` är det enda stället sidorna hämtar data från, så att det kan bytas mot
+  `/api/v1/public/*` i Fas 4. Bönetiderna (`src/data/example/prayer-times.json`, december 2026 till december 2027)
+  räknas fram av `scripts/generate-example-prayer-times.ts` (`npm run gen:example-data`) med solformler för
+  Trollhättan och "en sjundedel av natten" för fajr och isha. De är inte moskéns tider. Verksamheten ligger i
+  `activities.json`. Moskéns riktiga tider finns i Mawaqit, som inte har något öppet API. De ska importeras som CSV eller
+  Excel ([Bönetider](02-hemsida.md#bönetider-import-och-visning)), inte bäddas in från Mawaqit.
+- **Nästa bön och dagens rad** räknas i webbläsaren, eftersom en statisk sida inte vet vilken dag det är. Allt räknas i
+  Europe/Stockholm (`src/lib/stockholm.ts`, `src/lib/prayer.ts`). Soluppgången är ingen bön, efter isha är nästa bön
+  morgondagens fajr, och en bön vars minut har börjat räknas som passerad. Nedräkningen (`src/lib/countdown.ts`) böjer
+  de arabiska orden efter talet.
+- **Utseende:** vanlig CSS i Astro-komponenterna, ingen Tailwind. Designvariablerna i `src/styles/tokens.css` är
+  kopierade från admin-appen, inte delade. Typsnitten Inter, Source Serif 4, IBM Plex Sans Arabic och Noto Naskh Arabic
+  ligger som egna filer (fontsource).
+- **Texter** ligger i `src/i18n/sv.ts` och `ar.ts`, med samma mönster som admin-appen. De arabiska texterna utanför
+  designförslaget är ett utkast, liksom de arabiska ordformerna i nedräkningen och ordningen på tidsintervall
+  ("16:00–17:30") höger-till-vänster. De ska granskas av en person med arabiska som modersmål.
+- **Tester:** Vitest för logiken (`src/**/*.test.ts`, i tidszonen America/New_York så att svensk tid bevisas), bland
+  annat att exempeltiderna följer importens regler. Ett axe-test med Playwright MCP gav inga fel på startsidan och
+  bönetiderna, på båda språken och i mobilstorlek. E2E i `e2e/` och CI för `web/` saknas än.
+
 ### Sidor
 
 Enligt [Sidor](02-hemsida.md#sidor): Startsida, Bönetider, Verksamhet, Artiklar, Stöd moskén, Bli medlem och
@@ -224,4 +258,4 @@ När föreningen har skickat en förebild, logotyp och texter läggs de i `desig
 
 - Föreningens önskemål om utseende, logotyp och texter ([Öppna frågor](06-oppna-fragor.md)).
 - Om hemsidan och admin-appen ska dela designvariabler (färger, typsnitt) eller ha var sin uppsättning.
-  Admin-appen är ett verktyg och behöver inte se ut som hemsidan.
+  Admin-appen är ett verktyg och behöver inte se ut som hemsidan. På grenen `prototyp/design` är de kopierade.
