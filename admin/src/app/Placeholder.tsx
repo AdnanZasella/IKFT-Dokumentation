@@ -1,8 +1,9 @@
-/** Platshållare för en sida som byggs i en egen issue. */
+/** Platshållare för en sida som byggs i en egen issue. Visas inom `AppShell`, som har sidans `<main>`. */
 export function Placeholder({ title }: { title: string }) {
   return (
-    <main>
-      <h1>{title}</h1>
-    </main>
+    <div className="flex flex-col gap-3">
+      <h1 className="text-2xl font-semibold">{title}</h1>
+      <p className="text-muted">Sidan är inte byggd än.</p>
+    </div>
   );
 }

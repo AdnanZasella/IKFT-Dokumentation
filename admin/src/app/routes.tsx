@@ -2,11 +2,15 @@ import type { RouteObject } from "react-router";
 
 import { ChangePasswordPage } from "../auth/ChangePasswordPage";
 import { LoginPage } from "../auth/LoginPage";
+import { OverviewPage } from "../overview/OverviewPage";
+import { AppShell } from "./AppShell";
 import { Placeholder } from "./Placeholder";
 import { RedirectIfSignedIn } from "./RedirectIfSignedIn";
+import { RequireRole } from "./RequireRole";
 import { RequireSession } from "./RequireSession";
 
-// Översikten är en platshållare som byggs i #49 (skal och Översikt).
+// Sidorna för bara Admin finns redan som platshållare, så att rollspärren gäller från början. De byggs och läggs till i
+// navigeringen i #51 (Dokumenterare) och #52 (Ändringslogg).
 export const routes: RouteObject[] = [
   {
     element: <RedirectIfSignedIn />,
@@ -18,6 +22,20 @@ export const routes: RouteObject[] = [
   },
   {
     element: <RequireSession />,
-    children: [{ path: "/", element: <Placeholder title="Översikt" /> }],
+    children: [
+      {
+        element: <AppShell />,
+        children: [
+          { path: "/", element: <OverviewPage /> },
+          {
+            element: <RequireRole roles={["ADMIN"]} />,
+            children: [
+              { path: "/documenters", element: <Placeholder title="Dokumenterare" /> },
+              { path: "/audit-log", element: <Placeholder title="Ändringslogg" /> },
+            ],
+          },
+        ],
+      },
+    ],
   },
 ];

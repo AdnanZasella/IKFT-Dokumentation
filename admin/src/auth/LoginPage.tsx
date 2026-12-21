@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { outcome } from "../api/errors";
-import { ME_KEY, useApi, useServices } from "../app/services";
+import { setSession, useApi, useServices } from "../app/services";
 import { Alert } from "../ui/Alert";
 import { Button } from "../ui/Button";
 import { TextField } from "../ui/TextField";
@@ -36,7 +36,8 @@ export function LoginPage() {
       setFailure(result.failure.message);
       return;
     }
-    queryClient.setQueryData(ME_KEY, result.data);
+    // Cachad data från ett tidigare konto i samma webbläsare tas bort, så att den nya användaren inte ser den.
+    setSession(queryClient, result.data ?? null);
   }
 
   return (
