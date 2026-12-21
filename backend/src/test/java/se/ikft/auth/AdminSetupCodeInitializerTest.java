@@ -19,11 +19,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
+import org.springframework.context.support.GenericApplicationContext;
 import org.springframework.jdbc.core.simple.JdbcClient;
 
 import se.ikft.TestcontainersConfiguration;
@@ -142,7 +144,8 @@ class AdminSetupCodeInitializerTest {
 		aterstallning.run(null);
 		Matcher matcher = LOGGAD_KOD.matcher(output.getOut().substring(start));
 
-		assertThat(aterstallning.stangd).isTrue();
+		assertThat(aterstallning.kontext.isActive()).isFalse();
+		assertThat(aterstallning.avslutskod).isZero();
 		assertThat(matcher.find()).isTrue();
 		assertThat(giltigaAdminKoder()).isEqualTo(1);
 		Map<String, Object> admin = jdbc
@@ -179,19 +182,27 @@ class AdminSetupCodeInitializerTest {
 		assertThat(LOGGAD_KOD.matcher(output.getOut().substring(start)).find()).isFalse();
 	}
 
-	/** Initieraren med återställningen påslagen, som inte stänger JVM:en. */
-	private class Aterstallning extends AdminSetupCodeInitializer {
+	/**
+	 * Initieraren med återställningen påslagen. Den stänger en egen kontext, inte testernas delade, och
+	 * sparar avslutskoden i stället för att stänga JVM:en.
+	 */
+	private class Aterstallning {
 
-		boolean stangd;
+		final GenericApplicationContext kontext = new GenericApplicationContext();
+
+		Integer avslutskod;
+
+		private final AdminSetupCodeInitializer initierare;
 
 		Aterstallning() {
-			super(accounts, setupCodes, new AuthProperties(Duration.ofHours(24), 12, true, 5, Duration.ofMinutes(15)),
-					null);
+			kontext.refresh();
+			initierare = new AdminSetupCodeInitializer(accounts, setupCodes,
+					new AuthProperties(Duration.ofHours(24), 12, true, 5, Duration.ofMinutes(15)), kontext,
+					kod -> avslutskod = kod);
 		}
 
-		@Override
-		void exit() {
-			stangd = true;
+		void run(ApplicationArguments args) {
+			initierare.run(args);
 		}
 
 	}

@@ -2,9 +2,11 @@ package se.ikft.auth;
 
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import java.util.function.IntConsumer;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.SpringApplication;
@@ -42,12 +44,22 @@ class AdminSetupCodeInitializer implements ApplicationRunner {
 
 	private final ConfigurableApplicationContext context;
 
+	/** Avslutar JVM:en med den givna koden. {@code System::exit} i appen, utbytt i tester. */
+	private final IntConsumer jvmExit;
+
+	@Autowired
 	AdminSetupCodeInitializer(UserAccountRepository accounts, SetupCodeService setupCodes,
 			AuthProperties properties, ConfigurableApplicationContext context) {
+		this(accounts, setupCodes, properties, context, System::exit);
+	}
+
+	AdminSetupCodeInitializer(UserAccountRepository accounts, SetupCodeService setupCodes,
+			AuthProperties properties, ConfigurableApplicationContext context, IntConsumer jvmExit) {
 		this.accounts = accounts;
 		this.setupCodes = setupCodes;
 		this.properties = properties;
 		this.context = context;
+		this.jvmExit = jvmExit;
 	}
 
 	@Override
@@ -69,9 +81,9 @@ class AdminSetupCodeInitializer implements ApplicationRunner {
 					"Sätt lösenordet med POST /api/v1/auth/set-password."));
 	}
 
-	/** Stänger appen efter en återställning. Ersätts i tester. */
-	void exit() {
-		System.exit(SpringApplication.exit(context, () -> 0));
+	/** Stänger Spring-kontexten och därefter JVM:en med kod 0 efter en återställning. */
+	private void exit() {
+		jvmExit.accept(SpringApplication.exit(context, () -> 0));
 	}
 
 	private static void logCode(String before, UserAccount admin, NewSetupCode code, String after) {
