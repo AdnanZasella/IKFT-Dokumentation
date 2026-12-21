@@ -6,6 +6,8 @@ node_modules/
 .vite/
 dist/
 *.tsbuildinfo
+# Startprompt för nästa session, med lokala sökvägar. Bara lokalt.
+NEXT-PROMPT.md
 # Skärmbilder och loggar från Playwright MCP (docs/07-teststrategi.md, nivå 5). Bara lokalt.
 .playwright-mcp/
 # Förebilder för designen med andras namn och produkter. Bara lokalt, repot är publikt (design/README.md).
