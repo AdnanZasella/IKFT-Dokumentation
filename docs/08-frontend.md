@@ -69,8 +69,9 @@ Admin-appen är ett verktyg och behöver inte se ut som hemsidan: lugn, läsbar 
 - **Former:** tunna kanter, små rundningar, inga skuggor och inga gradienter. Synlig fokusmarkering på allt som går att
   tangentbordsstyra.
 - **Logiska egenskaper** (`ps-`, `pe-`, `text-start`), så att samma utseende fungerar höger-till-vänster.
-- **Byggstenar** i `admin/src/ui/`: `TextField` (etikett och fel kopplade till fältet), `Button` och `Alert`. Radix
-  läggs till när första dialogen eller menyn behövs (skalet, #49).
+- **Byggstenar** i `admin/src/ui/`: `TextField` (etikett och fel kopplade till fältet), `Button`, `Alert` (fel, läses
+  upp direkt) och `Notice` (information som en påminnelse, utan `role="alert"`). Mobilmenyn i skalet (#49) är en
+  enkel utfällbar knapp (`aria-expanded`) och behöver inte Radix. Radix läggs till när första dialogen behövs.
 
 ### Körmiljö
 
@@ -102,10 +103,17 @@ tabellen eller formuläret. Navigeringen visar bara det rollen får använda och
 
 Dokumenteraren har bara ett urval: Översikt, Sammankomster, Möten, Medlemmar (skrivskyddat) och Konto.
 
+**Skalet** (`admin/src/app/AppShell.tsx`) har sidans enda `<main>`, en länk för att hoppa till innehållet, och vem som
+är inloggad med utloggning längst ned i navigeringen. Sektionerna står i `admin/src/app/navigation.ts` med de roller
+som får använda dem. Adresserna är på engelska: `/` (Översikt), och för bara Admin `/documenters` och `/audit-log`.
+Sidorna för bara Admin ligger bakom `RequireRole`: en Dokumenterare som går dit får sidan "Ingen behörighet", och en
+utloggad skickas till inloggningen. De två finns som platshållare redan från #49, så att spärren gäller från början,
+men visas i navigeringen först när de är byggda.
+
 ### Första sidorna
 
 1. Inloggning, och därefter tvingat lösenordsbyte (klart, #48).
-2. Skal med navigering, och Översikt.
+2. Skal med navigering, och Översikt (klart, #49).
 3. Medlemmar, Dokumenterare, Ändringslogg och Konto.
 
 Det första E2E-flödet är första inloggningen med tvingat lösenordsbyte

@@ -3,6 +3,7 @@ import { HttpResponse } from "msw";
 import { CSRF_COOKIE } from "../api/csrf";
 import type { paths } from "../api/schema";
 import type { AccountInfo, ProblemDetail } from "../api/types";
+import type { CurrentAssignment } from "../overview/useCurrentAssignment";
 
 /**
  * Adressen till en endpoint i MSW-form. Parametern är en adress ur kontraktet (`paths`), så en mock för en endpoint
@@ -15,6 +16,11 @@ export function endpoint(path: keyof paths): string {
 /** Ett konto som svar på `GET /auth/me`. Kroppen är typad efter kontraktet. */
 export function accountInfo(overrides: Partial<AccountInfo> = {}): AccountInfo {
   return { role: "ADMIN", holderName: "Test Testsson", mustChangePassword: false, ...overrides };
+}
+
+/** Svaret på `GET /documenter-assignment/current`. Som standard är ingen utsedd. Typad efter kontraktet. */
+export function currentAssignment(overrides: Partial<CurrentAssignment> = {}): CurrentAssignment {
+  return { assigned: false, ...overrides };
 }
 
 const TITLES: Record<number, string> = {
