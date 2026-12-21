@@ -1,0 +1,82 @@
+---
+/**
+ * Ramen för varje sida: `lang` och `dir` på `<html>` (arabiska vänds höger-till-vänster), sidhuvud, remsan som säger
+ * att allt är exempeldata, sidans enda `<main>` och sidfot.
+ */
+import "../styles/global.css";
+
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { directionOf, type Language, t } from "../i18n";
+import type { Section } from "../navigation";
+
+interface Props {
+  lang: Language;
+  /** Sidans namn. Fliken visar "namn – IKFT". */
+  title: string;
+  section?: Section | undefined;
+}
+
+const { lang, title, section } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang} dir={directionOf(lang)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Prototypen ska inte hamna i sökmotorer. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title} – {t(lang, "site.short")}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">{t(lang, "site.skipToContent")}</a>
+    <SiteHeader lang={lang} current={section} />
+    <p class="prototype-notice no-print">
+      <span class="container">{t(lang, "prototype.notice")}</span>
+    </p>
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter lang={lang} />
+  </body>
+</html>
+
+<style>
+  /* Syns bara när den får fokus med tangentbordet. */
+  .skip-link {
+    position: absolute;
+    inset-block-start: 8px;
+    inset-inline-start: 8px;
+    z-index: 10;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+    outline-color: var(--color-gold);
+  }
+
+  .prototype-notice {
+    padding-block: 8px;
+    background-color: var(--color-reminder);
+    border-block-end: 1px solid var(--color-reminder-line);
+    color: var(--color-reminder-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .prototype-notice .container {
+    display: block;
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

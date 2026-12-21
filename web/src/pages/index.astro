@@ -1,0 +1,24 @@
+---
+/**
+ * `/` skickar vidare till den svenska startsidan. Sidan är statisk, så det görs med `meta refresh` och en synlig länk
+ * om webbläsaren inte följer den. Svenska är standardspråket (docs/02-hemsida.md).
+ */
+import { localizedPath } from "../i18n";
+
+const target = localizedPath("sv");
+---
+
+<!doctype html>
+<html lang="sv" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <title>IKFT</title>
+  </head>
+  <body>
+    <p><a href={target}>Till startsidan</a> · <a href={localizedPath("ar")} lang="ar">إلى الصفحة الرئيسية</a></p>
+  </body>
+</html>

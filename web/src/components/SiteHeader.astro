@@ -1,0 +1,170 @@
+---
+/**
+ * Sidhuvudet: föreningens märke, huvudmenyn och språkväljaren. Menyn visar bara sidor som finns (docs/08-frontend.md,
+ * grenen prototyp/design). "Stöd moskén" står sist i menyn och ser ut som en guldknapp, som i designförslaget.
+ */
+import { type Language, localizedPath, t } from "../i18n";
+import { NAV_LINKS, type Section } from "../navigation";
+import LanguageSwitch from "./LanguageSwitch.astro";
+
+interface Props {
+  lang: Language;
+  /** Sektionen som sidan hör till. Länken får `aria-current="page"`. */
+  current?: Section | undefined;
+}
+
+const { lang, current } = Astro.props;
+---
+
+<header class="site-header no-print">
+  <div class="container bar">
+    <a class="brand" href={localizedPath(lang)}>
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round"
+          ><path d="M4 21V11a8 8 0 0 1 16 0v10M2 21h20M12 3V1M9 21v-5a3 3 0 0 1 6 0v5"></path></svg
+        >
+      </span>
+      <span class="brand-text">
+        <span class="brand-short" lang="sv">{t(lang, "site.short")}</span>
+        <span class="brand-name">{t(lang, "site.name")}</span>
+      </span>
+    </a>
+
+    <LanguageSwitch lang={lang} />
+
+    <nav class="nav" aria-label={t(lang, "nav.label")}>
+      <ul>
+        {
+          NAV_LINKS.map(({ section, path, label }) => (
+            <li>
+              <a
+                href={localizedPath(lang, path)}
+                class:list={[section === "support" ? "button button--gold support" : "nav-link"]}
+                aria-current={section === current ? "page" : undefined}
+              >
+                {t(lang, label)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background-color: var(--color-surface);
+    border-block-end: 1px solid var(--color-card-line);
+  }
+
+  /* Mobil: märket och språkväljaren på första raden, menyn under. Bred skärm: allt på en rad. */
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand switch"
+      "nav nav";
+    align-items: center;
+    gap: 12px 16px;
+    padding-block: 12px;
+  }
+
+  @media (min-width: 64rem) {
+    .bar {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: "brand nav switch";
+      padding-block: 14px;
+    }
+  }
+
+  .brand {
+    grid-area: brand;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background-color: var(--color-accent);
+    color: var(--color-gold);
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+
+  .brand-short {
+    font-family: var(--font-body);
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .brand-name {
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+
+  .nav {
+    grid-area: nav;
+  }
+
+  .nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 64rem) {
+    .nav ul {
+      justify-content: flex-end;
+      gap: 8px 16px;
+    }
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 8px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .nav-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Aktuell sida: fet text och en guldlinje under. Linjen är prydnad, fetstilen och aria-current bär betydelsen. */
+  .nav-link[aria-current="page"] {
+    font-weight: 700;
+    box-shadow: inset 0 -2px 0 var(--color-gold);
+  }
+
+  .support {
+    min-height: 44px;
+    padding-inline: 18px;
+    border-radius: 10px;
+  }
+
+  /* Guldknappen är redan markerad som knapp. Aktuell sida visas med en mörkgrön kant. */
+  .support[aria-current="page"] {
+    border-color: var(--color-accent);
+  }
+</style>

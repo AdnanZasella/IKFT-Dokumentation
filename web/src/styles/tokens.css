@@ -1,0 +1,49 @@
+/*
+  Hemsidans designvariabler, efter designförslaget (design/README.md). Färgerna är kopierade från admin-appens
+  admin/src/styles.css, inte delade: hemsidan och admin-appen byggs var för sig (docs/08-frontend.md). Ändras en färg
+  i den ena ska den andra följa med om de fortfarande ska se lika ut.
+
+  Kontrast (WCAG AA): alla textpar ger minst 4.5:1. Guld är bara bakgrund med mörkgrön text, och ljust guld är bara
+  text på mörkgrönt, aldrig på papper eller vitt (drygt 2:1).
+*/
+:root {
+  --color-paper: #f6f4ee;
+  --color-surface: #ffffff;
+  --color-ink: #14231c;
+  --color-muted: #55605a;
+  /* Brödtext i kort, lite mörkare än dämpad. */
+  --color-body: #44504a;
+  /* Kanter på knappar med kontur: minst 3:1 mot bakgrunden (WCAG 1.4.11). */
+  --color-line: #7a847c;
+  /* Kanter på kort och tabellrader. Bara prydnad. */
+  --color-card-line: #e4e0d5;
+  --color-row-line: #eeebe2;
+  /* Fredagar och andra markerade rader. */
+  --color-highlight: #fbf8f0;
+
+  /* Mörkgrön: rubriker, knappar, hjälten och sidfoten. */
+  --color-accent: #0f3b2e;
+  --color-accent-strong: #174a3a;
+  --color-footer: #0b2e24;
+  --color-gold: #c9a24a;
+  --color-gold-light: #e6c77a;
+  /* Text och kanter på mörkgrönt. */
+  --color-on-accent: #ffffff;
+  --color-on-accent-muted: #d3dfd7;
+  --color-on-accent-line: #b9cbbf;
+
+  /* Påminnelse, till exempel nästa bön och exempelremsan. */
+  --color-reminder: #fbf1d9;
+  --color-reminder-line: #d9b45f;
+  --color-reminder-ink: #4a3608;
+
+  /* Typsnitten ligger som egna filer (global.css). Arabiska familjer väljs med :lang(ar). */
+  --font-body: "Inter Variable", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-heading: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
+  --font-body-ar: "IBM Plex Sans Arabic", "Inter Variable", system-ui, Tahoma, sans-serif;
+  --font-heading-ar: "Noto Naskh Arabic Variable", "IBM Plex Sans Arabic", serif;
+
+  --radius-card: 18px;
+  --radius-button: 12px;
+  --content-width: 1200px;
+}

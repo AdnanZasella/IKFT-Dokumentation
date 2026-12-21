@@ -1,0 +1,46 @@
+---
+/**
+ * Språkväljaren: en länk till samma sida på det andra språket. Länktexten är språkets eget namn ("العربية" eller
+ * "Svenska") och märks med `lang`, så att skärmläsare uttalar den rätt.
+ */
+import { type Language, otherLanguage, switchLanguagePath, t } from "../i18n";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const other = otherLanguage(lang);
+---
+
+<a class="switch" href={switchLanguagePath(Astro.url.pathname, other)} lang={other} hreflang={other}>
+  {t(lang, "language.other")}
+</a>
+
+<style>
+  .switch {
+    grid-area: switch;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 16px;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background-color: var(--color-surface);
+    text-decoration: none;
+    font-size: 0.9375rem;
+  }
+
+  .switch:lang(ar) {
+    font-family: var(--font-body-ar);
+  }
+
+  .switch:lang(sv) {
+    font-family: var(--font-body);
+  }
+
+  .switch:hover {
+    background-color: var(--color-paper);
+  }
+</style>

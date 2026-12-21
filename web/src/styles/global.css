@@ -1,0 +1,193 @@
+/* Typsnitten ligger som egna filer i sidan (docs/08-frontend.md). Astro bygger in dem, ingen typsnittstjänst anropas. */
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/source-serif-4/wght.css";
+@import "@fontsource-variable/noto-naskh-arabic/wght.css";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+@import "@fontsource/ibm-plex-sans-arabic/700.css";
+@import "./tokens.css";
+
+/*
+  Använd logiska egenskaper (margin-inline-start, padding-inline, inset-inline-start, text-align: start) i stället för
+  left och right, så att samma regler fungerar höger-till-vänster på arabiska.
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+html:lang(ar) {
+  font-family: var(--font-body-ar);
+  /* Arabisk skrift behöver mer radavstånd. */
+  line-height: 1.8;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-accent);
+}
+
+:lang(ar) :is(h1, h2, h3) {
+  font-family: var(--font-heading-ar);
+  line-height: 1.5;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+a:hover {
+  color: var(--color-accent-strong);
+}
+
+/* Tider och siffror i tabeller står i jämna kolumner. */
+time,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+  Synlig fokusmarkering för tangentbordsanvändare. Mörkgrön på ljusa ytor och guld på mörkgröna (klassen on-dark),
+  så att den ger minst 3:1 mot bakgrunden. Guld på papper ger bara drygt 2:1.
+*/
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--color-gold);
+}
+
+/* Sidans innehållsbredd, med luft på sidorna på mobil. */
+.container {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 48rem) {
+  .container {
+    padding-inline: 24px;
+  }
+}
+
+/* Döljs för ögat men läses av skärmläsare. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Pilar som pekar framåt i läsriktningen (→) vänds på arabiska. */
+[dir="rtl"] .flip-rtl {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+/* Knappar och länkar som ser ut som knappar. Minst 44 px höga. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding-inline: 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Guld med mörkgrön text: "Stöd moskén". */
+.button--gold {
+  background-color: var(--color-gold);
+  color: var(--color-accent);
+}
+
+.button--gold:hover {
+  background-color: var(--color-gold-light);
+  color: var(--color-accent);
+}
+
+/* Mörkgrön med vit text. */
+.button--primary {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.button--primary:hover {
+  background-color: var(--color-accent-strong);
+  color: var(--color-on-accent);
+}
+
+/* Kontur på ljus bakgrund. */
+.button--outline {
+  background-color: var(--color-surface);
+  border-color: var(--color-line);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* Kontur på mörkgrönt, som "Bli medlem" i hjälten. */
+.button--outline-on-dark {
+  border-color: var(--color-on-accent-line);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+
+.button--outline-on-dark:hover {
+  background-color: var(--color-accent-strong);
+  color: var(--color-on-accent);
+}
+
+/* Utskrift: bara innehållet, svart på vitt. Sidhuvud, remsa och sidfot märks med no-print. */
+@media print {
+  html,
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,49 @@
+---
+/**
+ * Sidfoten: föreningens namn, adressen (en platshållare tills föreningen har gett den) och en diskret länk till
+ * inloggningen för Admin och Dokumenterare (docs/02-hemsida.md).
+ */
+import { type Language, t } from "../i18n";
+import { ADMIN_LOGIN_URL } from "../site";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+---
+
+<footer class="site-footer on-dark no-print">
+  <div class="container row">
+    <p>{t(lang, "site.name")} · {t(lang, "footer.address")}</p>
+    <a href={ADMIN_LOGIN_URL}>{t(lang, "footer.login")}</a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--color-footer);
+    color: var(--color-on-accent-muted);
+    font-size: 0.875rem;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-block: 24px;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-on-accent-line);
+  }
+
+  a:hover {
+    color: var(--color-on-accent);
+  }
+</style>

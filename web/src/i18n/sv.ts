@@ -1,0 +1,37 @@
+/**
+ * Hemsidans fasta texter på svenska. Filen avgör vilka nycklar som finns: `ar.ts` måste ha samma nycklar, annars går
+ * typkontrollen inte igenom. `{namn}` i en text fylls i när texten visas, se `t` i `index.ts`.
+ */
+export const sv = {
+  "site.short": "IKFT",
+  "site.name": "Islamiska Kulturföreningen i Trollhättan",
+  "site.skipToContent": "Hoppa till innehållet",
+
+  "nav.label": "Huvudmeny",
+  "nav.prayerTimes": "Bönetider",
+  "nav.activities": "Verksamhet",
+  "nav.membership": "Bli medlem",
+  "nav.support": "Stöd moskén",
+
+  // Namnet på det andra språket, skrivet på det språket. Visas i språkväljaren.
+  "language.other": "العربية",
+
+  "prototype.notice": "Prototyp: allt på sidan är exempeldata, inte föreningens riktiga uppgifter.",
+
+  "footer.address": "[ADRESS]",
+  "footer.login": "Logga in",
+
+  "home.title": "Startsida",
+  "home.eyebrow": "Välkommen till moskén i Trollhättan",
+  "home.heading": "En plats för bön, kunskap och gemenskap",
+  "home.lead": "Föreningen samlar barn, unga och vuxna till bön, studier och möten. Alla är välkomna.",
+
+  "prayerTimes.title": "Bönetider",
+  "activities.title": "Verksamhet",
+  "support.title": "Stöd moskén",
+  "membership.title": "Bli medlem",
+
+  "page.comingSoon": "Sidan byggs i nästa steg.",
+} as const;
+
+export type MessageKey = keyof typeof sv;

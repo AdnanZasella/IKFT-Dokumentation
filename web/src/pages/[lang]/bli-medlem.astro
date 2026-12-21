@@ -1,0 +1,17 @@
+---
+/** Bli medlem. Texten om att processen inte är bestämd kommer i steg 4. */
+import PageIntro from "../../components/PageIntro.astro";
+import { languageFrom, languagePaths, t } from "../../i18n";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export const getStaticPaths = languagePaths;
+
+const lang = languageFrom(Astro.params.lang);
+---
+
+<BaseLayout lang={lang} title={t(lang, "membership.title")} section="membership">
+  <div class="container">
+    <PageIntro title={t(lang, "membership.title")} />
+    <p>{t(lang, "page.comingSoon")}</p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,50 @@
+---
+/** Sidans rubrik (sidans enda h1) med en valfri ingress under. Innehåll i `<slot />` hamnar bredvid, t.ex. knappar. */
+interface Props {
+  title: string;
+  lead?: string | undefined;
+}
+
+const { title, lead } = Astro.props;
+---
+
+<div class="intro">
+  <div class="text">
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+  <slot />
+</div>
+
+<style>
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 24px;
+    padding-block: 40px 24px;
+  }
+
+  @media (min-width: 48rem) {
+    .intro {
+      padding-block: 56px 28px;
+    }
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 44rem;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 5vw, 3rem);
+  }
+
+  .lead {
+    font-size: 1.125rem;
+    color: var(--color-muted);
+  }
+</style>
