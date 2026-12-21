@@ -1,11 +1,31 @@
 import type { ProblemDetail } from "./types";
 
+/**
+ * Vilken sorts fel det var, så att texten kan väljas på användarens språk (`useFailureText` i `i18n/language.ts`).
+ * `request` är övriga fel i begäran: där finns bara backendens svenska `detail`, om den finns.
+ */
+export type FailureReason =
+  | { kind: "network" }
+  | { kind: "server" }
+  | { kind: "rateLimited"; waitSeconds?: number }
+  | { kind: "unauthorized" }
+  | { kind: "request"; hasDetail: boolean };
+
 /** Ett misslyckat anrop, beskrivet så att en sida kan visa det. */
 export interface Failure {
-  /** Texten för hela formuläret. */
+  /** Texten för hela formuläret, på svenska. Backendens `detail` när den finns. */
   message: string;
   /** Fel per fält, ur `errors` i svaret (400 med ogiltiga fält). Nyckeln är fältets namn i förfrågan. */
   fields: Record<string, string>;
+  reason: FailureReason;
+}
+
+/** Ett misslyckande som kastas, till exempel ur en mutation, med beskrivningen kvar. */
+export class FailureError extends Error {
+  constructor(readonly failure: Failure) {
+    super(failure.message);
+    this.name = "FailureError";
+  }
 }
 
 export type Outcome<D> = { ok: true; data: D } | { ok: false; failure: Failure };
@@ -23,17 +43,23 @@ export function retryAfterSeconds(response: Response): number | undefined {
   return Number(value);
 }
 
-/** En väntetid i sekunder som text: "30 sekunder", "1 minut", "15 minuter", "3 timmar". Avrundas uppåt. */
-export function formatWait(seconds: number): string {
+/** En väntetid i sekunder avrundad uppåt till sekunder, minuter (under 2 timmar) eller timmar. */
+export function waitAmount(seconds: number): { value: number; unit: "second" | "minute" | "hour" } {
   if (seconds < 60) {
-    const s = Math.max(1, Math.ceil(seconds));
-    return s === 1 ? "1 sekund" : `${String(s)} sekunder`;
+    return { value: Math.max(1, Math.ceil(seconds)), unit: "second" };
   }
   const minutes = Math.ceil(seconds / 60);
   if (minutes < 120) {
-    return minutes === 1 ? "1 minut" : `${String(minutes)} minuter`;
+    return { value: minutes, unit: "minute" };
   }
-  return `${String(Math.ceil(minutes / 60))} timmar`;
+  return { value: Math.ceil(minutes / 60), unit: "hour" };
+}
+
+/** En väntetid i sekunder som text: "30 sekunder", "1 minut", "15 minuter", "3 timmar". Avrundas uppåt. */
+export function formatWait(seconds: number): string {
+  const { value, unit } = waitAmount(seconds);
+  const words = { second: ["sekund", "sekunder"], minute: ["minut", "minuter"], hour: ["timme", "timmar"] }[unit];
+  return `${String(value)} ${value === 1 ? words[0] : words[1]}`;
 }
 
 /** En kropp som liknar ett felsvar. Svar från en proxy eller felsida kan ha vilken form som helst. */
@@ -78,16 +104,22 @@ export function describeFailure(response: Response, body: unknown): Failure {
           ? "För många misslyckade försök. Försök igen senare."
           : `För många misslyckade försök. Försök igen om ${formatWait(wait)}.`,
       fields,
+      reason: { kind: "rateLimited", waitSeconds: wait },
     };
   }
   if (response.status >= 500) {
-    return { message: SERVER_MESSAGE, fields };
+    return { message: SERVER_MESSAGE, fields, reason: { kind: "server" } };
   }
-  return { message: problem?.detail ?? FALLBACK_MESSAGE, fields };
+  const detail = problem?.detail;
+  return {
+    message: detail ?? FALLBACK_MESSAGE,
+    fields,
+    reason: response.status === 401 ? { kind: "unauthorized" } : { kind: "request", hasDetail: detail !== undefined },
+  };
 }
 
 export function networkFailure(): Failure {
-  return { message: NETWORK_MESSAGE, fields: {} };
+  return { message: NETWORK_MESSAGE, fields: {}, reason: { kind: "network" } };
 }
 
 /**

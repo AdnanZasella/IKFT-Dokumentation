@@ -1,4 +1,6 @@
 import type { AccountInfo } from "../api/types";
+import { type Language, translate } from "../i18n/language";
+import type { MessageKey } from "../i18n/sv";
 import type { IconName } from "../ui/icons";
 
 /** Kontots roll, som backenden anger den. */
@@ -6,7 +8,8 @@ export type Role = AccountInfo["role"];
 
 export interface NavItem {
   to: string;
-  label: string;
+  /** Namnet i menyn, som nyckel i översättningsfilerna (`i18n/sv.ts`). */
+  labelKey: MessageKey;
   icon: IconName;
   /** De roller som får använda sektionen. Backenden kontrollerar behörigheten oavsett. */
   roles: readonly Role[];
@@ -17,7 +20,7 @@ export interface NavItem {
  * Layout): Medlemmar, Dokumenterare, Ändringslogg och Konto läggs till i #50–#52.
  */
 export const NAV_ITEMS: readonly NavItem[] = [
-  { to: "/", label: "Översikt", icon: "home", roles: ["ADMIN", "DOCUMENTER"] },
+  { to: "/", labelKey: "nav.overview", icon: "home", roles: ["ADMIN", "DOCUMENTER"] },
 ];
 
 /** Sektionerna som rollen får använda. */
@@ -25,9 +28,9 @@ export function navItemsFor(role: Role, items: readonly NavItem[] = NAV_ITEMS): 
   return items.filter((item) => item.roles.includes(role));
 }
 
-const ROLE_LABELS: Record<Role, string> = { ADMIN: "Admin", DOCUMENTER: "Dokumenterare" };
+const ROLE_KEYS: Record<Role, MessageKey> = { ADMIN: "role.ADMIN", DOCUMENTER: "role.DOCUMENTER" };
 
-/** Rollens namn som det visas för användaren. */
-export function roleLabel(role: Role): string {
-  return ROLE_LABELS[role];
+/** Rollens namn som det visas för användaren, på språket. */
+export function roleLabel(role: Role, language: Language = "sv"): string {
+  return translate(language, ROLE_KEYS[role]);
 }

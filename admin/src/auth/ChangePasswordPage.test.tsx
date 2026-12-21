@@ -38,7 +38,10 @@ describe("det tvingade lösenordsbytet", () => {
     expect(screen.getByLabelText("Nuvarande lösenord")).toHaveAttribute("autocomplete", "current-password");
     expect(screen.getByLabelText("Nytt lösenord")).toHaveAttribute("autocomplete", "new-password");
     expect(screen.getByLabelText("Upprepa nytt lösenord")).toHaveAttribute("type", "password");
-    expect(screen.getAllByRole("button").map((knapp) => knapp.textContent)).toEqual(["Byt lösenord", "Logga ut"]);
+    // Språkväxeln finns också, men den byter bara språk och leder inte förbi lösenordsbytet.
+    const sprakvaxel = screen.getByRole("group", { name: "Språk" });
+    const handlingar = screen.getAllByRole("button").filter((knapp) => !sprakvaxel.contains(knapp));
+    expect(handlingar.map((knapp) => knapp.textContent)).toEqual(["Byt lösenord", "Logga ut"]);
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
   });
 

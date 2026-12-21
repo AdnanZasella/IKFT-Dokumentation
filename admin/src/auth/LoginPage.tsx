@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
-import { outcome } from "../api/errors";
+import { type Failure, outcome } from "../api/errors";
 import { setSession, useApi, useServices } from "../app/services";
+import { useFailureText, useT } from "../i18n/language";
 import { Alert } from "../ui/Alert";
 import { Button } from "../ui/Button";
 import { TextField } from "../ui/TextField";
@@ -22,7 +23,9 @@ interface LoginForm {
 export function LoginPage() {
   const api = useApi();
   const { queryClient } = useServices();
-  const [failure, setFailure] = useState<string | null>(null);
+  const t = useT();
+  const failureText = useFailureText();
+  const [failure, setFailure] = useState<Failure | null>(null);
   const {
     register,
     handleSubmit,
@@ -33,7 +36,7 @@ export function LoginPage() {
     setFailure(null);
     const result = await outcome(() => api.POST("/api/v1/auth/login", { body: values }));
     if (!result.ok) {
-      setFailure(result.failure.message);
+      setFailure(result.failure);
       return;
     }
     // Cachad data från ett tidigare konto i samma webbläsare tas bort, så att den nya användaren inte ser den.
@@ -41,27 +44,27 @@ export function LoginPage() {
   }
 
   return (
-    <AuthLayout title="Inloggning">
+    <AuthLayout title={t("login.title")}>
       <form onSubmit={(event) => void handleSubmit(onSubmit)(event)} noValidate className="flex flex-col gap-4">
-        {failure ? <Alert>{failure}</Alert> : null}
+        {failure ? <Alert>{failureText(failure)}</Alert> : null}
         <TextField
-          label="Användarnamn"
+          label={t("login.username")}
           autoComplete="username"
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
           error={errors.username?.message}
-          {...register("username", { required: "Fyll i användarnamn." })}
+          {...register("username", { required: t("login.usernameRequired") })}
         />
         <TextField
-          label="Lösenord"
+          label={t("login.password")}
           type="password"
           autoComplete="current-password"
           error={errors.password?.message}
-          {...register("password", { required: "Fyll i lösenord." })}
+          {...register("password", { required: t("login.passwordRequired") })}
         />
         <Button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Loggar in…" : "Logga in"}
+          {isSubmitting ? t("login.submitting") : t("login.submit")}
         </Button>
       </form>
     </AuthLayout>

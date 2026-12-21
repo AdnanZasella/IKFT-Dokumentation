@@ -7,6 +7,7 @@ import "./styles.css";
 import { routes } from "./app/routes";
 import { ServicesProvider } from "./app/ServicesProvider";
 import { createServices } from "./app/services";
+import { LanguageProvider } from "./i18n/LanguageProvider";
 
 const services = createServices();
 const router = createBrowserRouter(routes);
@@ -18,8 +19,10 @@ if (!root) {
 
 createRoot(root).render(
   <StrictMode>
-    <ServicesProvider services={services}>
-      <RouterProvider router={router} />
-    </ServicesProvider>
+    <LanguageProvider>
+      <ServicesProvider services={services}>
+        <RouterProvider router={router} />
+      </ServicesProvider>
+    </LanguageProvider>
   </StrictMode>,
 );

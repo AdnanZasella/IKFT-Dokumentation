@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 
+import { directionOf, translate, useLanguage, useT } from "../i18n/language";
 import { Brand } from "../ui/Brand";
+import { LanguageSwitch } from "../ui/LanguageSwitch";
 
 /**
  * Ramen runt sidorna som visas före själva appen: inloggning och tvingat lösenordsbyte. En mörkgrön yta med föreningens
@@ -8,10 +10,15 @@ import { Brand } from "../ui/Brand";
  * ytan överst.
  */
 export function AuthLayout({ title, children }: { title: string; children: ReactNode }) {
+  const t = useT();
+  const { language } = useLanguage();
+  // Under devisen står den på det andra språket, som en hälsning till den som läser det.
+  const other = language === "sv" ? "ar" : "sv";
+
   return (
     <div className="flex min-h-dvh flex-col bg-paper md:flex-row">
       <section
-        aria-label="Om admin-appen"
+        aria-label={t("auth.about")}
         className="on-dark relative flex flex-col justify-between gap-8 overflow-hidden bg-accent px-6 py-8 text-on-accent md:w-1/2 md:p-14"
       >
         <StarPattern />
@@ -19,19 +26,18 @@ export function AuthLayout({ title, children }: { title: string; children: React
           <Brand />
         </div>
         <div className="relative flex max-w-md flex-col gap-3">
-          <p className="text-2xl leading-tight font-bold text-white md:text-4xl">
-            Föreningens arbete, samlat på ett ställe.
-          </p>
-          <p className="hidden text-base leading-relaxed text-on-accent-muted md:block">
-            Medlemmar, sammankomster, möten och dokumentation för Admin och föreningens dokumenterare.
-          </p>
-          <p lang="ar" dir="rtl" className="text-lg leading-relaxed text-gold-light">
-            عمل الجمعية في مكان واحد
+          <p className="text-2xl leading-tight font-bold text-white md:text-4xl">{t("auth.tagline")}</p>
+          <p className="hidden text-base leading-relaxed text-on-accent-muted md:block">{t("auth.description")}</p>
+          <p lang={other} dir={directionOf(other)} className="text-lg leading-relaxed text-gold-light">
+            {translate(other, "auth.tagline")}
           </p>
         </div>
       </section>
       <main className="flex flex-1 items-center justify-center px-4 py-10 md:px-6">
         <div className="flex w-full max-w-100 flex-col gap-6">
+          <div className="flex justify-end">
+            <LanguageSwitch />
+          </div>
           <h1 className="text-3xl font-bold text-accent">{title}</h1>
           <div className="rounded-[18px] border border-card-line bg-surface p-6 md:p-7">{children}</div>
         </div>

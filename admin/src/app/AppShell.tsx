@@ -2,10 +2,12 @@ import { useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
 
 import { useLogout } from "../auth/useLogout";
+import { useFailureText, useLanguage, useT } from "../i18n/language";
 import { Alert } from "../ui/Alert";
 import { Brand } from "../ui/Brand";
 import { IconGlyph } from "../ui/icons";
 import { initials } from "../ui/initials";
+import { LanguageSwitch } from "../ui/LanguageSwitch";
 import { navItemsFor, roleLabel } from "./navigation";
 import { useSession } from "./session";
 
@@ -18,6 +20,9 @@ import { useSession } from "./session";
 export function AppShell() {
   const { data: session } = useSession();
   const logout = useLogout();
+  const t = useT();
+  const { language } = useLanguage();
+  const failureText = useFailureText();
   // Menyn minns adressen den öppnades på och räknas som stängd så fort adressen ändras, oavsett om användaren valde en
   // sida i menyn, en länk på sidan eller webbläsarens bakåtknapp.
   const { pathname } = useLocation();
@@ -36,7 +41,7 @@ export function AppShell() {
         href="#innehall"
         className="sr-only focus:not-sr-only focus:fixed focus:start-2 focus:top-2 focus:z-10 focus:rounded-sm focus:border focus:border-line focus:bg-surface focus:px-3 focus:py-2"
       >
-        Hoppa till innehållet
+        {t("shell.skipToContent")}
       </a>
       <div className="min-h-dvh md:grid md:grid-cols-[16.5rem_1fr]">
         {/* Mörkgrön sidomeny. På mobil en list överst, och utfälld täcker menyn hela skärmen. */}
@@ -53,11 +58,11 @@ export function AppShell() {
               onClick={() => setMenuOpenOn(menuOpen ? null : pathname)}
             >
               <IconGlyph name={menuOpen ? "close" : "menu"} />
-              Meny
+              {t("shell.menu")}
             </button>
           </div>
           <div id="huvudmeny" className={`${menuOpen ? "flex" : "hidden"} flex-1 flex-col gap-6 px-4 pb-4 md:flex`}>
-            <nav aria-label="Huvudmeny">
+            <nav aria-label={t("shell.mainMenu")}>
               <ul className="flex flex-col gap-1">
                 {navItemsFor(session.role).map((item) => (
                   <li key={item.to}>
@@ -72,14 +77,14 @@ export function AppShell() {
                       }
                     >
                       <IconGlyph name={item.icon} />
-                      {item.label}
+                      {t(item.labelKey)}
                     </NavLink>
                   </li>
                 ))}
               </ul>
             </nav>
             <div className="mt-auto flex flex-col gap-2">
-              {logout.isError ? <Alert>{logout.error.message}</Alert> : null}
+              {logout.isError ? <Alert>{failureText(logout.error.failure)}</Alert> : null}
               <div className="flex items-center gap-3 rounded-xl bg-accent-strong p-3">
                 {/* Utan namn på innehavaren finns inga initialer, och då visas ingen tom bricka. */}
                 {initials(session.holderName) ? (
@@ -92,25 +97,33 @@ export function AppShell() {
                 ) : null}
                 <p className="flex min-w-0 flex-1 flex-col text-sm">
                   {session.holderName ? <span className="font-semibold text-white">{session.holderName}</span> : null}
-                  <span className="text-on-accent-muted">{roleLabel(session.role)}</span>
+                  <span className="text-on-accent-muted">{roleLabel(session.role, language)}</span>
                 </p>
                 <button
                   type="button"
-                  aria-label="Logga ut"
-                  title="Logga ut"
+                  aria-label={t("common.logout")}
+                  title={t("common.logout")}
                   className="flex size-11 shrink-0 items-center justify-center rounded-[10px] hover:bg-accent disabled:opacity-60"
                   onClick={() => logout.mutate()}
                   disabled={logout.isPending}
                 >
-                  <IconGlyph name="logout" />
+                  {/* Pilen pekar ut ur rutan, och vänds på arabiska så att den pekar åt läsriktningens slut. */}
+                  <span className="inline-flex rtl:-scale-x-100">
+                    <IconGlyph name="logout" />
+                  </span>
                 </button>
               </div>
             </div>
           </div>
         </div>
-        <main id="innehall" tabIndex={-1} className="px-4 py-6 md:px-10 md:py-8">
-          <Outlet />
-        </main>
+        <div className="flex min-w-0 flex-col">
+          <header className="flex justify-end px-4 pt-4 md:px-10 md:pt-6">
+            <LanguageSwitch />
+          </header>
+          <main id="innehall" tabIndex={-1} className="px-4 pt-4 pb-6 md:px-10 md:pb-8">
+            <Outlet />
+          </main>
+        </div>
       </div>
     </>
   );

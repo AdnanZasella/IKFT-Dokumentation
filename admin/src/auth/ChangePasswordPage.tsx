@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
-import { outcome } from "../api/errors";
+import { type Failure, outcome } from "../api/errors";
 import { ME_KEY, useApi, useServices } from "../app/services";
+import { useFailureText, useT } from "../i18n/language";
 import { Alert } from "../ui/Alert";
 import { Button } from "../ui/Button";
 import { TextField } from "../ui/TextField";
@@ -27,7 +28,9 @@ export function ChangePasswordPage() {
   const api = useApi();
   const { queryClient } = useServices();
   const logout = useLogout();
-  const [failure, setFailure] = useState<string | null>(null);
+  const t = useT();
+  const failureText = useFailureText();
+  const [failure, setFailure] = useState<Failure | null>(null);
   const {
     register,
     handleSubmit,
@@ -42,7 +45,7 @@ export function ChangePasswordPage() {
       api.POST("/api/v1/auth/change-password", { body: { currentPassword, newPassword } }),
     );
     if (!result.ok) {
-      const { message, fields } = result.failure;
+      const { fields } = result.failure;
       let shownOnField = false;
       for (const name of ["currentPassword", "newPassword"] as const) {
         const fieldMessage = fields[name];
@@ -52,7 +55,7 @@ export function ChangePasswordPage() {
         }
       }
       if (!shownOnField) {
-        setFailure(message);
+        setFailure(result.failure);
       }
       return;
     }
@@ -61,48 +64,46 @@ export function ChangePasswordPage() {
   }
 
   return (
-    <AuthLayout title="Byt lösenord">
-      <p className="text-sm text-muted">
-        Lösenordet måste bytas innan du kan använda appen. Välj ett nytt lösenord som bara du känner till.
-      </p>
+    <AuthLayout title={t("changePassword.title")}>
+      <p className="text-sm text-muted">{t("changePassword.intro")}</p>
       <form onSubmit={(event) => void handleSubmit(onSubmit)(event)} noValidate className="flex flex-col gap-4">
-        {failure ? <Alert>{failure}</Alert> : null}
+        {failure ? <Alert>{failureText(failure)}</Alert> : null}
         <TextField
-          label="Nuvarande lösenord"
+          label={t("changePassword.current")}
           type="password"
           autoComplete="current-password"
           error={errors.currentPassword?.message}
-          {...register("currentPassword", { required: "Fyll i det nuvarande lösenordet." })}
+          {...register("currentPassword", { required: t("changePassword.currentRequired") })}
         />
         <TextField
-          label="Nytt lösenord"
+          label={t("changePassword.new")}
           type="password"
           autoComplete="new-password"
           error={errors.newPassword?.message}
           {...register("newPassword", {
-            required: "Fyll i ett nytt lösenord.",
+            required: t("changePassword.newRequired"),
             // Upprepningen kontrolleras om när det här fältet ändras, så att ett gammalt "inte lika" inte blir kvar.
             deps: ["confirmPassword"],
           })}
         />
         <TextField
-          label="Upprepa nytt lösenord"
+          label={t("changePassword.repeat")}
           type="password"
           autoComplete="new-password"
           error={errors.confirmPassword?.message}
           {...register("confirmPassword", {
-            required: "Upprepa det nya lösenordet.",
-            validate: (value) => value === getValues("newPassword") || "Lösenorden är inte lika.",
+            required: t("changePassword.repeatRequired"),
+            validate: (value) => value === getValues("newPassword") || t("changePassword.mismatch"),
           })}
         />
         <Button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Byter lösenord…" : "Byt lösenord"}
+          {isSubmitting ? t("changePassword.submitting") : t("changePassword.submit")}
         </Button>
       </form>
       <div className="flex flex-col gap-2 border-t border-line pt-4">
-        {logout.isError ? <Alert>{logout.error.message}</Alert> : null}
+        {logout.isError ? <Alert>{failureText(logout.error.failure)}</Alert> : null}
         <Button variant="secondary" onClick={() => logout.mutate()} disabled={logout.isPending}>
-          Logga ut
+          {t("common.logout")}
         </Button>
       </div>
     </AuthLayout>

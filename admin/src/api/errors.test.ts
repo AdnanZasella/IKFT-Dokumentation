@@ -44,7 +44,11 @@ describe("describeFailure", () => {
   it("visar backendens text för fel i begäran", () => {
     const failure = describeFailure(response(401), { status: 401, detail: "Fel användarnamn eller lösenord." });
 
-    expect(failure).toEqual({ message: "Fel användarnamn eller lösenord.", fields: {} });
+    expect(failure).toEqual({
+      message: "Fel användarnamn eller lösenord.",
+      fields: {},
+      reason: { kind: "unauthorized" },
+    });
   });
 
   it("samlar felen per fält, och den första texten för ett fält vinner", () => {
@@ -79,6 +83,7 @@ describe("describeFailure", () => {
     const failure = describeFailure(response(429, { "Retry-After": "900" }), { status: 429, detail: "Spärrad." });
 
     expect(failure.message).toBe("För många misslyckade försök. Försök igen om 15 minuter.");
+    expect(failure.reason).toEqual({ kind: "rateLimited", waitSeconds: 900 });
   });
 
   it("säger bara 'senare' när Retry-After saknas", () => {
@@ -89,11 +94,13 @@ describe("describeFailure", () => {
     const failure = describeFailure(response(500), { status: 500, detail: "NullPointerException i LoginService" });
 
     expect(failure.message).toBe("Något gick fel hos servern. Försök igen om en stund.");
+    expect(failure.reason).toEqual({ kind: "server" });
   });
 
   it("har en egen text när svaret saknar kropp eller kroppen inte är JSON", () => {
     expect(describeFailure(response(403), undefined).message).toBe("Åtgärden kunde inte genomföras.");
     expect(describeFailure(response(403), "Forbidden").message).toBe("Åtgärden kunde inte genomföras.");
+    expect(describeFailure(response(403), undefined).reason).toEqual({ kind: "request", hasDetail: false });
   });
 });
 
@@ -109,7 +116,10 @@ describe("outcome", () => {
       Promise.resolve({ error: { status: 400, detail: "Fel." }, response: response(400) }),
     );
 
-    expect(result).toEqual({ ok: false, failure: { message: "Fel.", fields: {} } });
+    expect(result).toEqual({
+      ok: false,
+      failure: { message: "Fel.", fields: {}, reason: { kind: "request", hasDetail: true } },
+    });
   });
 
   it("gör ett nätverksfel till ett misslyckande i stället för att kasta", async () => {
@@ -117,7 +127,11 @@ describe("outcome", () => {
 
     expect(result).toEqual({
       ok: false,
-      failure: { message: "Det gick inte att nå servern. Kontrollera anslutningen och försök igen.", fields: {} },
+      failure: {
+        message: "Det gick inte att nå servern. Kontrollera anslutningen och försök igen.",
+        fields: {},
+        reason: { kind: "network" },
+      },
     });
   });
 });

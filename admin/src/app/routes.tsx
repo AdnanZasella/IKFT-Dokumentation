@@ -30,8 +30,8 @@ export const routes: RouteObject[] = [
           {
             element: <RequireRole roles={["ADMIN"]} />,
             children: [
-              { path: "/documenters", element: <Placeholder title="Dokumenterare" /> },
-              { path: "/audit-log", element: <Placeholder title="Ändringslogg" /> },
+              { path: "/documenters", element: <Placeholder titleKey="nav.documenters" /> },
+              { path: "/audit-log", element: <Placeholder titleKey="nav.auditLog" /> },
             ],
           },
         ],

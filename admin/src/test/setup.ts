@@ -20,6 +20,10 @@ afterEach(() => {
   cleanup();
   server.resetHandlers();
   clearCsrfCookie();
+  // Ett test som byter till arabiska ska inte påverka nästa.
+  window.localStorage.clear();
+  document.documentElement.lang = "sv";
+  document.documentElement.dir = "ltr";
 });
 
 afterAll(() => {

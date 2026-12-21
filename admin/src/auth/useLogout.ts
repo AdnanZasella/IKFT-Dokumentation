@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 
-import { outcome } from "../api/errors";
+import { FailureError, outcome } from "../api/errors";
 import { setSession, useApi, useServices } from "../app/services";
 
 /**
@@ -11,11 +11,11 @@ import { setSession, useApi, useServices } from "../app/services";
 export function useLogout() {
   const api = useApi();
   const { queryClient } = useServices();
-  return useMutation({
+  return useMutation<void, FailureError>({
     mutationFn: async () => {
       const result = await outcome(() => api.POST("/api/v1/auth/logout"));
       if (!result.ok) {
-        throw new Error(result.failure.message);
+        throw new FailureError(result.failure);
       }
     },
     onSuccess: () => {

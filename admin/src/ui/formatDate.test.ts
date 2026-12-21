@@ -7,6 +7,10 @@ describe("formatDate", () => {
     expect(formatDate("2026-06-15")).toBe("15 juni 2026");
   });
 
+  it("skriver datumet på arabiska med västerländska siffror", () => {
+    expect(formatDate("2026-12-31", "ar")).toBe("31 ديسمبر 2026");
+  });
+
   it("flyttar inte datumet vid årsskiftet, oavsett tidszon", () => {
     // Testerna körs i en zon efter UTC (vite.config.ts). Där ger den naiva tolkningen fel dag, så testet visar något.
     expect(new Date("2026-12-31").getDate()).toBe(30);

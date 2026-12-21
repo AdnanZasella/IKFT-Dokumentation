@@ -83,6 +83,22 @@ Admin-appen är ett verktyg: lugn och läsbar.
   `icons.tsx` (linjer i textens färg, dolda för skärmläsare). Mobilmenyn i skalet (#49) är en
   enkel utfällbar knapp (`aria-expanded`) och behöver inte Radix. Radix läggs till när första dialogen behövs.
 
+### Språk (grenen `prototyp/design`)
+
+På main är admin-appen bara på svenska ([Flerspråkighet](02-hemsida.md#flerspråkighet-svenska-och-arabiska)). Prototypen
+prövar svenska och arabiska även i admin-appen.
+
+- **Växeln** Svenska | العربية finns på inloggningen och överst i appen. Valet sparas i webbläsaren (`localStorage`,
+  nyckeln `ikft.sprak`) och sätter `lang` och `dir` på `<html>`, så att hela sidan vänds höger-till-vänster på arabiska.
+- **Fasta texter** ligger i `admin/src/i18n/sv.ts` och `ar.ts`. `sv.ts` avgör vilka nycklar som finns, och typkontrollen
+  stoppar en arabisk fil som saknar en nyckel. Ett test kontrollerar att platshållarna (`{name}`) är desamma. Sidor
+  hämtar texterna med `useT()`, datum med `useFormatDate()` (arabiska månadsnamn, västerländska siffror).
+- **Fel från backenden** är på svenska. Nätverksfel, serverfel, för många försök och misslyckad inloggning har egna
+  texter på båda språken (`failureText`). Övriga fel, och fel per fält, visas med backendens svenska text.
+- **Ikoner med riktning** (utloggningens pil) vänds med `rtl:-scale-x-100`.
+- **De arabiska texterna är ett utkast.** Bara meny, Översikt och roller kommer ur designförslaget. En person med
+  arabiska som modersmål i föreningen ska läsa igenom `ar.ts` innan appen används på arabiska.
+
 ### Körmiljö
 
 - **Lokalt:** Vite-servern proxar `/api` till backenden på `localhost:8080`, så webbläsaren ser en enda ursprung och
