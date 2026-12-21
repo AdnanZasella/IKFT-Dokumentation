@@ -22,6 +22,7 @@ export interface NavItem {
 export const NAV_ITEMS: readonly NavItem[] = [
   { to: "/", labelKey: "nav.overview", icon: "home", roles: ["ADMIN", "DOCUMENTER"] },
   { to: "/members", labelKey: "nav.members", icon: "users", roles: ["ADMIN", "DOCUMENTER"] },
+  { to: "/documenters", labelKey: "nav.documenters", icon: "pen", roles: ["ADMIN"] },
 ];
 
 /** Sektionerna som rollen får använda. */

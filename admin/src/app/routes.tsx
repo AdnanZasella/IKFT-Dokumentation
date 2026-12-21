@@ -2,6 +2,7 @@ import type { RouteObject } from "react-router";
 
 import { ChangePasswordPage } from "../auth/ChangePasswordPage";
 import { LoginPage } from "../auth/LoginPage";
+import { DocumentersPage } from "../documenters/DocumentersPage";
 import { MemberDetailPage } from "../members/MemberDetailPage";
 import { MemberFormPage } from "../members/MemberFormPage";
 import { MembersPage } from "../members/MembersPage";
@@ -37,7 +38,7 @@ export const routes: RouteObject[] = [
               { path: "/members/new", element: <MemberFormPage /> },
               { path: "/members/:id", element: <MemberDetailPage /> },
               { path: "/members/:id/edit", element: <MemberFormPage /> },
-              { path: "/documenters", element: <Placeholder titleKey="nav.documenters" /> },
+              { path: "/documenters", element: <DocumentersPage /> },
               { path: "/audit-log", element: <Placeholder titleKey="nav.auditLog" /> },
             ],
           },

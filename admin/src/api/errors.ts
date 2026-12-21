@@ -123,6 +123,20 @@ export function networkFailure(): Failure {
 }
 
 /**
+ * Kör ett anrop och ger svaret, eller kastar ett `FailureError` som sidan kan visa på valt språk. För TanStack Query,
+ * där ett fel ska kastas.
+ */
+export async function callOrThrow<D>(
+  request: () => Promise<{ data?: D; error?: unknown; response: Response }>,
+): Promise<D> {
+  const result = await outcome(request);
+  if (!result.ok) {
+    throw new FailureError(result.failure);
+  }
+  return result.data as D;
+}
+
+/**
  * Kör ett anrop mot API-klienten och ger antingen svaret eller ett misslyckande som går att visa. Ett
  * nätverksfel (klienten kastar) blir också ett misslyckande, så att en sida inte behöver fånga det själv.
  */

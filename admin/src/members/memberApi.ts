@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { FailureError, outcome } from "../api/errors";
+import { callOrThrow, type FailureError } from "../api/errors";
 import type { components } from "../api/schema";
 import { useApi } from "../app/services";
 
@@ -22,14 +22,7 @@ const memberKey = (id: string) => [...MEMBERS_KEY, id] as const;
 const AUDIT_KEY = ["audit-log"] as const;
 const memberAuditKey = (id: string) => [...AUDIT_KEY, "MEMBER", id] as const;
 
-/** Kör ett anrop och ger svaret, eller kastar ett `FailureError` som sidan kan visa på valt språk. */
-async function call<D>(request: () => Promise<{ data?: D; error?: unknown; response: Response }>): Promise<D> {
-  const result = await outcome(request);
-  if (!result.ok) {
-    throw new FailureError(result.failure);
-  }
-  return result.data as D;
-}
+const call = callOrThrow;
 
 /** Alla medlemmar som rollen får se. Admin får både aktiva och inaktiva, och filtrerar i sidan. */
 export function useMembers() {

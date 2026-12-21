@@ -96,6 +96,15 @@ Admin-appen är ett verktyg: lugn och läsbar.
 - **Formuläret** (`/members/new` och `/members/:id/edit`) tar bara födelsedatum, aldrig personnummer. Fel per fält
   från backenden visas vid fältet.
 
+### Dokumenterare (grenen `prototyp/design`)
+
+- **Sidan** (`/documenters`, bara Admin) visar dagens dokumenterare, påminnelsen om nästa år, och formulär för att utse
+  ordinarie (medlem och startdatum) och tillfällig dokumenterare (medlem och slutdatum). Ett pågående tillfälligt
+  uppdrag avslutas i två steg. Bara aktiva medlemmar går att välja, och backenden avgör vilka datum som gäller.
+- **Tidigare och kommande uppdrag** (en tabell i designförslaget) visas inte: backenden har ingen endpoint för dem.
+- **Inget E2E-test** för att utse: det byter innehavare av kontot Dokumenterare och loggar ut dess sessioner, vilket
+  fäller de andra E2E-testerna som använder den sparade inloggningen. Reglerna testas i backenden och sidan i Vitest.
+
 ### Språk (grenen `prototyp/design`)
 
 På main är admin-appen bara på svenska ([Flerspråkighet](02-hemsida.md#flerspråkighet-svenska-och-arabiska)). Prototypen

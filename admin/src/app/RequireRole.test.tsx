@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 
-import { accountInfo, endpoint, problem } from "../test/mocks";
+import { accountInfo, currentAssignment, endpoint, problem } from "../test/mocks";
 import { renderApp } from "../test/renderApp";
 import { server } from "../test/server";
 
@@ -24,11 +24,15 @@ describe("rollspärren", () => {
   });
 
   it("släpper in Admin", async () => {
-    server.use(http.get(ME, () => HttpResponse.json(accountInfo({ role: "ADMIN" }))));
+    server.use(
+      http.get(ME, () => HttpResponse.json(accountInfo({ role: "ADMIN" }))),
+      http.get(endpoint("/api/v1/documenter-assignment/current"), () => HttpResponse.json(currentAssignment())),
+      http.get(endpoint("/api/v1/members"), () => HttpResponse.json([])),
+    );
 
     renderApp("/documenters");
 
-    expect(await screen.findByRole("heading", { name: "Dokumenterare" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "Dokumenterare" })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Ingen behörighet" })).not.toBeInTheDocument();
   });
 
