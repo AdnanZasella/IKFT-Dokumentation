@@ -12,8 +12,8 @@ export function TextField({ label, error, id, className, ...input }: TextFieldPr
   const inputId = id ?? generatedId;
   const errorId = `${inputId}-error`;
   return (
-    <div className="flex flex-col gap-1">
-      <label htmlFor={inputId} className="text-sm font-medium">
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={inputId} className="text-sm font-semibold text-ink">
         {label}
       </label>
       <input
@@ -21,7 +21,7 @@ export function TextField({ label, error, id, className, ...input }: TextFieldPr
         id={inputId}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className={`rounded-sm border bg-surface px-3 py-2 text-base ${error ? "border-danger" : "border-line"} ${className ?? ""}`}
+        className={`min-h-12 rounded-[10px] border bg-field px-3.5 text-base ${error ? "border-danger" : "border-line"} ${className ?? ""}`}
       />
       {error ? (
         <p id={errorId} className="text-sm text-danger">

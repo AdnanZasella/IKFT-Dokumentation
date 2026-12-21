@@ -4,9 +4,9 @@ import { NAV_ITEMS, navItemsFor, type NavItem, roleLabel } from "./navigation";
 
 // Påhittade sektioner, eftersom bara Översikt är byggd än. Så prövas filtreringen per roll redan nu.
 const ITEMS: NavItem[] = [
-  { to: "/", label: "Översikt", roles: ["ADMIN", "DOCUMENTER"] },
-  { to: "/bara-admin", label: "Bara Admin", roles: ["ADMIN"] },
-  { to: "/bara-dokumenterare", label: "Bara Dokumenterare", roles: ["DOCUMENTER"] },
+  { to: "/", label: "Översikt", icon: "home", roles: ["ADMIN", "DOCUMENTER"] },
+  { to: "/bara-admin", label: "Bara Admin", icon: "home", roles: ["ADMIN"] },
+  { to: "/bara-dokumenterare", label: "Bara Dokumenterare", icon: "home", roles: ["DOCUMENTER"] },
 ];
 
 describe("navItemsFor", () => {

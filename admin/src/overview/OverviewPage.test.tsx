@@ -76,6 +76,18 @@ describe("Översikt", () => {
     renderApp("/");
 
     expect(await screen.findByText(REMINDER_TEXT)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Utse nu" })).toHaveAttribute("href", "/documenters");
+  });
+
+  it("hälsar den inloggade med förnamnet", async () => {
+    server.use(
+      http.get(ME, () => HttpResponse.json(accountInfo({ holderName: "Berit Anna Exempelsson" }))),
+      http.get(CURRENT, () => HttpResponse.json(currentAssignment())),
+    );
+
+    renderApp("/");
+
+    expect(await screen.findByText("Välkommen tillbaka, Berit")).toBeInTheDocument();
   });
 
   it("påminner inte när backenden säger att det inte behövs", async () => {
@@ -89,6 +101,7 @@ describe("Översikt", () => {
     await activeDocumenter();
     expect(await screen.findByText("Ingen dokumenterare är utsedd just nu.")).toBeInTheDocument();
     expect(screen.queryByText(REMINDER_TEXT)).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Utse nu" })).not.toBeInTheDocument();
   });
 
   // Frontenden läser inte rollen: backenden skickar fälten bara till Admin, och utan dem visas ingen påminnelse.

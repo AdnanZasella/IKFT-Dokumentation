@@ -1,14 +1,59 @@
 import type { ReactNode } from "react";
 
-/** Ramen runt sidorna som visas före själva appen: inloggning och tvingat lösenordsbyte. */
+import { Brand } from "../ui/Brand";
+
+/**
+ * Ramen runt sidorna som visas före själva appen: inloggning och tvingat lösenordsbyte. En mörkgrön yta med föreningens
+ * märke och det stilla stjärnmönstret (design/README.md), och formuläret i ett vitt kort. På mobil ligger den gröna
+ * ytan överst.
+ */
 export function AuthLayout({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-6 px-4 py-10">
-      <header className="flex flex-col gap-1">
-        <p className="text-sm text-muted">Islamiska Kulturföreningen i Trollhättan</p>
-        <h1 className="text-2xl font-semibold">{title}</h1>
-      </header>
-      {children}
-    </main>
+    <div className="flex min-h-dvh flex-col bg-paper md:flex-row">
+      <section
+        aria-label="Om admin-appen"
+        className="on-dark relative flex flex-col justify-between gap-8 overflow-hidden bg-accent px-6 py-8 text-on-accent md:w-1/2 md:p-14"
+      >
+        <StarPattern />
+        <div className="relative">
+          <Brand />
+        </div>
+        <div className="relative flex max-w-md flex-col gap-3">
+          <p className="text-2xl leading-tight font-bold text-white md:text-4xl">
+            Föreningens arbete, samlat på ett ställe.
+          </p>
+          <p className="hidden text-base leading-relaxed text-on-accent-muted md:block">
+            Medlemmar, sammankomster, möten och dokumentation för Admin och föreningens dokumenterare.
+          </p>
+          <p lang="ar" dir="rtl" className="text-lg leading-relaxed text-gold-light">
+            عمل الجمعية في مكان واحد
+          </p>
+        </div>
+      </section>
+      <main className="flex flex-1 items-center justify-center px-4 py-10 md:px-6">
+        <div className="flex w-full max-w-100 flex-col gap-6">
+          <h1 className="text-3xl font-bold text-accent">{title}</h1>
+          <div className="rounded-[18px] border border-card-line bg-surface p-6 md:p-7">{children}</div>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+/** Ett åttauddigt stjärnmönster i guld med låg täckning. Bara prydnad. */
+function StarPattern() {
+  return (
+    <svg aria-hidden="true" width="100%" height="100%" className="pointer-events-none absolute inset-0">
+      <defs>
+        <pattern id="stjarnmonster" width="96" height="96" patternUnits="userSpaceOnUse">
+          <g fill="none" stroke="#c9a24a" strokeOpacity="0.28" strokeWidth="1.2">
+            <path d="M24 24h48v48H24z" />
+            <path d="M48 14l34 34-34 34-34-34z" />
+            <circle cx="48" cy="48" r="6" />
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#stjarnmonster)" />
+    </svg>
   );
 }

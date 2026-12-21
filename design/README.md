@@ -41,5 +41,6 @@ Inget är kopierat (text, namn, logotyp).
 
 ## Förebilder som inte checkas in
 
-Skärmbilderna från förebilden ligger i `design/referens-privat/`, som står i `.gitignore`. De visar andras namn och
-produkt och får inte hamna i det publika repot. De finns bara på datorn där de lades in.
+`design/referens-privat/` står i `.gitignore`. På grenen `prototyp/design` ligger där skärmbilder av de 13 vyerna i
+designförslaget. Skärmbilderna från förebilden visar andras namn och produkt och ligger utanför repot. Inget av det får
+hamna i det publika repot.

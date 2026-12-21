@@ -3,7 +3,9 @@ import { NavLink, Outlet, useLocation } from "react-router";
 
 import { useLogout } from "../auth/useLogout";
 import { Alert } from "../ui/Alert";
-import { Button } from "../ui/Button";
+import { Brand } from "../ui/Brand";
+import { IconGlyph } from "../ui/icons";
+import { initials } from "../ui/initials";
 import { navItemsFor, roleLabel } from "./navigation";
 import { useSession } from "./session";
 
@@ -36,21 +38,25 @@ export function AppShell() {
       >
         Hoppa till innehållet
       </a>
-      <div className="min-h-dvh md:grid md:grid-cols-[16rem_1fr]">
-        <div className="border-b border-line bg-surface md:min-h-dvh md:border-e md:border-b-0">
-          <div className="flex items-center justify-between gap-3 px-4 py-3">
-            <p className="font-semibold">IKFT Admin</p>
-            <Button
-              variant="secondary"
-              className="md:hidden"
+      <div className="min-h-dvh md:grid md:grid-cols-[16.5rem_1fr]">
+        {/* Mörkgrön sidomeny. På mobil en list överst, och utfälld täcker menyn hela skärmen. */}
+        <div
+          className={`on-dark bg-accent text-on-accent ${menuOpen ? "fixed inset-0 z-20 flex flex-col overflow-y-auto" : ""} md:sticky md:top-0 md:flex md:h-dvh md:flex-col md:overflow-y-auto`}
+        >
+          <div className="flex items-center justify-between gap-3 px-4 py-4 md:pt-6">
+            <Brand />
+            <button
+              type="button"
+              className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-on-accent/30 px-3 font-semibold text-white hover:bg-accent-strong md:hidden"
               aria-expanded={menuOpen}
               aria-controls="huvudmeny"
               onClick={() => setMenuOpenOn(menuOpen ? null : pathname)}
             >
+              <IconGlyph name={menuOpen ? "close" : "menu"} />
               Meny
-            </Button>
+            </button>
           </div>
-          <div id="huvudmeny" className={`${menuOpen ? "flex" : "hidden"} flex-col gap-6 px-4 pb-4 md:flex`}>
+          <div id="huvudmeny" className={`${menuOpen ? "flex" : "hidden"} flex-1 flex-col gap-6 px-4 pb-4 md:flex`}>
             <nav aria-label="Huvudmeny">
               <ul className="flex flex-col gap-1">
                 {navItemsFor(session.role).map((item) => (
@@ -60,30 +66,49 @@ export function AppShell() {
                       end
                       onClick={() => setMenuOpenOn(null)}
                       className={({ isActive }) =>
-                        `block rounded-sm border-s-4 py-2 ps-3 pe-2 ${
-                          isActive ? "border-accent bg-paper font-semibold" : "border-transparent hover:bg-paper"
+                        `flex min-h-11 items-center gap-3 rounded-[10px] px-3 text-[15px] ${
+                          isActive ? "bg-gold font-semibold text-accent" : "hover:bg-accent-strong"
                         }`
                       }
                     >
+                      <IconGlyph name={item.icon} />
                       {item.label}
                     </NavLink>
                   </li>
                 ))}
               </ul>
             </nav>
-            <div className="flex flex-col gap-2 border-t border-line pt-4">
-              <p className="text-sm">
-                {session.holderName ? <span className="block font-medium">{session.holderName}</span> : null}
-                <span className="text-muted">{roleLabel(session.role)}</span>
-              </p>
+            <div className="mt-auto flex flex-col gap-2">
               {logout.isError ? <Alert>{logout.error.message}</Alert> : null}
-              <Button variant="secondary" onClick={() => logout.mutate()} disabled={logout.isPending}>
-                Logga ut
-              </Button>
+              <div className="flex items-center gap-3 rounded-xl bg-accent-strong p-3">
+                {/* Utan namn på innehavaren finns inga initialer, och då visas ingen tom bricka. */}
+                {initials(session.holderName) ? (
+                  <span
+                    aria-hidden="true"
+                    className="flex size-10 shrink-0 items-center justify-center rounded-full bg-on-accent text-sm font-bold text-accent"
+                  >
+                    {initials(session.holderName)}
+                  </span>
+                ) : null}
+                <p className="flex min-w-0 flex-1 flex-col text-sm">
+                  {session.holderName ? <span className="font-semibold text-white">{session.holderName}</span> : null}
+                  <span className="text-on-accent-muted">{roleLabel(session.role)}</span>
+                </p>
+                <button
+                  type="button"
+                  aria-label="Logga ut"
+                  title="Logga ut"
+                  className="flex size-11 shrink-0 items-center justify-center rounded-[10px] hover:bg-accent disabled:opacity-60"
+                  onClick={() => logout.mutate()}
+                  disabled={logout.isPending}
+                >
+                  <IconGlyph name="logout" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
-        <main id="innehall" tabIndex={-1} className="px-4 py-6 md:px-8 md:py-8">
+        <main id="innehall" tabIndex={-1} className="px-4 py-6 md:px-10 md:py-8">
           <Outlet />
         </main>
       </div>

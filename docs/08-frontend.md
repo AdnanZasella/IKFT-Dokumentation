@@ -60,17 +60,27 @@ utseendet innan det publika API:et (Fas 4) finns.
 
 ### Utseende
 
-Admin-appen är ett verktyg och behöver inte se ut som hemsidan: lugn, läsbar och utan prydnad.
+Admin-appen är ett verktyg: lugn och läsbar.
 
-- **Designvariabler** ligger i `admin/src/styles.css` (Tailwinds `@theme`): ljus pappersbakgrund, mörk bläckfärg, en
-  dämpad grön accent och en röd för fel. Alla färgpar för text ger minst 4,5:1 i kontrast och kanter på fält minst 3:1
-  (WCAG AA). Axe-testet i `e2e/` fångar om en ändring bryter det.
-- **Typsnitt:** systemets, så ingen typsnittstjänst anropas och inga typsnittsfiler behövs.
-- **Former:** tunna kanter, små rundningar, inga skuggor och inga gradienter. Synlig fokusmarkering på allt som går att
-  tangentbordsstyra.
+> **Grenen `prototyp/design`** prövar designförslaget i [design/README.md](../design/README.md) och avviker från main
+> här: mörkgrön sidomeny med guld på aktivt val, pappersbakgrund, vita kort med större rundning och egna typsnitt.
+> Om föreningen inte vill ha förslaget gäller main.
+
+- **Designvariabler** ligger i `admin/src/styles.css` (Tailwinds `@theme`): papper `#f6f4ee`, mörkgrön `#0f3b2e`
+  (sidomeny, knappar, rubriker), guld `#c9a24a` (aktivt menyval, bara som bakgrund med mörkgrön text), påminnelse i
+  gult och en röd för fel. Alla färgpar för text ger minst 4,5:1 i kontrast och kanter på fält minst 3:1 (WCAG AA).
+  Axe-testet i `e2e/` fångar om en ändring bryter det.
+- **Typsnitt:** Inter och IBM Plex Sans Arabic som egna filer i appen (paketen `@fontsource-variable/inter` och
+  `@fontsource/ibm-plex-sans-arabic`, vikterna 400–700). Vite bygger in dem, så ingen typsnittstjänst anropas.
+- **Former:** kort och formulär är vita med tunn kant och rundning 10–18 px, utan skuggor och gradienter.
+  Knappar och menyval är minst 44 px höga. Inloggningen har en grön yta med ett stilla stjärnmönster i guld.
+- **Fokus:** synlig fokusmarkering på allt som går att tangentbordsstyra. Mörkgrön på ljusa ytor och guld på
+  mörkgröna (klassen `on-dark`), eftersom guld på papper ger för låg kontrast (drygt 2:1).
 - **Logiska egenskaper** (`ps-`, `pe-`, `text-start`), så att samma utseende fungerar höger-till-vänster.
-- **Byggstenar** i `admin/src/ui/`: `TextField` (etikett och fel kopplade till fältet), `Button`, `Alert` (fel, läses
-  upp direkt) och `Notice` (information som en påminnelse, utan `role="alert"`). Mobilmenyn i skalet (#49) är en
+- **Byggstenar** i `admin/src/ui/`: `TextField` (etikett och fel kopplade till fältet), `Button` (klasserna i
+  `buttonStyles.ts`, så att en länk kan se ut som en knapp), `Alert` (fel, läses upp direkt), `Notice` (information
+  som en påminnelse, utan `role="alert"`, med en valfri handling), `Card`, `Brand` (föreningens märke) och ikoner i
+  `icons.tsx` (linjer i textens färg, dolda för skärmläsare). Mobilmenyn i skalet (#49) är en
   enkel utfällbar knapp (`aria-expanded`) och behöver inte Radix. Radix läggs till när första dialogen behövs.
 
 ### Körmiljö

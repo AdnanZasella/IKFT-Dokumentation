@@ -1,0 +1,64 @@
+import type { ReactNode } from "react";
+
+/**
+ * Ikoner som linjer i textens färg (`currentColor`). De är prydnad och döljs för skärmläsare: texten bredvid, eller
+ * knappens `aria-label`, bär betydelsen.
+ */
+function Icon({ size = 20, children }: { size?: number; children: ReactNode }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="shrink-0"
+    >
+      {children}
+    </svg>
+  );
+}
+
+export type IconName = "home" | "logout" | "warning" | "menu" | "close" | "mosque";
+
+const PATHS: Record<IconName, ReactNode> = {
+  home: (
+    <>
+      <path d="M3 10.5 12 3l9 7.5" />
+      <path d="M5 9v12h14V9" />
+      <path d="M10 21v-6h4v6" />
+    </>
+  ),
+  logout: (
+    <>
+      <path d="M14 4h5v16h-5" />
+      <path d="M10 8l-4 4 4 4" />
+      <path d="M6 12h10" />
+    </>
+  ),
+  warning: (
+    <>
+      <path d="M12 3 2 20h20L12 3z" />
+      <path d="M12 10v4" />
+      <path d="M12 17h.01" />
+    </>
+  ),
+  menu: <path d="M4 6h16M4 12h16M4 18h16" />,
+  close: <path d="M6 6l12 12M18 6 6 18" />,
+  mosque: (
+    <>
+      <path d="M5 21V11a7 7 0 0 1 14 0v10" />
+      <path d="M3 21h18" />
+      <path d="M10 21v-4a2 2 0 0 1 4 0v4" />
+      <path d="M12 4V2" />
+    </>
+  ),
+};
+
+export function IconGlyph({ name, size }: { name: IconName; size?: number }) {
+  return <Icon size={size}>{PATHS[name]}</Icon>;
+}
