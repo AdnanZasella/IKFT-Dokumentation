@@ -34,13 +34,14 @@ const months = getPrayerMonths();
 </BaseLayout>
 
 <script>
-  import { stockholmTime } from "../../../lib/stockholm";
+  import { monthToShow } from "../../../lib/prayer";
 
   const links = [...document.querySelectorAll<HTMLAnchorElement>("a[data-month]")];
-  const current = stockholmTime(new Date()).date.slice(0, 7);
-  const target =
-    links.find((link) => link.dataset.month === current) ??
-    ((links[0]?.dataset.month ?? "") > current ? links[0] : links.at(-1));
+  const month = monthToShow(
+    new Date(),
+    links.map((link) => link.dataset.month ?? ""),
+  );
+  const target = links.find((link) => link.dataset.month === month);
   if (target) {
     // replace, så att bakåtknappen inte leder tillbaka hit och vidare igen.
     window.location.replace(target.href);

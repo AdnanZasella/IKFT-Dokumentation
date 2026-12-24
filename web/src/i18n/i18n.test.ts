@@ -21,6 +21,11 @@ describe("t", () => {
     expect(t("sv", "nav.prayerTimes")).toBe("Bönetider");
     expect(t("ar", "nav.prayerTimes")).toBe("مواقيت الصلاة");
   });
+
+  it("fyller i platshållaren, och lämnar den synlig när värdet saknas", () => {
+    expect(t("sv", "prayerTimes.caption", { month: "december 2026" })).toBe("Bönetider i december 2026");
+    expect(t("sv", "prayerTimes.caption")).toBe("Bönetider i {month}");
+  });
 });
 
 describe("directionOf och otherLanguage", () => {

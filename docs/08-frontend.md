@@ -197,13 +197,21 @@ Hemsidan finns som prototyp i `web/` (Astro 7, strikt TypeScript, statisk), med 
 sidhuvudet. Sidorna har `noindex`.
 
 - **Byggt:** startsidan (hjälte med stjärnmönster, "Bönetider i dag" med nästa bön och nedräkning, veckans verksamhet,
-  rutorna Stöd moskén och Bli medlem) och Bönetider (en sida per månad, föregående och nästa månad, utskrift,
-  fredagar markerade). Verksamhet, Stöd moskén och Bli medlem är tomma sidor tills vidare.
+  rutorna Stöd moskén och Bli medlem), Bönetider (en sida per månad, föregående och nästa månad, utskrift,
+  fredagar markerade), Verksamhet, Stöd moskén och Bli medlem.
+- **Verksamhet** är ett veckoschema med måndag först: sju kolumner på bred skärm och en lista per dag på mobil.
+  Filterknapparna (Alla, Barn, Unga, Vuxna, Kvinnor) har `aria-pressed`, och verksamhet för alla syns i varje filter.
+  Utan JavaScript visas hela schemat och inga knappar. Rutan "Kontakta oss" har ingen länk, eftersom det inte finns
+  någon kontaktsida.
+- **Stöd moskén** förklarar moskéavgiften enligt [Medlemskap](03-bidragsregler.md#medlemskap-föreningen-och-moskéavgiften-via-fifs)
+  och länkar till FIFS. Swish och Bankgiro är platshållare. **Bli medlem** säger att processen inte är bestämd än.
 - **Adresser:** `/sv/...` och `/ar/...` byggs av sidorna under `src/pages/[lang]/` (`getStaticPaths`), inte av Astros
   i18n-routing. `/` skickar vidare till `/sv/`, och `/sv/bonetider/` till innevarande månad, till exempel
   `/sv/bonetider/2026-12/`. Språkväljaren är en länk till samma sida på det andra språket.
-- **Menyn** visar bara byggda sidor: Bönetider, Verksamhet, Bli medlem och Stöd moskén (guldknapp). Artiklar, Om oss
-  och Kontakt, och startsidans senaste artiklar, är inte med i prototypen.
+- **Menyn** visar bara byggda sidor: Bönetider, Verksamhet och Bli medlem. Stöd moskén är en guldknapp bredvid
+  språkväljaren. På mobil döljs föreningens långa namn för ögat, så att märket, språkväljaren och knappen får plats på
+  första raden (ned till 360 px). Artiklar, Om oss och Kontakt, och startsidans senaste artiklar, är inte med i
+  prototypen.
 - **Data:** `src/data/index.ts` är det enda stället sidorna hämtar data från, så att det kan bytas mot
   `/api/v1/public/*` i Fas 4. Bönetiderna (`src/data/example/prayer-times.json`, december 2026 till december 2027)
   räknas fram av `scripts/generate-example-prayer-times.ts` (`npm run gen:example-data`) med solformler för
@@ -221,8 +229,12 @@ sidhuvudet. Sidorna har `noindex`.
   designförslaget är ett utkast, liksom de arabiska ordformerna i nedräkningen och ordningen på tidsintervall
   ("16:00–17:30") höger-till-vänster. De ska granskas av en person med arabiska som modersmål.
 - **Tester:** Vitest för logiken (`src/**/*.test.ts`, i tidszonen America/New_York så att svensk tid bevisas), bland
-  annat att exempeltiderna följer importens regler. Ett axe-test med Playwright MCP gav inga fel på startsidan och
-  bönetiderna, på båda språken och i mobilstorlek. E2E i `e2e/` och CI för `web/` saknas än.
+  annat att exempeltiderna följer importens regler. E2E ligger i `e2e/tests-web/` med en egen konfiguration
+  (`playwright.web.config.ts`, `npm run test:web`), som bygger sidan och inte behöver någon backend: nästa bön med fast
+  klocka, dagens rad i månadstabellen, språkbytet, filtret, sidorna utan JavaScript, och för varje huvudsida på båda språken ett axe-test, inga anrop till andra webbplatser
+  och ingen sidledsskroll på en smal telefon.
+- **CI:** [web-ci.yml](../.github/workflows/web-ci.yml) kör lint, `astro check`, Vitest och bygge, och E2E i ett eget
+  jobb, vid push till `prototyp/design` och i varje PR. Den har inte körts på GitHub än.
 
 ### Sidor
 

@@ -56,6 +56,7 @@ const { lang } = Astro.props;
   import { isLanguage } from "../i18n";
   import { formatCountdown } from "../lib/countdown";
   import { formatDayMonth } from "../lib/dates";
+  import { everyMinute } from "../lib/every-minute";
   import { DAY_TIMES, nextPrayer } from "../lib/prayer";
   import { stockholmTime } from "../lib/stockholm";
 
@@ -109,8 +110,7 @@ const { lang } = Astro.props;
 
   const card = document.querySelector<HTMLElement>("[data-prayer-today]");
   if (card) {
-    update(card);
-    setInterval(() => update(card), 60_000);
+    everyMinute(() => update(card));
   }
 </script>
 
@@ -160,10 +160,6 @@ const { lang } = Astro.props;
     gap: 2px;
     margin: 0;
     font-size: 1rem;
-  }
-
-  .times[hidden] {
-    display: none;
   }
 
   .row {

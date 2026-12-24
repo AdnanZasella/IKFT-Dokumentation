@@ -86,6 +86,11 @@ Allt annat, till exempel valideringsfel och varje rollkombination, hör hemma i 
 2. `cd e2e && npm ci`, och första gången `npx playwright install chromium`.
 3. `npm test` i `e2e/`. Starta inte om backenden mellan körningarna: testerna städar efter sig och går att köra om.
 
+**Hemsidans prototyp (grenen `prototyp/design`).** Undantag från körmiljön ovan: hemsidan är statisk med exempeldata,
+så `npm run test:web` i `e2e/` behöver varken backend eller Docker. Playwright bygger `web/` och startar `astro preview`
+på port 4321, som måste vara ledig. Klockan är fast (`page.clock`), så att nästa bön alltid är densamma. När det
+publika API:et finns (Fas 4) ska flödet köras mot backenden.
+
 **Skrivregler.**
 
 - Lokaliserare på roll, etikett och text (`getByRole`, `getByLabel`), aldrig CSS-väljare eller XPath.
@@ -152,6 +157,8 @@ säkerhetskedjans 401, 403 och 403 med `mustChangePassword`.
   behöver ingen backend, eftersom anropen mockas med MSW, så det körs vid sidan av backend-jobbet och inte efter det.
 - **E2E:** Playwright mot backend, admin-app och databas ([e2e.yml](../.github/workflows/e2e.yml)). Rapport, trace
   och video sparas som artefakt. Alla jobb ska vara obligatoriska kontroller för att få merga till `main`.
+- **Hemsidans prototyp:** lint, `astro check`, Vitest och bygge, och E2E i ett eget jobb
+  ([web-ci.yml](../.github/workflows/web-ci.yml)). Finns bara på grenen `prototyp/design`.
 - Obligatoriska kontroller och skydd av `main` ställs in i GitHub (Settings → Branches), inte i koden.
 
 ## Vad vi medvetet inte gör

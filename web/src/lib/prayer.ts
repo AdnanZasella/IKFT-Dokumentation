@@ -20,6 +20,19 @@ export interface NextPrayer {
 }
 
 /**
+ * Månaden (`YYYY-MM`) som sidan Bönetider ska öppna: innevarande månad i svensk tid. Före den första månaden med tider
+ * blir det den första, annars den sista. `months` ska vara i ordning.
+ */
+export function monthToShow(now: Date, months: readonly string[]): string | undefined {
+  const current = stockholmTime(now).date.slice(0, 7);
+  if (months.includes(current)) {
+    return current;
+  }
+  const first = months[0];
+  return first !== undefined && current < first ? first : months.at(-1);
+}
+
+/**
  * Nästa bön efter tidpunkten `now`, räknat i svensk tid. En bön vars minut redan har börjat räknas som passerad.
  * Efter dagens isha är det morgondagens fajr. `null` när dagen, eller morgondagen efter isha, saknar tider.
  */

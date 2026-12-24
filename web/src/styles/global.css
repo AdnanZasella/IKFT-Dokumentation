@@ -18,6 +18,11 @@
   box-sizing: border-box;
 }
 
+/* En egen display-regel, till exempel på .button, vinner annars över attributet hidden, så att elementet syns ändå. */
+[hidden] {
+  display: none !important;
+}
+
 html {
   background-color: var(--color-paper);
   color: var(--color-ink);

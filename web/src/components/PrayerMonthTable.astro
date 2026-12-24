@@ -55,6 +55,7 @@ const captionId = `caption-${month}`;
 
 <script>
   import { getAllPrayerDays } from "../data";
+  import { everyMinute } from "../lib/every-minute";
   import { nextPrayer } from "../lib/prayer";
   import { stockholmTime } from "../lib/stockholm";
 
@@ -90,8 +91,7 @@ const captionId = `caption-${month}`;
 
   const table = document.querySelector<HTMLTableElement>("table[data-prayer-month]");
   if (table) {
-    mark(table);
-    setInterval(() => mark(table), 60_000);
+    everyMinute(() => mark(table));
   }
 </script>
 
@@ -190,7 +190,8 @@ const captionId = `caption-${month}`;
     .friday :is(th, td),
     tr[aria-current="date"] :is(th, td),
     tr[aria-current="date"] .sunrise,
-    td.is-next {
+    td.is-next,
+    tr[aria-current="date"] td.is-next {
       padding: 3px 6px;
       background: none;
       color: #000000;

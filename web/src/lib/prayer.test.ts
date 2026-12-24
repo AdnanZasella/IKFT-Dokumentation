@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { PrayerDay } from "../data";
-import { nextPrayer } from "./prayer";
+import { monthToShow, nextPrayer } from "./prayer";
 
 // Egna testdagar, oberoende av exempeldatan. Måndag 21 december har samma tider som designförslaget.
 const DEC_21: PrayerDay = {
@@ -18,6 +18,25 @@ const DAYS = [DEC_21, DEC_22];
 
 /** Svensk vintertid är UTC+1, så `local("12:14")` är 12:14 i Stockholm den 21 december. */
 const local = (time: string, date = "2026-12-21") => new Date(`${date}T${time}+01:00`);
+
+describe("monthToShow", () => {
+  const months = ["2026-12", "2027-01", "2027-02"];
+
+  it("ger innevarande månad, räknat i svensk tid", () => {
+    expect(monthToShow(new Date("2027-01-15T12:00:00Z"), months)).toBe("2027-01");
+    // 00:30 den 1 januari i Stockholm.
+    expect(monthToShow(new Date("2026-12-31T23:30:00Z"), months)).toBe("2027-01");
+  });
+
+  it("ger den första månaden före tiderna och den sista efter dem", () => {
+    expect(monthToShow(new Date("2026-11-15T12:00:00Z"), months)).toBe("2026-12");
+    expect(monthToShow(new Date("2028-01-15T12:00:00Z"), months)).toBe("2027-02");
+  });
+
+  it("ger undefined när det inte finns några månader", () => {
+    expect(monthToShow(new Date("2027-01-15T12:00:00Z"), [])).toBeUndefined();
+  });
+});
 
 describe("nextPrayer", () => {
   it("ger fajr före gryningen", () => {
