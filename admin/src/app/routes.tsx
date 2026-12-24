@@ -11,7 +11,10 @@ import { AttendancePage } from "../mockups/AttendancePage";
 import { GroupsPage } from "../mockups/GroupsPage";
 import { MeetingPage } from "../mockups/MeetingPage";
 import { MeetingsPage } from "../mockups/MeetingsPage";
+import { ReportsPage } from "../mockups/ReportsPage";
 import { SessionsPage } from "../mockups/SessionsPage";
+import { WebsiteArticlesPage } from "../mockups/WebsiteArticlesPage";
+import { WebsitePrayerTimesPage } from "../mockups/WebsitePrayerTimesPage";
 import { OverviewPage } from "../overview/OverviewPage";
 import { AppShell } from "./AppShell";
 import { Placeholder } from "./Placeholder";
@@ -54,6 +57,9 @@ export const routes: RouteObject[] = [
               { path: "/audit-log", element: <Placeholder titleKey="nav.auditLog" /> },
               // Skisser som bara Admin ser.
               { path: "/groups", element: <GroupsPage /> },
+              { path: "/website", element: <WebsitePrayerTimesPage /> },
+              { path: "/website/articles", element: <WebsiteArticlesPage /> },
+              { path: "/reports", element: <ReportsPage /> },
             ],
           },
         ],

@@ -55,7 +55,8 @@ describe("Sammankomster (skiss)", () => {
 
     await userEvent.selectOptions(screen.getByLabelText("Verksamhet"), "Fotboll");
     expect(today().getByText("Inga sammankomster matchar.")).toBeInTheDocument();
-    expect(earlier().getAllByRole("listitem", { name: /^Fotboll/ })).toHaveLength(2);
+    expect(earlier().getAllByRole("listitem", { name: /^Fotboll/ })).toHaveLength(3);
+    expect(earlier().queryByRole("listitem", { name: /^Läxhjälp/ })).not.toBeInTheDocument();
 
     await userEvent.selectOptions(screen.getByLabelText("Status"), "Inställd");
     expect(earlier().getAllByRole("listitem", { name: /^Fotboll/ })).toHaveLength(1);

@@ -23,6 +23,15 @@ describe("navItemsFor", () => {
     expect(navItemsFor("DOCUMENTER").map((item) => item.to)).toContain("/");
     expect(NAV_ITEMS[0]?.labelKey).toBe("nav.overview");
   });
+
+  it("visar Admin alla skisser, men Dokumenterare bara Sammankomster och Möten", () => {
+    const mockups = (role: "ADMIN" | "DOCUMENTER") =>
+      navItemsFor(role)
+        .filter((item) => item.phase)
+        .map((item) => item.to);
+    expect(mockups("ADMIN")).toEqual(["/sessions", "/meetings", "/groups", "/website", "/reports"]);
+    expect(mockups("DOCUMENTER")).toEqual(["/sessions", "/meetings"]);
+  });
 });
 
 describe("roleLabel", () => {

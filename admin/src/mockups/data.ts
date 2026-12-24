@@ -178,6 +178,18 @@ export const SESSIONS: readonly Session[] = [
   session("laxhjalp", "2026-12-15", "16:00–17:00", "Leila Provkvist", "COMPLETED", ["c1", "c2", "c3", "c4"]),
   session("arabiska", "2026-12-15", "18:30–20:00", "Cemal Provsson", "COMPLETED", ["a1", "a2", "a3", "a4"]),
   session("fotboll", "2026-12-12", "13:00–15:00", "Cemal Provsson", "CANCELLED"),
+  session("ungdomstraff", "2026-12-09", "17:30–19:00", "Leila Provkvist", "COMPLETED", [
+    "y1",
+    "y2",
+    "y3",
+    "y4",
+    "y5",
+    "y6",
+    "y7",
+  ]),
+  // c5 är 6 år och räknas inte, men de andra tre räcker för sammankomsten.
+  session("laxhjalp", "2026-12-08", "16:00–17:00", "Leila Provkvist", "COMPLETED", ["c1", "c2", "c3", "c5"]),
+  session("fotboll", "2026-12-05", "13:00–15:00", "Cemal Provsson", "COMPLETED", ["y1", "y2", "y4", "y6", "y8", "y9"]),
 ];
 
 export function personById(id: string): Person {

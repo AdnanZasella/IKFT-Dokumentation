@@ -28,6 +28,8 @@ export type IconName =
   | "calendar"
   | "document"
   | "grid"
+  | "globe"
+  | "chart"
   | "users"
   | "pen"
   | "user"
@@ -52,6 +54,13 @@ const PATHS: Record<IconName, ReactNode> = {
     </>
   ),
   grid: <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />,
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+    </>
+  ),
+  chart: <path d="M3 21h18M6 21v-8M12 21V4M18 21V9" />,
   home: (
     <>
       <path d="M3 10.5 12 3l9 7.5" />

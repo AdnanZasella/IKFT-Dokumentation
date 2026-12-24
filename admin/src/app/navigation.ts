@@ -31,6 +31,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { to: "/members", labelKey: "nav.members", icon: "users", roles: ["ADMIN", "DOCUMENTER"] },
   { to: "/documenters", labelKey: "nav.documenters", icon: "pen", roles: ["ADMIN"] },
   { to: "/groups", labelKey: "nav.groups", icon: "grid", roles: ["ADMIN"], phase: 2 },
+  { to: "/website", labelKey: "nav.website", icon: "globe", roles: ["ADMIN"], phase: 4 },
+  { to: "/reports", labelKey: "nav.reports", icon: "chart", roles: ["ADMIN"], phase: 5 },
   { to: "/account", labelKey: "nav.account", icon: "user", roles: ["ADMIN", "DOCUMENTER"] },
 ];
 
