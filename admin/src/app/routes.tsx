@@ -7,6 +7,8 @@ import { DocumentersPage } from "../documenters/DocumentersPage";
 import { MemberDetailPage } from "../members/MemberDetailPage";
 import { MemberFormPage } from "../members/MemberFormPage";
 import { MembersPage } from "../members/MembersPage";
+import { AttendancePage } from "../mockups/AttendancePage";
+import { SessionsPage } from "../mockups/SessionsPage";
 import { OverviewPage } from "../overview/OverviewPage";
 import { AppShell } from "./AppShell";
 import { Placeholder } from "./Placeholder";
@@ -34,6 +36,9 @@ export const routes: RouteObject[] = [
           { path: "/", element: <OverviewPage /> },
           { path: "/members", element: <MembersPage /> },
           { path: "/account", element: <AccountPage /> },
+          // Skisser av senare faser (src/mockups/): exempeldata, inga anrop. Ersätts en i taget av riktiga sidor.
+          { path: "/sessions", element: <SessionsPage /> },
+          { path: "/sessions/attendance", element: <AttendancePage /> },
           {
             element: <RequireRole roles={["ADMIN"]} />,
             children: [

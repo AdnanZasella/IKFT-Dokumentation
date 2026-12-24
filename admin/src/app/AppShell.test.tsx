@@ -32,7 +32,13 @@ describe("skalet", () => {
     renderApp("/");
 
     const menu = await mainMenu();
-    expect(menu.getAllByRole("link").map((link) => link.textContent)).toEqual(["Översikt", "Medlemmar", "Konto"]);
+    // Skisserna av senare faser är märkta i menyn, så att de inte ser ut som färdiga sidor.
+    expect(menu.getAllByRole("link").map((link) => link.textContent)).toEqual([
+      "Översikt",
+      "Sammankomster Skiss",
+      "Medlemmar",
+      "Konto",
+    ]);
     expect(screen.getByText("Dokumenterare")).toBeInTheDocument();
   });
 

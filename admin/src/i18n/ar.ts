@@ -1,3 +1,4 @@
+import { mockupsAr } from "./mockups.ar";
 import type { MessageKey } from "./sv";
 
 /**
@@ -7,6 +8,8 @@ import type { MessageKey } from "./sv";
  * person med arabiska som modersmål i föreningen ska läsa igenom dem innan appen används på arabiska (docs/08).
  */
 export const ar: Record<MessageKey, string> = {
+  ...mockupsAr,
+
   "common.association": "الجمعية الثقافية الإسلامية في ترولهتان",
   "common.loading": "جارٍ التحميل…",
   "common.retry": "حاول مرة أخرى",

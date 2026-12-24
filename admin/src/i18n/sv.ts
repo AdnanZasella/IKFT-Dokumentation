@@ -1,8 +1,12 @@
+import { mockupsSv } from "./mockups.sv";
+
 /**
  * Appens fasta texter på svenska. Filen avgör vilka nycklar som finns: `ar.ts` måste ha samma nycklar, annars går
  * typkontrollen inte igenom. `{namn}` i en text fylls i när texten visas, se `translate` i `language.ts`.
  */
 export const sv = {
+  ...mockupsSv,
+
   "common.association": "Islamiska Kulturföreningen i Trollhättan",
   "common.loading": "Laddar…",
   "common.retry": "Försök igen",

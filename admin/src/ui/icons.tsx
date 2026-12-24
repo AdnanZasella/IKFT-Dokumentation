@@ -23,9 +23,26 @@ function Icon({ size = 20, children }: { size?: number; children: ReactNode }) {
   );
 }
 
-export type IconName = "home" | "users" | "pen" | "user" | "plus" | "logout" | "warning" | "menu" | "close" | "mosque";
+export type IconName =
+  | "home"
+  | "calendar"
+  | "users"
+  | "pen"
+  | "user"
+  | "plus"
+  | "logout"
+  | "warning"
+  | "menu"
+  | "close"
+  | "mosque";
 
 const PATHS: Record<IconName, ReactNode> = {
+  calendar: (
+    <>
+      <path d="M4 5h16v16H4z" />
+      <path d="M4 10h16M8 3v4M16 3v4" />
+    </>
+  ),
   home: (
     <>
       <path d="M3 10.5 12 3l9 7.5" />

@@ -13,14 +13,20 @@ export interface NavItem {
   icon: IconName;
   /** De roller som får använda sektionen. Backenden kontrollerar behörigheten oavsett. */
   roles: readonly Role[];
+  /** Finns bara på skisser av senare faser (`src/mockups/`): fasen då sidan byggs. Menyn märker dem med "Skiss". */
+  phase?: Phase;
 }
 
+/** Faserna efter den första (docs/00). */
+export type Phase = 2 | 3 | 4 | 5;
+
 /**
- * Sektionerna i vänsternavigeringen, i den ordning de visas. Bara det som är byggt står här (docs/08-frontend.md,
- * Layout). Sektioner för senare faser (Sammankomster, Möten med flera) läggs till när de är byggda.
+ * Sektionerna i vänsternavigeringen, i den ordning de visas (docs/08-frontend.md, Layout). På grenen prototyp/design
+ * finns även skisser av senare faser. På main visas bara det som är byggt.
  */
 export const NAV_ITEMS: readonly NavItem[] = [
   { to: "/", labelKey: "nav.overview", icon: "home", roles: ["ADMIN", "DOCUMENTER"] },
+  { to: "/sessions", labelKey: "nav.sessions", icon: "calendar", roles: ["ADMIN", "DOCUMENTER"], phase: 2 },
   { to: "/members", labelKey: "nav.members", icon: "users", roles: ["ADMIN", "DOCUMENTER"] },
   { to: "/documenters", labelKey: "nav.documenters", icon: "pen", roles: ["ADMIN"] },
   { to: "/account", labelKey: "nav.account", icon: "user", roles: ["ADMIN", "DOCUMENTER"] },

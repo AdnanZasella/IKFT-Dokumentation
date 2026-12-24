@@ -79,6 +79,14 @@ export function AppShell() {
                     >
                       <IconGlyph name={item.icon} />
                       {t(item.labelKey)}
+                      {item.phase ? (
+                        <>
+                          {" "}
+                          <span className="ms-auto rounded-full border border-current px-1.5 text-[11px] font-semibold">
+                            {t("mockup.tag")}
+                          </span>
+                        </>
+                      ) : null}
                     </NavLink>
                   </li>
                 ))}
