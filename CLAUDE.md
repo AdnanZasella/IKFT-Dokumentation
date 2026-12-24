@@ -58,8 +58,9 @@ mobilmenyn läggs till i #50. Det finns ännu ingen sida i admin-appen för `POS
 (engångskod), som behövs för att sätta Admins första lösenord utan API-anrop. Hemsidans prototyp (#53) tas efter
 admin-spåret. På grenen `prototyp/design` finns den i `web/`: startsidan, Bönetider, Verksamhet, Stöd moskén och Bli
 medlem, med E2E (`e2e/tests-web/`) och CI (`web-ci.yml`). På samma gren finns skisser av senare faser i admin-appen
-(Sammankomster, Verksamheter, Möten, Hemsidan och Rapporter). Kvar är att föreningen tycker till och att någon med
-arabiska som modersmål läser de arabiska texterna.
+(Sammankomster, Verksamheter, Möten, Hemsidan och Rapporter). Alla fem steg i prototypen är klara (2026-12-24). Nästa
+är att föreningen provar den och att någon med arabiska som modersmål läser de arabiska texterna. Vad som är kvar, och
+hur man startar allt för att visa det, står i [docs/08](docs/08-frontend.md#läget-på-grenen-prototypdesign-2026-12-24).
 Backendens API för sammankomster, möten och det publika API:et finns inte än (Fas 2–4).
 
 Backend är uppdelad i paket per funktion under `se.ikft`. Varje paket har en `package-info.java`

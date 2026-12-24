@@ -287,6 +287,34 @@ webbshop, ett storföretag eller en generisk AI-mall.
 
 När föreningen har skickat en förebild, logotyp och texter läggs de i `design/` och utseendet justeras mot dem.
 
+## Läget på grenen `prototyp/design` (2026-12-24)
+
+Prototypen är klar att visa för föreningen. Alla fem steg är byggda:
+
+| Steg | Innehåll | Data |
+|---|---|---|
+| 1 | Nytt utseende i admin-appen | Riktig backend |
+| 2 | Svenska och arabiska i admin-appen | – |
+| 3 | Medlemmar, Dokumenterare och Konto | Riktig backend |
+| 4 | Hemsidan: startsida, Bönetider, Verksamhet, Stöd moskén, Bli medlem | Exempeldata |
+| 5 | Skisser av Fas 2–5 i admin-appen | Exempeldata, inget sparas |
+
+**Visa prototypen** (kommandona står i [CLAUDE.md](../CLAUDE.md#kommandon)):
+
+- Hemsidan: `npm run dev` i `web/`, `localhost:4321`. Behöver inget annat.
+- Admin-appen: Docker, backenden med profilen `e2e` och `npm run dev` i `admin/`, i den ordningen. Logga in på
+  `localhost:5173/login` med testkontona i `e2e/support/konton.ts`. "Logga in" på hemsidan leder dit och fungerar bara
+  när admin-appen är igång. Databasen är tillfällig: det man lägger till försvinner när backenden stoppas.
+
+**Kvar:**
+
+1. Föreningen provar och tycker till. Frågorna till dem står i [Öppna frågor](06-oppna-fragor.md).
+2. En person med arabiska som modersmål läser `web/src/i18n/ar.ts`, `admin/src/i18n/ar.ts` och `mockups.ar.ts`, och de
+   arabiska texterna i exempeldatan.
+3. Skissen Sammankomster har Ungdomsträff och Arabiska på en måndag, som i designförslaget, men deras schema i
+   Verksamheter och på hemsidan har andra dagar. Bara exempeldata (`admin/src/mockups/data.ts`).
+4. Beslut efter föreningens svar: vad som ska föras över till `main`, och hur. Grenen mergas inte som den är.
+
 ## Beslut som är tagna
 
 - Admin-appen är React och Vite, hemsidan är Astro (beslutat 2026-11-18).

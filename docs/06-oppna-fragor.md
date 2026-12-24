@@ -30,3 +30,11 @@ Del av [projektspecifikationen](00-oversikt.md).
 - Ska ekonomisk redovisning vara helt utanför systemet permanent?
 - Hur länge ska personuppgifter sparas efter kommunens fyraårskrav, och vem i föreningen
   ansvarar för GDPR-frågor?
+
+**När föreningen provar prototypen** (grenen `prototyp/design`, se [Frontend](08-frontend.md)):
+- Vill föreningen ha utseendet (mörkgrönt och guld) på hemsidan och i admin-appen?
+- Stämmer texten om moskéavgiften på sidan Stöd moskén? Vilka är Swish-numret, bankgirot och adressen?
+- Kan bönetiderna exporteras från Mawaqit som CSV eller Excel?
+- Går det snabbt nog att registrera närvaro som i skissen, på telefon? Saknas något?
+- Saknas något i ett mötesprotokoll?
+- Vem med arabiska som modersmål kan läsa igenom de arabiska texterna?
