@@ -36,6 +36,7 @@ describe("skalet", () => {
     expect(menu.getAllByRole("link").map((link) => link.textContent)).toEqual([
       "Översikt",
       "Sammankomster Skiss",
+      "Möten Skiss",
       "Medlemmar",
       "Konto",
     ]);

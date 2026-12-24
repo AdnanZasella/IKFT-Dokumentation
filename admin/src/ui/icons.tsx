@@ -26,6 +26,8 @@ function Icon({ size = 20, children }: { size?: number; children: ReactNode }) {
 export type IconName =
   | "home"
   | "calendar"
+  | "document"
+  | "grid"
   | "users"
   | "pen"
   | "user"
@@ -43,6 +45,13 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M4 10h16M8 3v4M16 3v4" />
     </>
   ),
+  document: (
+    <>
+      <path d="M6 3h8l4 4v14H6z" />
+      <path d="M9 12h6M9 16h6" />
+    </>
+  ),
+  grid: <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />,
   home: (
     <>
       <path d="M3 10.5 12 3l9 7.5" />

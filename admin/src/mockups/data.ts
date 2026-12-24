@@ -67,6 +67,11 @@ export interface Group {
   category: Category;
   /** Bedrivs med ett studieförbund, som redan ger bidrag. Räknas då inte för kommunens bidrag (docs/03). */
   studyAssociation: boolean;
+  /** 1 = måndag … 7 = söndag, och `HH:mm`. */
+  schedule: { weekday: number; start: string; end: string };
+  leader: string;
+  /** Publiceringsflaggan: visas på hemsidan. */
+  published: boolean;
   /** Ordinarie deltagare. */
   participantIds: readonly string[];
 }
@@ -78,6 +83,9 @@ export const GROUPS: readonly Group[] = [
     place: { sv: "Lilla salen", ar: "القاعة الصغيرة" },
     category: "RELIGIOUS",
     studyAssociation: false,
+    schedule: { weekday: 1, start: "16:00", end: "17:30" },
+    leader: "Samir Testdahl",
+    published: true,
     participantIds: ids(CHILDREN),
   },
   {
@@ -86,6 +94,9 @@ export const GROUPS: readonly Group[] = [
     place: { sv: "Studierummet", ar: "غرفة الدراسة" },
     category: "EDUCATION",
     studyAssociation: false,
+    schedule: { weekday: 2, start: "16:00", end: "17:00" },
+    leader: "Leila Provkvist",
+    published: true,
     participantIds: ids(CHILDREN),
   },
   {
@@ -94,6 +105,9 @@ export const GROUPS: readonly Group[] = [
     place: { sv: "Stora salen", ar: "القاعة الكبيرة" },
     category: "CHILDREN_YOUTH",
     studyAssociation: false,
+    schedule: { weekday: 3, start: "17:30", end: "19:00" },
+    leader: "Leila Provkvist",
+    published: true,
     participantIds: ids(YOUTH),
   },
   {
@@ -102,6 +116,9 @@ export const GROUPS: readonly Group[] = [
     place: { sv: "Studierummet", ar: "غرفة الدراسة" },
     category: "EDUCATION",
     studyAssociation: true,
+    schedule: { weekday: 2, start: "18:30", end: "20:00" },
+    leader: "Cemal Provsson",
+    published: true,
     participantIds: ids(ADULTS),
   },
   {
@@ -110,6 +127,9 @@ export const GROUPS: readonly Group[] = [
     place: { sv: "Idrottshallen", ar: "الصالة الرياضية" },
     category: "CHILDREN_YOUTH",
     studyAssociation: false,
+    schedule: { weekday: 6, start: "13:00", end: "15:00" },
+    leader: "Cemal Provsson",
+    published: false,
     participantIds: ids(YOUTH),
   },
 ];

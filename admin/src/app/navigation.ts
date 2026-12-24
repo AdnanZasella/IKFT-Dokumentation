@@ -27,8 +27,10 @@ export type Phase = 2 | 3 | 4 | 5;
 export const NAV_ITEMS: readonly NavItem[] = [
   { to: "/", labelKey: "nav.overview", icon: "home", roles: ["ADMIN", "DOCUMENTER"] },
   { to: "/sessions", labelKey: "nav.sessions", icon: "calendar", roles: ["ADMIN", "DOCUMENTER"], phase: 2 },
+  { to: "/meetings", labelKey: "nav.meetings", icon: "document", roles: ["ADMIN", "DOCUMENTER"], phase: 3 },
   { to: "/members", labelKey: "nav.members", icon: "users", roles: ["ADMIN", "DOCUMENTER"] },
   { to: "/documenters", labelKey: "nav.documenters", icon: "pen", roles: ["ADMIN"] },
+  { to: "/groups", labelKey: "nav.groups", icon: "grid", roles: ["ADMIN"], phase: 2 },
   { to: "/account", labelKey: "nav.account", icon: "user", roles: ["ADMIN", "DOCUMENTER"] },
 ];
 

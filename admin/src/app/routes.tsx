@@ -8,6 +8,9 @@ import { MemberDetailPage } from "../members/MemberDetailPage";
 import { MemberFormPage } from "../members/MemberFormPage";
 import { MembersPage } from "../members/MembersPage";
 import { AttendancePage } from "../mockups/AttendancePage";
+import { GroupsPage } from "../mockups/GroupsPage";
+import { MeetingPage } from "../mockups/MeetingPage";
+import { MeetingsPage } from "../mockups/MeetingsPage";
 import { SessionsPage } from "../mockups/SessionsPage";
 import { OverviewPage } from "../overview/OverviewPage";
 import { AppShell } from "./AppShell";
@@ -39,6 +42,8 @@ export const routes: RouteObject[] = [
           // Skisser av senare faser (src/mockups/): exempeldata, inga anrop. Ersätts en i taget av riktiga sidor.
           { path: "/sessions", element: <SessionsPage /> },
           { path: "/sessions/attendance", element: <AttendancePage /> },
+          { path: "/meetings", element: <MeetingsPage /> },
+          { path: "/meetings/:id", element: <MeetingPage /> },
           {
             element: <RequireRole roles={["ADMIN"]} />,
             children: [
@@ -47,6 +52,8 @@ export const routes: RouteObject[] = [
               { path: "/members/:id/edit", element: <MemberFormPage /> },
               { path: "/documenters", element: <DocumentersPage /> },
               { path: "/audit-log", element: <Placeholder titleKey="nav.auditLog" /> },
+              // Skisser som bara Admin ser.
+              { path: "/groups", element: <GroupsPage /> },
             ],
           },
         ],
