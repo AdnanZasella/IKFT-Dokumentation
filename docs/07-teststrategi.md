@@ -158,7 +158,8 @@ säkerhetskedjans 401, 403 och 403 med `mustChangePassword`.
 - **E2E:** Playwright mot backend, admin-app och databas ([e2e.yml](../.github/workflows/e2e.yml)). Rapport, trace
   och video sparas som artefakt. Alla jobb ska vara obligatoriska kontroller för att få merga till `main`.
 - **Hemsidans prototyp:** lint, `astro check`, Vitest och bygge, och E2E i ett eget jobb
-  ([web-ci.yml](../.github/workflows/web-ci.yml)). Finns bara på grenen `prototyp/design`.
+  ([web-ci.yml](../.github/workflows/web-ci.yml)). Finns bara på grenen `prototyp/design`. Den grenen har ingen PR, så
+  hemsidans, admin-appens och E2E-jobben körs där vid push.
 - Obligatoriska kontroller och skydd av `main` ställs in i GitHub (Settings → Branches), inte i koden.
 
 ## Vad vi medvetet inte gör

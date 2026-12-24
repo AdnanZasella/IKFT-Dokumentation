@@ -33,7 +33,7 @@ export function grantReasons(session: GrantInput, rules: GrantRules): GrantReaso
   if (durationMinutes(session.start, session.end) < rules.minMinutes) {
     reasons.push("TOO_SHORT");
   }
-  if (session.ages.filter((age) => age >= rules.minAge && age <= rules.maxAge).length < rules.minParticipants) {
+  if (session.ages.filter((age) => isGrantAge(age, rules)).length < rules.minParticipants) {
     reasons.push("TOO_FEW");
   }
   if (session.leader === null) {
@@ -48,9 +48,14 @@ export function grantReasons(session: GrantInput, rules: GrantRules): GrantReaso
   return reasons;
 }
 
-/** Längden i minuter. 0 när sluttiden saknas eller ligger före starten. */
-export function durationMinutes(start: string, end: string | null): number {
-  return end ? Math.max(0, toMinutes(end) - toMinutes(start)) : 0;
+/** Om en deltagare i den åldern räknas för bidraget. Båda gränserna är med: 7 och 25 år räknas. */
+export function isGrantAge(age: number, rules: GrantRules): boolean {
+  return age >= rules.minAge && age <= rules.maxAge;
+}
+
+/** Längden i minuter. 0 när en av tiderna saknas, eller när slutet ligger före starten. */
+function durationMinutes(start: string, end: string | null): number {
+  return start && end ? Math.max(0, toMinutes(end) - toMinutes(start)) : 0;
 }
 
 function toMinutes(time: string): number {

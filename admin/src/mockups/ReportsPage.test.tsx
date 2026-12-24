@@ -25,6 +25,7 @@ describe("Rapporter (skiss)", () => {
     expect(value("Räknas för bidrag")).toBe("4");
     expect(value("Deltagartillfällen som räknas")).toBe("20");
     expect(value("Möten")).toBe("3");
+    expect(numbers.getByText("13 medlemmar 7–25 år har deltagit. Bidraget kräver minst 10.")).toBeInTheDocument();
 
     const football = within(screen.getByRole("row", { name: /19 december 2026/ }));
     expect(football.getByText("Under 60 minuter")).toBeInTheDocument();

@@ -3,7 +3,7 @@
  * hemsidans exempel (`web/src/data/example/activities.json`). Dagen är fast, så att skisserna alltid ser likadana ut.
  */
 import type { Language } from "../i18n/language";
-import { ageOn, type Category, type GrantReason, grantReasons, type GrantRules } from "./grantStatus";
+import { ageOn, type Category, type GrantReason, grantReasons, type GrantRules, isGrantAge } from "./grantStatus";
 
 /** "I dag" i skisserna: måndagen i designförslaget. */
 export const TODAY = "2026-12-21";
@@ -203,10 +203,10 @@ export function personById(id: string): Person {
 /** Åldersgruppen på dagen, med samma namn som i medlemsregistret. Den exakta åldern visas inte (docs/05). */
 export function ageGroupOn(birthDate: string, date: string): "YOUNGER" | "YOUTH" | "OLDER" {
   const age = ageOn(birthDate, date);
-  if (age < GRANT_RULES.minAge) {
-    return "YOUNGER";
+  if (isGrantAge(age, GRANT_RULES)) {
+    return "YOUTH";
   }
-  return age <= GRANT_RULES.maxAge ? "YOUTH" : "OLDER";
+  return age < GRANT_RULES.minAge ? "YOUNGER" : "OLDER";
 }
 
 /** Skälen till att en sammankomst inte räknas för bidrag, med exempeldatans gränser. */

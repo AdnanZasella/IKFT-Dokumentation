@@ -130,6 +130,32 @@ prövar svenska och arabiska även i admin-appen.
 - **De arabiska texterna är ett utkast.** Bara meny, Översikt och roller kommer ur designförslaget. En person med
   arabiska som modersmål i föreningen ska läsa igenom `ar.ts` innan appen används på arabiska.
 
+### Skisser av senare faser (grenen `prototyp/design`)
+
+Föreningen ska kunna klicka igenom hela systemet innan Fas 2–5 byggs. Skisserna ligger i `admin/src/mockups/`, har
+påhittad exempeldata, gör inga anrop och sparar inget. De byts ut en i taget mot riktiga sidor.
+
+| Adress | Skiss | Roll | Fas |
+|---|---|---|---|
+| `/sessions`, `/sessions/attendance` | Sammankomster och Registrera närvaro | Admin, Dokumenterare | 2 |
+| `/groups` | Verksamheter | Admin | 2 |
+| `/meetings`, `/meetings/:id` | Möten och ett protokoll | Admin, Dokumenterare | 3 |
+| `/website` | Import av bönetider | Admin | 4 |
+| `/website/articles` | Artiklar | Admin | 5 |
+| `/reports` | Rapporter | Admin | 5 |
+
+- **Märkning:** alla skisser använder `MockupPage`, som visar en remsa med fasen. I menyn står "Skiss" vid sektioner med
+  `phase` i `navigation.ts`. Knappar som skulle spara (`MockupAction`) säger att inget sparades.
+- **Beräkningarna** av bidrag, rapport och filkontroll (`grantStatus.ts`, `report.ts`, `prayerImport.ts`) är bara till för
+  skisserna. I det riktiga systemet räknar backenden. Rapporten tar inte hänsyn till hemkommun, medlemsavgift eller
+  taken per vecka och år, och det står på sidan.
+- **Närvarolistan** visar åldersgrupp och inte exakt ålder som i designförslaget, eftersom Dokumenteraren bara ska se namn
+  och åldersgrupp ([Säkerhet](05-sakerhet-och-gdpr.md#säkerhet-och-dataskydd)).
+- **Översikt** har inga skissade siffror, eftersom den visar riktiga uppgifter.
+- **Texterna** ligger i `i18n/mockups.sv.ts` och `mockups.ar.ts`. Arabiskan är ett utkast.
+- **Tester:** beteendet i Vitest. `e2e/tests/skisser.spec.ts` kör axe och kontrollerar sidledsskroll på varje skiss, och
+  registrerar närvaro som Dokumenterare.
+
 ### Körmiljö
 
 - **Lokalt:** Vite-servern proxar `/api` till backenden på `localhost:8080`, så webbläsaren ser en enda ursprung och
@@ -143,7 +169,8 @@ prövar svenska och arabiska även i admin-appen.
 
 En app med **vertikal navigering till vänster** och innehållet till höger, som i ett SaaS-system. På mobil blir
 navigeringen en utfällbar meny. Innehållet i varje sektion har en sidrubrik, en rad med handlingar och sedan
-tabellen eller formuläret. Navigeringen visar bara det rollen får använda och bara det som är byggt.
+tabellen eller formuläret. Navigeringen visar bara det rollen får använda och bara det som är byggt. På grenen
+`prototyp/design` visar den även skisserna av senare faser, märkta "Skiss".
 
 | Sektion | Roll | Innehåll | Fas |
 |---|---|---|---|
@@ -234,7 +261,7 @@ sidhuvudet. Sidorna har `noindex`.
   klocka, dagens rad i månadstabellen, språkbytet, filtret, sidorna utan JavaScript, och för varje huvudsida på båda språken ett axe-test, inga anrop till andra webbplatser
   och ingen sidledsskroll på en smal telefon.
 - **CI:** [web-ci.yml](../.github/workflows/web-ci.yml) kör lint, `astro check`, Vitest och bygge, och E2E i ett eget
-  jobb, vid push till `prototyp/design` och i varje PR. Den har inte körts på GitHub än.
+  jobb, vid push till `prototyp/design` och i varje PR.
 
 ### Sidor
 

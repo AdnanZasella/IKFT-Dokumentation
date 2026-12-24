@@ -5,7 +5,7 @@
  * taken per vecka och år, och det står på sidan.
  */
 import { GRANT_RULES, personById, type Session, sessionReasons, SESSIONS } from "./data";
-import { ageOn, type GrantReason } from "./grantStatus";
+import { ageOn, type GrantReason, isGrantAge } from "./grantStatus";
 import { MEETINGS } from "./meetingsData";
 
 export interface ReportSession {
@@ -51,6 +51,5 @@ export function buildReport(year: number): Report {
 }
 
 function hasGrantAge(id: string, date: string): boolean {
-  const age = ageOn(personById(id).birthDate, date);
-  return age >= GRANT_RULES.minAge && age <= GRANT_RULES.maxAge;
+  return isGrantAge(ageOn(personById(id).birthDate, date), GRANT_RULES);
 }

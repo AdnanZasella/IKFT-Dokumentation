@@ -41,7 +41,8 @@ describe("Registrera närvaro (skiss)", () => {
 
     const list = screen.getByRole("group", { name: "Deltagare (9)" });
     expect(within(list).getAllByText("Ungdom")).toHaveLength(9);
-    expect(list).not.toHaveTextContent(/\d+ år|\d{4}-\d{2}-\d{2}/);
+    // Hela texten för en deltagare, så att en siffra i någon form fäller testet.
+    expect(screen.getByRole("checkbox", { name: "Yusuf Exempelzade Ungdom" })).toBeInTheDocument();
   });
 
   it("markerar och avmarkerar alla", async () => {
@@ -75,6 +76,8 @@ describe("Registrera närvaro (skiss)", () => {
 
     expect(summary().getByText("0 av 4 närvarande")).toBeInTheDocument();
     expect(screen.getByLabelText("Ledare")).toHaveDisplayValue("Cemal Provsson");
+    // Den som använder tangentbord ska vara kvar i rullistan, inte börja om överst på sidan.
+    expect(screen.getByLabelText("Sammankomst")).toHaveFocus();
   });
 
   it("säger att inget sparades", async () => {

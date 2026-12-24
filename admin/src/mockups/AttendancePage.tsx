@@ -18,6 +18,8 @@ const PLANNED = SESSIONS.filter((session) => session.date === TODAY && session.s
 /** Skiss av Fas 2: dokumenteraren bockar av närvaro och ser direkt om sammankomsten räknas för bidrag. */
 export function AttendancePage() {
   const t = useT();
+  const formatDate = useFormatDate();
+  const { language } = useLanguage();
   // Vald sammankomst står i adressen, så att länkarna på Sammankomster leder rätt.
   const [params, setParams] = useSearchParams();
   const selected = PLANNED.find((session) => session.id === params.get("session")) ?? PLANNED[0];
@@ -33,22 +35,30 @@ export function AttendancePage() {
         </Link>
       }
     >
-      {/* key gör att formuläret börjar om, utan avbockade deltagare, när en annan sammankomst väljs. */}
       {selected ? (
-        <AttendanceForm
-          key={selected.id}
-          session={selected}
-          onSelect={(id) => setParams({ session: id }, { replace: true })}
-        />
+        <>
+          <div className="grid items-end gap-4 rounded-2xl border border-card-line bg-surface p-5 md:grid-cols-2">
+            <SelectField
+              label={t("attendance.session")}
+              value={selected.id}
+              onChange={(event) => setParams({ session: event.target.value }, { replace: true })}
+              options={PLANNED.map(({ id, group }) => ({ value: id, label: group.name[language] }))}
+            />
+            <p className="text-sm text-muted md:pb-3">
+              {formatDate(selected.date)} · {selected.group.place[language]}
+            </p>
+          </div>
+          {/* key gör att formuläret börjar om, utan avbockade deltagare, när en annan sammankomst väljs. Rullistan
+              ligger utanför, så att den behåller fokus. */}
+          <AttendanceForm key={selected.id} session={selected} />
+        </>
       ) : null}
     </MockupPage>
   );
 }
 
-function AttendanceForm({ session, onSelect }: { session: Session; onSelect: (id: string) => void }) {
+function AttendanceForm({ session }: { session: Session }) {
   const t = useT();
-  const formatDate = useFormatDate();
-  const { language } = useLanguage();
   const reasonText = useReasonText();
   const [presentIds, setPresentIds] = useState<readonly string[]>([]);
   const [start, setStart] = useState(session.start);
@@ -64,13 +74,7 @@ function AttendanceForm({ session, onSelect }: { session: Session; onSelect: (id
 
   return (
     <>
-      <div className="grid gap-4 rounded-2xl border border-card-line bg-surface p-5 md:grid-cols-[2fr_1fr_1fr_2fr]">
-        <SelectField
-          label={t("attendance.session")}
-          value={session.id}
-          onChange={(event) => onSelect(event.target.value)}
-          options={PLANNED.map(({ id, group }) => ({ value: id, label: group.name[language] }))}
-        />
+      <div className="grid gap-4 rounded-2xl border border-card-line bg-surface p-5 md:grid-cols-[1fr_1fr_2fr]">
         <TextField
           label={t("attendance.start")}
           type="time"
@@ -87,9 +91,6 @@ function AttendanceForm({ session, onSelect }: { session: Session; onSelect: (id
             ...LEADERS.map((name) => ({ value: name, label: name })),
           ]}
         />
-        <p className="text-sm text-muted md:col-span-4">
-          {formatDate(session.date)} · {session.group.place[language]}
-        </p>
       </div>
 
       <div className="grid items-start gap-6 lg:grid-cols-[3fr_2fr]">

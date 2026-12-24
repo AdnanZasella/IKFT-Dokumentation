@@ -8,7 +8,6 @@ import { accountInfo, endpoint } from "../test/mocks";
 import { renderApp } from "../test/renderApp";
 import { server } from "../test/server";
 
-// Skisserna hämtar inget. Bara inloggningen är mockad, så ett annat anrop skulle fälla testet.
 async function open(role: Role = "DOCUMENTER") {
   server.use(http.get(endpoint("/api/v1/auth/me"), () => HttpResponse.json(accountInfo({ role }))));
   const app = renderApp("/sessions");
@@ -47,7 +46,10 @@ describe("Sammankomster (skiss)", () => {
 
     const cancelled = within(earlier().getByRole("listitem", { name: "Fotboll, 12 december 2026" }));
     expect(cancelled.getByText("Inställd")).toBeInTheDocument();
-    expect(cancelled.queryByText("Räknas inte")).not.toBeInTheDocument();
+    // Varken "Räknas för bidrag" eller "Räknas inte".
+    expect(cancelled.queryByText(/^Räknas/)).not.toBeInTheDocument();
+    const planned = within(today().getByRole("listitem", { name: "Arabiska, 21 december 2026" }));
+    expect(planned.queryByText(/^Räknas/)).not.toBeInTheDocument();
   });
 
   it("filtrerar på verksamhet och status", async () => {

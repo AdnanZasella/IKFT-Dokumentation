@@ -159,8 +159,7 @@ export const mockupsSv = {
   "reports.numbers": "Året i siffror",
   "reports.sessions": "Genomförda sammankomster",
   "reports.occasions": "Deltagartillfällen som räknas",
-  "reports.enoughMembers": "{count} medlemmar 7–25 år har deltagit. Bidraget kräver minst {min}.",
-  "reports.tooFewMembers": "Bara {count} medlemmar 7–25 år har deltagit. Bidraget kräver minst {min}.",
+  "reports.members": "{count} medlemmar 7–25 år har deltagit. Bidraget kräver minst {min}.",
   "reports.limits":
     "Skissen tar inte hänsyn till hemkommun, medlemsavgift eller taken på 3 aktiviteter per vecka och 120 tillfällen per år. Det gör det färdiga systemet.",
   "reports.pdf": "Skapa PDF",

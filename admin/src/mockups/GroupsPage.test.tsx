@@ -40,6 +40,10 @@ describe("Verksamheter (skiss)", () => {
 
     expect(football).toBeChecked();
     expect(screen.getByText("5 av 5 visas på hemsidan.")).toBeInTheDocument();
+
+    await userEvent.click(football);
+
+    expect(screen.getByText("4 av 5 visas på hemsidan.")).toBeInTheDocument();
   });
 
   it("är bara för Admin", async () => {

@@ -39,8 +39,8 @@ describe("Hemsidan: bönetider (skiss)", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Det här är en skiss. Inget sparades.");
   });
 
-  it("är bara för Admin", async () => {
-    open("/website", "DOCUMENTER");
+  it.each(["/website", "/website/articles"])("%s är bara för Admin", async (path) => {
+    open(path, "DOCUMENTER");
 
     expect(await screen.findByRole("heading", { name: "Ingen behörighet" })).toBeInTheDocument();
   });

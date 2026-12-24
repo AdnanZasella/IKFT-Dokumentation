@@ -30,6 +30,8 @@ describe("grantReasons", () => {
     expect(grantReasons(session({ end: "17:59" }), RULES)).toEqual(["TOO_SHORT"]);
     expect(grantReasons(session({ end: "18:00" }), RULES)).toEqual([]);
     expect(grantReasons(session({ end: null }), RULES)).toEqual(["TOO_SHORT"]);
+    // En tom starttid är inte midnatt.
+    expect(grantReasons(session({ start: "" }), RULES)).toEqual(["TOO_SHORT"]);
   });
 
   it("kräver minst 3 deltagare: 2 räcker inte", () => {

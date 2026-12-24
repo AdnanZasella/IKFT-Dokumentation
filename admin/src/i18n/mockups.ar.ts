@@ -160,8 +160,7 @@ export const mockupsAr: Record<keyof typeof mockupsSv, string> = {
   "reports.numbers": "السنة بالأرقام",
   "reports.sessions": "اللقاءات التي تمت",
   "reports.occasions": "مرات المشاركة المحتسبة",
-  "reports.enoughMembers": "عدد الأعضاء المشاركين بعمر 7–25 سنة: {count}. يتطلب الدعم {min} على الأقل.",
-  "reports.tooFewMembers": "عدد الأعضاء المشاركين بعمر 7–25 سنة هو {count} فقط. يتطلب الدعم {min} على الأقل.",
+  "reports.members": "عدد الأعضاء المشاركين بعمر 7–25 سنة: {count}. يتطلب الدعم {min} على الأقل.",
   "reports.limits":
     "لا يراعي هذا التصور البلدية ورسوم العضوية والحد الأقصى البالغ 3 أنشطة في الأسبوع و120 مرة في السنة. النظام النهائي يراعي ذلك.",
   "reports.pdf": "إنشاء PDF",

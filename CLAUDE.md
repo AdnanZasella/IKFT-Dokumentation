@@ -20,7 +20,8 @@ granskar tester och [docs/08-frontend.md](docs/08-frontend.md) innan du bygger a
   `schema.d.ts`). Inloggning och tvingat lösenordsbyte finns (#48, `src/auth/`, byggstenar i `src/ui/`, Tailwind med
   designvariabler i `src/styles.css`). Skalet med vänsternavigering och Översikt finns (#49, `src/app/AppShell.tsx`,
   sektionerna med roller i `src/app/navigation.ts`, `src/overview/`). Sidor för bara Admin ligger bakom `RequireRole`.
-  `/documenters` och `/audit-log` är platshållare och byggs i #51–#52, Medlemmar i #50.
+  `/documenters` och `/audit-log` är platshållare och byggs i #51–#52, Medlemmar i #50. På grenen `prototyp/design`
+  finns skisser av Fas 2–5 i `src/mockups/`: exempeldata, inga anrop, märkta "Skiss". Se docs/08, avsnittet Skisser.
 - `e2e/` – Playwright-tester (#48): `tests/` (specar och `auth.setup.ts`), `support/` (`ApiSession` för förberedelser via
   API:et, testkontona). Backenden startas med profilen `e2e`, se Kommandon. Hemsidans tester ligger i `tests-web/` med
   en egen konfiguration (`playwright.web.config.ts`) och behöver ingen backend.
@@ -56,8 +57,9 @@ att testerna inte fallerar på en belastad dator. Nästa är #50 (Medlemmar), d�
 mobilmenyn läggs till i #50. Det finns ännu ingen sida i admin-appen för `POST /auth/set-password`
 (engångskod), som behövs för att sätta Admins första lösenord utan API-anrop. Hemsidans prototyp (#53) tas efter
 admin-spåret. På grenen `prototyp/design` finns den i `web/`: startsidan, Bönetider, Verksamhet, Stöd moskén och Bli
-medlem, med E2E (`e2e/tests-web/`) och CI (`web-ci.yml`, inte körd på GitHub än). Kvar är att föreningen tycker till och
-att någon med arabiska som modersmål läser de arabiska texterna.
+medlem, med E2E (`e2e/tests-web/`) och CI (`web-ci.yml`). På samma gren finns skisser av senare faser i admin-appen
+(Sammankomster, Verksamheter, Möten, Hemsidan och Rapporter). Kvar är att föreningen tycker till och att någon med
+arabiska som modersmål läser de arabiska texterna.
 Backendens API för sammankomster, möten och det publika API:et finns inte än (Fas 2–4).
 
 Backend är uppdelad i paket per funktion under `se.ikft`. Varje paket har en `package-info.java`

@@ -57,7 +57,6 @@ function ReportContent({ report }: { report: Report }) {
     [t("reports.occasions"), report.occasions],
     [t("nav.meetings"), report.meetings],
   ] as const;
-  const enoughMembers = report.members.length >= MIN_GRANT_MEMBERS;
 
   return (
     <>
@@ -73,11 +72,8 @@ function ReportContent({ report }: { report: Report }) {
             </div>
           ))}
         </dl>
-        <p className={enoughMembers ? "text-sm" : "text-sm font-semibold text-danger"}>
-          {t(enoughMembers ? "reports.enoughMembers" : "reports.tooFewMembers", {
-            count: String(report.members.length),
-            min: String(MIN_GRANT_MEMBERS),
-          })}
+        <p className="text-sm">
+          {t("reports.members", { count: String(report.members.length), min: String(MIN_GRANT_MEMBERS) })}
         </p>
         <p className="text-sm text-muted">{t("reports.limits")}</p>
         <div className="flex flex-wrap gap-4">
