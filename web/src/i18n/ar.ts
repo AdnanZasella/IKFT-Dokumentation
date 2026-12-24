@@ -71,9 +71,29 @@ export const ar: Record<MessageKey, string> = {
   "prayerTimes.chooseMonth": "اختر الشهر",
   "prayerTimes.note":
     "أوقات تجريبية محسوبة لهذا النموذج. أيام الجمعة مميَّزة. تُستورد أوقات الجمعية من ملف ويمكن للمسؤول تصحيحها.",
-  "activities.title": "الأنشطة",
-  "support.title": "ادعم المسجد",
-  "membership.title": "انضم كعضو",
 
-  "page.comingSoon": "تُبنى هذه الصفحة في الخطوة التالية.",
+  "activities.title": "الأنشطة",
+  "activities.lead": "دراسة وصلاة ولقاءات كل أسبوع، للأطفال والشباب والكبار.",
+  "activities.filter": "عرض الأنشطة لفئة",
+  "activities.count": "المعروض {count} من {total} في جدول الأسبوع",
+  "activities.emptyDay": "لا توجد أنشطة",
+  "activities.contactHeading": "تواصل معنا",
+  "activities.contactText": "هل تريد تأسيس مجموعة أو المساعدة في الإشراف؟ تواصل مع الجمعية.",
+
+  "support.title": "ادعم المسجد",
+  "support.lead": "يعتمد المسجد على التبرعات والرسوم. يمكنك دفع رسوم المسجد عبر الضريبة أو التبرع مباشرة.",
+  "support.feeHeading": "رسوم المسجد عبر FIFS",
+  "support.feeText":
+    "إذا كان عمرك 18 سنة أو أكثر، يمكنك تخصيص 1% من دخلك الخاضع للضريبة للمسجد. تُخصم الرسوم عن طريق مصلحة الضرائب السويدية وتصل إلى المسجد من خلال FIFS.",
+  "support.feeConsent": "تعطي موافقتك باستخدام BankID في موقع FIFS. هذا الموقع لا يعالج أياً من بياناتك.",
+  "support.feeLink": "إلى موقع FIFS",
+  "support.giftHeading": "تبرّع للمسجد",
+  "support.giftText": "يمكنك أيضاً التبرع عبر سويش أو بنكجيرو.",
+  "support.notMembership": "رسوم المسجد ليست هي نفسها العضوية في الجمعية.",
+
+  "membership.title": "انضم كعضو",
+  "membership.pendingHeading": "لم تُحدَّد طريقة الانضمام بعد",
+  "membership.pendingText":
+    "ستُحدَّد لاحقاً طريقة التقديم ورسوم العضوية وعضوية الأطفال والشباب. ستُنشر المعلومات هنا عند تحديدها.",
+  "membership.supportText": "هل تريد دعم المسجد الآن؟ يمكنك ذلك دون أن تكون عضواً.",
 };

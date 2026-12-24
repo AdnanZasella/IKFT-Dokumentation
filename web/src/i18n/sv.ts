@@ -69,11 +69,32 @@ export const sv = {
   "prayerTimes.chooseMonth": "Välj månad",
   "prayerTimes.note":
     "Exempeltider, framräknade för prototypen. Fredagar är markerade. Föreningens egna tider importeras från en fil och kan rättas av Admin.",
-  "activities.title": "Verksamhet",
-  "support.title": "Stöd moskén",
-  "membership.title": "Bli medlem",
 
-  "page.comingSoon": "Sidan byggs i nästa steg.",
+  "activities.title": "Verksamhet",
+  "activities.lead": "Studier, bön och gemenskap varje vecka, för barn, unga och vuxna.",
+  "activities.filter": "Visa verksamhet för",
+  "activities.count": "Visar {count} av {total} i veckoschemat",
+  "activities.emptyDay": "Ingen verksamhet",
+  "activities.contactHeading": "Kontakta oss",
+  "activities.contactText": "Vill du starta en grupp eller hjälpa till som ledare? Hör av dig till föreningen.",
+
+  "support.title": "Stöd moskén",
+  "support.lead": "Moskén drivs av gåvor och avgifter. Du kan ge en moskéavgift via skatten eller en gåva direkt.",
+  "support.feeHeading": "Moskéavgift via FIFS",
+  "support.feeText":
+    "Du som är minst 18 år kan låta 1 % av din beskattningsbara inkomst gå till moskén. Avgiften dras via Skatteverket och förs vidare till moskén genom FIFS.",
+  "support.feeConsent":
+    "Du ger ditt samtycke med BankID på FIFS webbplats. Den här hemsidan hanterar inga av dina uppgifter.",
+  "support.feeLink": "Till FIFS webbplats",
+  "support.giftHeading": "Ge en gåva",
+  "support.giftText": "Du kan också ge en gåva med Swish eller Bankgiro.",
+  "support.notMembership": "Moskéavgiften är inte samma sak som att vara medlem i föreningen.",
+
+  "membership.title": "Bli medlem",
+  "membership.pendingHeading": "Hur du blir medlem är inte bestämt än",
+  "membership.pendingText":
+    "Hur ansökan, medlemsavgiften och medlemskap för barn och unga ska gå till bestäms senare. Informationen kommer här när det är klart.",
+  "membership.supportText": "Vill du stödja moskén redan nu? Det kan du göra utan att vara medlem.",
 } as const;
 
 export type MessageKey = keyof typeof sv;

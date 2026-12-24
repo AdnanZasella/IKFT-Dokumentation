@@ -10,10 +10,9 @@ export interface NavLink {
   label: MessageKey;
 }
 
-/** "Stöd moskén" står sist och visas som en guldknapp, som i designförslaget. */
+/** Länkarna i menyn. "Stöd moskén" är en guldknapp bredvid språkväljaren och ligger därför i SiteHeader.astro. */
 export const NAV_LINKS: readonly NavLink[] = [
   { section: "prayerTimes", path: "/bonetider/", label: "nav.prayerTimes" },
   { section: "activities", path: "/verksamhet/", label: "nav.activities" },
   { section: "membership", path: "/bli-medlem/", label: "nav.membership" },
-  { section: "support", path: "/stod-mosken/", label: "nav.support" },
 ];

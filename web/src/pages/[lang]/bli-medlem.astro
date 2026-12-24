@@ -1,7 +1,10 @@
 ---
-/** Bli medlem. Texten om att processen inte är bestämd kommer i steg 4. */
+/**
+ * Bli medlem: säger att processen inte är bestämd än (docs/03-bidragsregler.md och docs/06-oppna-fragor.md).
+ * Medlemskapet och moskéavgiften via FIFS är två olika saker, så sidan länkar till Stöd moskén i stället för till FIFS.
+ */
 import PageIntro from "../../components/PageIntro.astro";
-import { languageFrom, languagePaths, t } from "../../i18n";
+import { languageFrom, languagePaths, localizedPath, t } from "../../i18n";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 export const getStaticPaths = languagePaths;
@@ -10,8 +13,48 @@ const lang = languageFrom(Astro.params.lang);
 ---
 
 <BaseLayout lang={lang} title={t(lang, "membership.title")} section="membership">
-  <div class="container">
-    <PageIntro title={t(lang, "membership.title")} />
-    <p>{t(lang, "page.comingSoon")}</p>
+  <div class="container page">
+    <PageIntro title={t(lang, "membership.title")} lead={t(lang, "home.memberText")} />
+
+    <section class="pending" aria-labelledby="pending-heading">
+      <h2 id="pending-heading">{t(lang, "membership.pendingHeading")}</h2>
+      <p>{t(lang, "membership.pendingText")}</p>
+    </section>
+
+    <div class="support">
+      <p>{t(lang, "membership.supportText")} {t(lang, "support.notMembership")}</p>
+      <a class="button button--outline" href={localizedPath(lang, "/stod-mosken/")}>{t(lang, "home.supportLink")}</a>
+    </div>
   </div>
 </BaseLayout>
+
+<style>
+  .page {
+    padding-block-end: 64px;
+  }
+
+  .pending {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 44rem;
+    padding: 24px;
+    border: 1px solid var(--color-reminder-line);
+    border-radius: var(--radius-card);
+    background-color: var(--color-reminder);
+    color: var(--color-reminder-ink);
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .support {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    max-width: 44rem;
+    margin-block-start: 28px;
+  }
+</style>

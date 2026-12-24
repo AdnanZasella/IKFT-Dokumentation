@@ -1,0 +1,230 @@
+---
+/**
+ * Veckoschemat på sidan Verksamhet: en kolumn per veckodag på bred skärm och en lista per dag på mobil
+ * (docs/08-frontend.md). Fredagen markeras i guld, som i designförslaget.
+ *
+ * Hela schemat byggs statiskt. Filterknapparna är dolda tills skriptet har startat, eftersom de inte gör något utan
+ * JavaScript. Verksamhet för alla visas i varje filter (lib/activities.ts).
+ */
+import { type Activity, type Audience } from "../data";
+import { type Language, t } from "../i18n";
+import { formatTimeRange, groupByWeekday } from "../lib/activities";
+import { formatWeekday } from "../lib/dates";
+
+interface Props {
+  lang: Language;
+  activities: readonly Activity[];
+}
+
+const { lang, activities } = Astro.props;
+const total = String(activities.length);
+// Alla står först och är vald från början.
+const filters: readonly Audience[] = ["all", "children", "youth", "adults", "women"];
+---
+
+<div data-schedule>
+  <div class="filter" data-filter hidden>
+    <div class="buttons" role="group" aria-label={t(lang, "activities.filter")}>
+      {
+        filters.map((audience) => (
+          <button type="button" data-audience-filter={audience} aria-pressed={audience === "all" ? "true" : "false"}>
+            {t(lang, `audience.${audience}`)}
+          </button>
+        ))
+      }
+    </div>
+    <p class="count" role="status" data-count data-template={t(lang, "activities.count")}>
+      {t(lang, "activities.count", { count: total, total })}
+    </p>
+  </div>
+
+  <div class="week">
+    {
+      groupByWeekday(activities).map((day) => (
+        <section
+          class:list={["day", { friday: day.weekday === 5, "is-empty": day.activities.length === 0 }]}
+          aria-labelledby={`weekday-${day.weekday}`}
+          data-day
+        >
+          <h2 id={`weekday-${day.weekday}`}>{formatWeekday(day.weekday, lang)}</h2>
+          <ul>
+            {day.activities.map((activity) => (
+              <li data-audience={activity.audience}>
+                <span class="time tabular">{formatTimeRange(activity)}</span>
+                <span class="name">{activity.name[lang]}</span>
+                <span class="meta">
+                  {t(lang, `audience.${activity.audience}`)} · {activity.place[lang]}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p class="empty">{t(lang, "activities.emptyDay")}</p>
+        </section>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  import { matchesAudience } from "../lib/activities";
+
+  function applyFilter(schedule: HTMLElement, filter: string) {
+    schedule.querySelectorAll<HTMLButtonElement>("[data-audience-filter]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.audienceFilter === filter));
+    });
+
+    const items = [...schedule.querySelectorAll<HTMLElement>("[data-audience]")];
+    for (const item of items) {
+      item.hidden = !matchesAudience(item.dataset.audience ?? "", filter);
+    }
+    schedule.querySelectorAll<HTMLElement>("[data-day]").forEach((day) => {
+      day.classList.toggle("is-empty", !day.querySelector("[data-audience]:not([hidden])"));
+    });
+
+    const count = schedule.querySelector<HTMLElement>("[data-count]");
+    if (count) {
+      count.textContent = (count.dataset.template ?? "")
+        .replace("{count}", String(items.filter((item) => !item.hidden).length))
+        .replace("{total}", String(items.length));
+    }
+  }
+
+  const schedule = document.querySelector<HTMLElement>("[data-schedule]");
+  const filterBar = schedule?.querySelector<HTMLElement>("[data-filter]");
+  if (schedule && filterBar) {
+    schedule.querySelectorAll<HTMLButtonElement>("[data-audience-filter]").forEach((button) => {
+      button.addEventListener("click", () => applyFilter(schedule, button.dataset.audienceFilter ?? "all"));
+    });
+    filterBar.hidden = false;
+  }
+</script>
+
+<style>
+  .filter {
+    margin-block-end: 24px;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  button {
+    min-height: 44px;
+    padding-inline: 18px;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: var(--color-highlight);
+  }
+
+  button[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 700;
+  }
+
+  .count {
+    margin-block-start: 12px;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  /* Mobil: dagarna under varandra. */
+  .week {
+    display: grid;
+    gap: 20px;
+  }
+
+  h2 {
+    padding: 8px 12px;
+    border-radius: 10px;
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .friday h2 {
+    background-color: var(--color-gold);
+    color: var(--color-accent);
+  }
+
+  ul {
+    display: grid;
+    gap: 10px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-card-line);
+    border-radius: 14px;
+    background-color: var(--color-surface);
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
+
+  /* display: flex ovan skulle annars vinna över attributet hidden. */
+  li[hidden] {
+    display: none;
+  }
+
+  .friday li {
+    border-color: var(--color-reminder-line);
+    background-color: var(--color-highlight);
+  }
+
+  .time {
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .name {
+    font-weight: 600;
+  }
+
+  .meta {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  .empty {
+    display: none;
+    padding: 2px 14px;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  /* På mobil tas tomma dagar bort, så att träffarna kommer direkt. */
+  .is-empty {
+    display: none;
+  }
+
+  /* Bred skärm: sju kolumner. Tomma dagar är kvar, så att veckan inte hoppar i sidled när man filtrerar. */
+  @media (min-width: 72rem) {
+    .week {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .is-empty,
+    .is-empty .empty {
+      display: block;
+    }
+  }
+</style>

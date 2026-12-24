@@ -1,8 +1,12 @@
 ---
-/** Stöd moskén. Förklaringen och länken till FIFS kommer i steg 4. */
+/**
+ * Stöd moskén: en kort förklaring av moskéavgiften och en knapp till FIFS, som sköter hela processen (docs/02-hemsida.md
+ * och docs/03-bidragsregler.md). Swish och Bankgiro är platshållare tills föreningen har gett sina uppgifter.
+ */
 import PageIntro from "../../components/PageIntro.astro";
 import { languageFrom, languagePaths, t } from "../../i18n";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { FIFS_URL } from "../../site";
 
 export const getStaticPaths = languagePaths;
 
@@ -10,8 +14,73 @@ const lang = languageFrom(Astro.params.lang);
 ---
 
 <BaseLayout lang={lang} title={t(lang, "support.title")} section="support">
-  <div class="container">
-    <PageIntro title={t(lang, "support.title")} />
-    <p>{t(lang, "page.comingSoon")}</p>
+  <div class="container page">
+    <PageIntro title={t(lang, "support.title")} lead={t(lang, "support.lead")} />
+
+    <div class="boxes">
+      <section class="box" aria-labelledby="fee-heading">
+        <h2 id="fee-heading">{t(lang, "support.feeHeading")}</h2>
+        <p>{t(lang, "support.feeText")}</p>
+        <p>{t(lang, "support.feeConsent")}</p>
+        <p>{t(lang, "support.notMembership")}</p>
+        <a class="button button--gold" href={FIFS_URL} rel="noopener">{t(lang, "support.feeLink")}</a>
+      </section>
+
+      <section class="box" aria-labelledby="gift-heading">
+        <h2 id="gift-heading">{t(lang, "support.giftHeading")}</h2>
+        <p>{t(lang, "support.giftText")}</p>
+        <dl>
+          <dt>{t(lang, "support.swish")}</dt>
+          <dd>{t(lang, "support.swishNumber")}</dd>
+          <dt>{t(lang, "support.bankgiro")}</dt>
+          <dd>{t(lang, "support.bankgiroNumber")}</dd>
+        </dl>
+      </section>
+    </div>
   </div>
 </BaseLayout>
+
+<style>
+  .page {
+    padding-block-end: 64px;
+  }
+
+  .boxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 20px;
+  }
+
+  .box {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px;
+    border: 1px solid var(--color-card-line);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    color: var(--color-body);
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .button {
+    align-self: flex-start;
+    margin-block-start: auto;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 16px;
+    margin: 0;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+</style>

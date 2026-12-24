@@ -1,7 +1,8 @@
 ---
 /**
  * Sidhuvudet: föreningens märke, huvudmenyn och språkväljaren. Menyn visar bara sidor som finns (docs/08-frontend.md,
- * grenen prototyp/design). "Stöd moskén" står sist i menyn och ser ut som en guldknapp, som i designförslaget.
+ * grenen prototyp/design). "Stöd moskén" är en guldknapp bredvid språkväljaren, så att den får plats på första raden på
+ * mobil.
  */
 import { type Language, localizedPath, t } from "../i18n";
 import { NAV_LINKS, type Section } from "../navigation";
@@ -31,7 +32,16 @@ const { lang, current } = Astro.props;
       </span>
     </a>
 
-    <LanguageSwitch lang={lang} />
+    <div class="actions">
+      <LanguageSwitch lang={lang} />
+      <a
+        class="button button--gold support"
+        href={localizedPath(lang, "/stod-mosken/")}
+        aria-current={current === "support" ? "page" : undefined}
+      >
+        {t(lang, "nav.support")}
+      </a>
+    </div>
 
     <nav class="nav" aria-label={t(lang, "nav.label")}>
       <ul>
@@ -40,7 +50,7 @@ const { lang, current } = Astro.props;
             <li>
               <a
                 href={localizedPath(lang, path)}
-                class:list={[section === "support" ? "button button--gold support" : "nav-link"]}
+                class="nav-link"
                 aria-current={section === current ? "page" : undefined}
               >
                 {t(lang, label)}
@@ -59,24 +69,35 @@ const { lang, current } = Astro.props;
     border-block-end: 1px solid var(--color-card-line);
   }
 
-  /* Mobil: märket och språkväljaren på första raden, menyn under. Bred skärm: allt på en rad. */
+  /* Mobil: märket, språkväljaren och guldknappen på första raden, menyn under. Bred skärm: allt på en rad. */
   .bar {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: auto 1fr;
     grid-template-areas:
-      "brand switch"
+      "brand actions"
       "nav nav";
     align-items: center;
-    gap: 12px 16px;
+    gap: 8px;
     padding-block: 12px;
   }
 
   @media (min-width: 64rem) {
     .bar {
       grid-template-columns: auto 1fr auto;
-      grid-template-areas: "brand nav switch";
+      grid-template-areas: "brand nav actions";
+      gap: 16px;
       padding-block: 14px;
     }
+  }
+
+  /* Radbryts bara på mycket smala skärmar, så att sidan aldrig skrollar i sidled. */
+  .actions {
+    grid-area: actions;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
   }
 
   .brand {
@@ -117,6 +138,23 @@ const { lang, current } = Astro.props;
     color: var(--color-muted);
   }
 
+  /* Mobil: det långa namnet får inte plats bredvid knapparna. Det döljs för ögat men läses av skärmläsare. */
+  @media (max-width: 47.99rem) {
+    .brand {
+      position: relative;
+      gap: 8px;
+    }
+
+    .brand-name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
   .nav {
     grid-area: nav;
   }
@@ -125,7 +163,8 @@ const { lang, current } = Astro.props;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 8px;
+    /* Inget mellanrum i sidled på mobil: länkarnas egen luft räcker, och menyn får plats på en rad på 360 px. */
+    gap: 4px 0;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -159,8 +198,15 @@ const { lang, current } = Astro.props;
 
   .support {
     min-height: 44px;
-    padding-inline: 18px;
+    padding-inline: 12px;
     border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 48rem) {
+    .support {
+      padding-inline: 18px;
+    }
   }
 
   /* Guldknappen är redan markerad som knapp. Aktuell sida visas med en mörkgrön kant. */
