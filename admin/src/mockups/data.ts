@@ -5,8 +5,8 @@
 import type { Language } from "../i18n/language";
 import { ageOn, type Category, type GrantReason, grantReasons, type GrantRules, isGrantAge } from "./grantStatus";
 
-/** "I dag" i skisserna: måndagen i designförslaget. */
-export const TODAY = "2026-12-21";
+/** "I dag" i skisserna: en tisdag, som har två verksamheter i schemat (`GROUPS`). */
+export const TODAY = "2026-12-22";
 
 /** Gränserna ur docs/03. I det riktiga systemet är de inställningar som Admin kan ändra. */
 export const GRANT_RULES: GrantRules = {
@@ -168,11 +168,14 @@ const session = (
   return { id: `${groupId}-${date}`, group: groupById(groupId), date, start, end, leader, status, presentIds };
 };
 
-/** Sammankomsterna, de senaste först. De tidigare visar olika skäl till att en sammankomst inte räknas. */
+/**
+ * Sammankomsterna, de senaste dagarna först. De följer schemat i `GROUPS` (`data.test.ts`). De tidigare visar olika skäl
+ * till att en sammankomst inte räknas.
+ */
 export const SESSIONS: readonly Session[] = [
-  session("koranlasning", TODAY, "16:00–17:30", "Samir Testdahl", "COMPLETED", ["c1", "c2", "c3", "c4"]),
-  session("ungdomstraff", TODAY, "17:30–19:00", "Leila Provkvist", "PLANNED"),
-  session("arabiska", TODAY, "19:00–20:30", "Cemal Provsson", "PLANNED"),
+  session("laxhjalp", TODAY, "16:00–17:00", "Leila Provkvist", "PLANNED"),
+  session("arabiska", TODAY, "18:30–20:00", "Cemal Provsson", "PLANNED"),
+  session("koranlasning", "2026-12-21", "16:00–17:30", "Samir Testdahl", "COMPLETED", ["c1", "c2", "c3", "c4"]),
   session("fotboll", "2026-12-19", "13:00–13:50", "Cemal Provsson", "COMPLETED", ["y1", "y2", "y4", "y6", "y8"]),
   session("ungdomstraff", "2026-12-16", "17:30–19:00", null, "COMPLETED", ["y1", "y3"]),
   session("laxhjalp", "2026-12-15", "16:00–17:00", "Leila Provkvist", "COMPLETED", ["c1", "c2", "c3", "c4"]),

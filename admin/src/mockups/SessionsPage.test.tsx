@@ -15,7 +15,7 @@ async function open(role: Role = "DOCUMENTER") {
   return app;
 }
 
-const today = () => within(screen.getByRole("region", { name: "I dag, 21 december 2026" }));
+const today = () => within(screen.getByRole("region", { name: "I dag, 22 december 2026" }));
 const earlier = () => within(screen.getByRole("region", { name: "Tidigare" }));
 
 describe("Sammankomster (skiss)", () => {
@@ -23,7 +23,7 @@ describe("Sammankomster (skiss)", () => {
     await open(role);
 
     expect(screen.getByText("Skiss, Fas 2: sidan är inte byggd än.")).toBeInTheDocument();
-    expect(today().getAllByRole("listitem", { name: /21 december 2026$/ })).toHaveLength(3);
+    expect(today().getAllByRole("listitem", { name: /22 december 2026$/ })).toHaveLength(2);
   });
 
   it("förklarar varför en sammankomst inte räknas för bidrag", async () => {
@@ -48,7 +48,7 @@ describe("Sammankomster (skiss)", () => {
     expect(cancelled.getByText("Inställd")).toBeInTheDocument();
     // Varken "Räknas för bidrag" eller "Räknas inte".
     expect(cancelled.queryByText(/^Räknas/)).not.toBeInTheDocument();
-    const planned = within(today().getByRole("listitem", { name: "Arabiska, 21 december 2026" }));
+    const planned = within(today().getByRole("listitem", { name: "Arabiska, 22 december 2026" }));
     expect(planned.queryByText(/^Räknas/)).not.toBeInTheDocument();
   });
 

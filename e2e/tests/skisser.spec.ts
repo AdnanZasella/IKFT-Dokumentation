@@ -64,11 +64,11 @@ test.describe("som dokumenterare", () => {
       await page.getByRole("button", { name: "Meny" }).click();
     }
     await page.getByRole("link", { name: "Sammankomster Skiss" }).click();
-    await page.getByRole("link", { name: "Registrera närvaro för Ungdomsträff" }).click();
+    await page.getByRole("link", { name: "Registrera närvaro för Läxhjälp" }).click();
 
     const sammanfattning = page.getByRole("region", { name: "Sammanfattning" });
     await expect(sammanfattning.getByText("Räknas inte för bidrag")).toBeVisible();
-    for (const namn of ["Yusuf Exempelzade", "Omar Testberg", "Amira Provsson"]) {
+    for (const namn of ["Sara Exempeldotter", "Ali Testberg", "Mona Provsson"]) {
       await page.getByRole("checkbox", { name: namn }).check();
     }
     await expect(sammanfattning.getByText("Uppfyller villkoren för bidrag")).toBeVisible();

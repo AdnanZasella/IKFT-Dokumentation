@@ -149,6 +149,8 @@ påhittad exempeldata, gör inga anrop och sparar inget. De byts ut en i taget m
 - **Beräkningarna** av bidrag, rapport och filkontroll (`grantStatus.ts`, `report.ts`, `prayerImport.ts`) är bara till för
   skisserna. I det riktiga systemet räknar backenden. Rapporten tar inte hänsyn till hemkommun, medlemsavgift eller
   taken per vecka och år, och det står på sidan.
+- **"I dag"** i Sammankomster är alltid tisdag 22 december 2026, inte måndag som i designförslaget, eftersom tisdagen har
+  två verksamheter i schemat. `data.test.ts` kontrollerar att varje sammankomst följer verksamhetens veckodag och starttid.
 - **Närvarolistan** visar åldersgrupp och inte exakt ålder som i designförslaget, eftersom Dokumenteraren bara ska se namn
   och åldersgrupp ([Säkerhet](05-sakerhet-och-gdpr.md#säkerhet-och-dataskydd)).
 - **Översikt** har inga skissade siffror, eftersom den visar riktiga uppgifter.
@@ -311,9 +313,7 @@ Prototypen är klar att visa för föreningen. Alla fem steg är byggda:
 1. Föreningen provar och tycker till. Frågorna till dem står i [Öppna frågor](06-oppna-fragor.md).
 2. En person med arabiska som modersmål läser `web/src/i18n/ar.ts`, `admin/src/i18n/ar.ts` och `mockups.ar.ts`, och de
    arabiska texterna i exempeldatan.
-3. Skissen Sammankomster har Ungdomsträff och Arabiska på en måndag, som i designförslaget, men deras schema i
-   Verksamheter och på hemsidan har andra dagar. Bara exempeldata (`admin/src/mockups/data.ts`).
-4. Beslut efter föreningens svar: vad som ska föras över till `main`, och hur. Grenen mergas inte som den är.
+3. Beslut efter föreningens svar: vad som ska föras över till `main`, och hur. Grenen mergas inte som den är.
 
 ## Beslut som är tagna
 
