@@ -313,7 +313,38 @@ Prototypen är klar att visa för föreningen. Alla fem steg är byggda:
 1. Föreningen provar och tycker till. Frågorna till dem står i [Öppna frågor](06-oppna-fragor.md).
 2. En person med arabiska som modersmål läser `web/src/i18n/ar.ts`, `admin/src/i18n/ar.ts` och `mockups.ar.ts`, och de
    arabiska texterna i exempeldatan.
-3. Beslut efter föreningens svar: vad som ska föras över till `main`, och hur. Grenen mergas inte som den är.
+3. Överföringen till `main` enligt planen nedan. Grenen mergas inte som den är.
+
+### Plan: vad som flyttas till `main` (beslutad 2026-12-29)
+
+De färdiga sidorna i admin-appen flyttas nu, med färgerna från `main` och bara på svenska. Utseendet, arabiskan och
+hemsidan väntar på föreningen.
+
+| Del | När |
+|---|---|
+| Byggstenar i `admin/src/ui/` och den svenska textfilen | Nu, först |
+| Medlemmar, Dokumenterare och Konto | Nu |
+| Utseendet: mörkgrönt och guld, typsnitt och ny meny | När föreningen har sagt ja |
+| Arabiska i admin-appen | När en person med arabiska som modersmål har läst texterna |
+| Hemsidan (`web/`) | När föreningen har sagt ja till utseende och texter |
+| Skisserna (`admin/src/mockups/`) | Aldrig. De är förlagor när Fas 2–5 byggs |
+
+Ordning, med en gren och en PR per steg:
+
+1. Ta ställning till de öppna PR:erna #61 och #62 (säkerhetsvarningar i `admin/package-lock.json`) och #66 (#28).
+2. Grunden, i ett nytt issue: byggstenarna och textfilen, med neutrala färger och utan språkväxlare. `AppShell`,
+   inloggningen och Översikt blandar utseende, språk och funktion, så de ändras så lite som möjligt.
+3. #50 Medlemmar. Kvar att göra: E2E som öppnar mobilmenyn.
+4. #51 Dokumenterare. Kvar att göra: en varning före byte av innehavare (sessionerna loggas ut och den nya måste byta
+   lösenord), och E2E där Admin utser en dokumenterare. Testet får inte fälla andra test som använder Dokumenterarens
+   sparade inloggning.
+5. #52 Ändringslogg och konto. Kvar att göra: engångskoden, som kräver att backenden visar kontots id. Kan delas i två
+   PR:er.
+6. Efter föreningens svar: utseendet, och sedan hemsidan (#53), där Artiklar och Om oss/Kontakt saknas.
+
+Arbetet görs i huvudmappen. Filerna hämtas i sin slutversion från `prototyp/design`, inte commit för commit, eftersom
+senare commits rättar tidigare fel. `navigation.ts`, `routes.tsx` och `sv.ts` anpassas för hand, så att inga skisser
+följer med.
 
 ## Beslut som är tagna
 
