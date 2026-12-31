@@ -222,25 +222,36 @@ Det första E2E-flödet är första inloggningen med tvingat lösenordsbyte
 ### Prototypen (grenen `prototyp/design`)
 
 Hemsidan finns som prototyp i `web/` (Astro 7, strikt TypeScript, statisk), med designförslaget i
-[design/README.md](../design/README.md). Allt är påhittad exempeldata, och varje sida säger det i en remsa under
-sidhuvudet. Sidorna har `noindex`.
+[design/README.md](../design/README.md). Allt är påhittad exempeldata, och varje sida säger det i en etikett:
+längst ned i hjälten på startsidan, och sist i innehållet på de andra. Sidorna har `noindex`.
 
 - **Byggt:** startsidan (hjälte med stjärnmönster, "Bönetider i dag" med nästa bön och nedräkning, veckans verksamhet,
   rutorna Stöd moskén och Bli medlem), Bönetider (en sida per månad, föregående och nästa månad, utskrift,
   fredagar markerade), Verksamhet, Stöd moskén och Bli medlem.
 - **Verksamhet** är ett veckoschema med måndag först: sju kolumner på bred skärm och en lista per dag på mobil.
   Filterknapparna (Alla, Barn, Unga, Vuxna, Kvinnor) har `aria-pressed`, och verksamhet för alla syns i varje filter.
-  Utan JavaScript visas hela schemat och inga knappar. Rutan "Kontakta oss" har ingen länk, eftersom det inte finns
-  någon kontaktsida.
+  Utan JavaScript visas hela schemat och inga knappar. Rutan "Kontakta oss" leder till Om oss.
+- **Artiklar** är en lista och en sida per artikel (`/sv/artiklar/<id>/`), och de tre senaste visas på startsidan. En
+  artikel skrivs på ett språk och visas under båda, med märkningen "På arabiska" eller "بالسويدية". Artikeln
+  byggs av block (`src/data/article.ts`): mellanrubrik, stycke, citat, lista och bild. Bilderna är tecknade SVG-motiv
+  (`ArticleImage.astro`) tills föreningen har egna. Texterna är påhittade (`example/articles.ts`), märkta "Påhittad
+  exempelartikel", och inte desamma som i admin-appens skiss av Artiklar. Koranverser, hadither och artikeln om kvinnans
+  ställning ska granskas av en kunnig person innan något liknande publiceras.
+- **Om oss** har kontaktuppgifter och styrelse, bara med platshållare. Kartan i specifikationen är inte med, eftersom en
+  inbäddad karta anropar en annan webbplats.
 - **Stöd moskén** förklarar moskéavgiften enligt [Medlemskap](03-bidragsregler.md#medlemskap-föreningen-och-moskéavgiften-via-fifs)
   och länkar till FIFS. Swish och Bankgiro är platshållare. **Bli medlem** säger att processen inte är bestämd än.
 - **Adresser:** `/sv/...` och `/ar/...` byggs av sidorna under `src/pages/[lang]/` (`getStaticPaths`), inte av Astros
   i18n-routing. `/` skickar vidare till `/sv/`, och `/sv/bonetider/` till innevarande månad, till exempel
   `/sv/bonetider/2026-12/`. Språkväljaren är en länk till samma sida på det andra språket.
-- **Menyn** visar bara byggda sidor: Bönetider, Verksamhet och Bli medlem. Stöd moskén är en guldknapp bredvid
-  språkväljaren. På mobil döljs föreningens långa namn för ögat, så att märket, språkväljaren och knappen får plats på
-  första raden (ned till 360 px). Artiklar, Om oss och Kontakt, och startsidans senaste artiklar, är inte med i
-  prototypen.
+- **Sidhuvudet** är en mörkgrön rad med märket, menyn (Bönetider, Verksamhet, Artiklar, Om oss, Bli medlem) och till
+  höger språkväljaren, Logga in och guldknappen Stöd moskén. Raden är bredare än innehållet (1440 px). Under 1280 px
+  ligger menyn och Logga in bakom en menyknapp (`<details>`, fungerar utan JavaScript). På mobil ligger även Stöd moskén
+  där, och föreningens långa namn döljs för ögat.
+- **Sidfoten** har föreningen, länkar till sidorna, kontaktuppgifter, Swish och Bankgiro.
+- **Inloggningen** nås bara från sidhuvudet, och varken hemsidan eller inloggningssidan säger vad systemet innehåller
+  eller vilka roller som finns. Inloggningssidan visar en koranvers (55:60). Det är bara försiktighet, inte ett skydd:
+  repot är publikt, och texterna finns i admin-appens JavaScript. Skyddet ligger i backenden.
 - **Data:** `src/data/index.ts` är det enda stället sidorna hämtar data från, så att det kan bytas mot
   `/api/v1/public/*` i Fas 4. Bönetiderna (`src/data/example/prayer-times.json`, december 2026 till december 2027)
   räknas fram av `scripts/generate-example-prayer-times.ts` (`npm run gen:example-data`) med solformler för
@@ -340,7 +351,7 @@ Ordning, med en gren och en PR per steg:
    sparade inloggning.
 5. #52 Ändringslogg och konto. Kvar att göra: engångskoden, som kräver att backenden visar kontots id. Kan delas i två
    PR:er.
-6. Efter föreningens svar: utseendet, och sedan hemsidan (#53), där Artiklar och Om oss/Kontakt saknas.
+6. Efter föreningens svar: utseendet, och sedan hemsidan (#53).
 
 Arbetet görs i huvudmappen. Filerna hämtas i sin slutversion från `prototyp/design`, inte commit för commit, eftersom
 senare commits rättar tidigare fel. `navigation.ts`, `routes.tsx` och `sv.ts` anpassas för hand, så att inga skisser

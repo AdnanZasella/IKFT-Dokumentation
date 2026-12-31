@@ -1,0 +1,25 @@
+---
+/** Artiklar: alla publicerade artiklar, de senaste först (docs/02-hemsida.md). Exempeldata i prototypen. */
+import ArticleList from "../../../components/ArticleList.astro";
+import PageIntro from "../../../components/PageIntro.astro";
+import { getArticles } from "../../../data";
+import { languageFrom, languagePaths, t } from "../../../i18n";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+export const getStaticPaths = languagePaths;
+
+const lang = languageFrom(Astro.params.lang);
+---
+
+<BaseLayout lang={lang} title={t(lang, "articles.title")} section="articles">
+  <div class="container page">
+    <PageIntro title={t(lang, "articles.title")} lead={t(lang, "articles.lead")} />
+    <ArticleList lang={lang} articles={getArticles()} heading="h2" featured />
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block-end: 64px;
+  }
+</style>

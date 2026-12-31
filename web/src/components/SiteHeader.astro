@@ -1,11 +1,15 @@
 ---
 /**
- * Sidhuvudet: föreningens märke, huvudmenyn och språkväljaren. Menyn visar bara sidor som finns (docs/08-frontend.md,
- * grenen prototyp/design). "Stöd moskén" är en guldknapp bredvid språkväljaren, så att den får plats på första raden på
- * mobil.
+ * Sidhuvudet: en rad i tre grupper. Föreningens märke, huvudmenyn, och verktygen (språk, inloggning och guldknappen
+ * "Stöd moskén"). Raden är bredare än sidans innehåll, så att allt får plats med luft.
+ *
+ * På smalare skärmar ligger menyn i `<details>`, som webbläsaren öppnar och stänger själv. Den fungerar därför utan
+ * JavaScript. Länkarna finns på två ställen i koden, men bara ett visas åt gången (`display: none` döljer det andra
+ * även för skärmläsare).
  */
 import { type Language, localizedPath, t } from "../i18n";
 import { NAV_LINKS, type Section } from "../navigation";
+import { LOGIN_URL } from "../site";
 import LanguageSwitch from "./LanguageSwitch.astro";
 
 interface Props {
@@ -15,13 +19,23 @@ interface Props {
 }
 
 const { lang, current } = Astro.props;
+const links = NAV_LINKS.map(({ section, path, label }) => ({
+  href: localizedPath(lang, path),
+  text: t(lang, label),
+  isCurrent: section === current ? ("page" as const) : undefined,
+}));
+const support = {
+  href: localizedPath(lang, "/stod-mosken/"),
+  text: t(lang, "nav.support"),
+  isCurrent: current === "support" ? ("page" as const) : undefined,
+};
 ---
 
-<header class="site-header no-print">
-  <div class="container bar">
+<header class="site-header on-dark no-print">
+  <div class="bar">
     <a class="brand" href={localizedPath(lang)}>
       <span class="brand-mark" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round"
           ><path d="M4 21V11a8 8 0 0 1 16 0v10M2 21h20M12 3V1M9 21v-5a3 3 0 0 1 6 0v5"></path></svg
         >
@@ -32,80 +46,81 @@ const { lang, current } = Astro.props;
       </span>
     </a>
 
-    <div class="actions">
-      <LanguageSwitch lang={lang} />
-      <a
-        class="button button--gold support"
-        href={localizedPath(lang, "/stod-mosken/")}
-        aria-current={current === "support" ? "page" : undefined}
-      >
-        {t(lang, "nav.support")}
-      </a>
-    </div>
-
-    <nav class="nav" aria-label={t(lang, "nav.label")}>
+    <nav class="nav wide-only" aria-label={t(lang, "nav.label")}>
       <ul>
         {
-          NAV_LINKS.map(({ section, path, label }) => (
+          links.map(({ href, text, isCurrent }) => (
             <li>
-              <a
-                href={localizedPath(lang, path)}
-                class="nav-link"
-                aria-current={section === current ? "page" : undefined}
-              >
-                {t(lang, label)}
+              <a class="nav-link" href={href} aria-current={isCurrent}>
+                {text}
               </a>
             </li>
           ))
         }
       </ul>
     </nav>
+
+    <div class="tools">
+      <LanguageSwitch lang={lang} />
+      <a class="button button--outline-on-dark tool wide-only" href={LOGIN_URL}>{t(lang, "nav.login")}</a>
+      <a class="button button--gold tool support" href={support.href} aria-current={support.isCurrent}>{support.text}</a>
+
+      <details class="menu">
+        <summary>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg
+          >
+          <span>{t(lang, "nav.menu")}</span>
+        </summary>
+        <div class="panel">
+          <nav aria-label={t(lang, "nav.label")}>
+            <ul>
+              {
+                links.map(({ href, text, isCurrent }) => (
+                  <li>
+                    <a class="panel-link" href={href} aria-current={isCurrent}>
+                      {text}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+          <div class="panel-actions">
+            <a class="button button--gold" href={support.href} aria-current={support.isCurrent}>{support.text}</a>
+            <a class="button button--outline-on-dark" href={LOGIN_URL}>{t(lang, "nav.login")}</a>
+          </div>
+        </div>
+      </details>
+    </div>
   </div>
 </header>
 
 <style>
   .site-header {
-    background-color: var(--color-surface);
-    border-block-end: 1px solid var(--color-card-line);
+    position: relative;
+    z-index: 5;
+    background-color: var(--color-accent);
+    border-block-end: 2px solid var(--color-gold);
+    color: var(--color-on-accent);
   }
 
-  /* Mobil: märket, språkväljaren och guldknappen på första raden, menyn under. Bred skärm: allt på en rad. */
   .bar {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    grid-template-areas:
-      "brand actions"
-      "nav nav";
-    align-items: center;
-    gap: 8px;
-    padding-block: 12px;
-  }
-
-  @media (min-width: 64rem) {
-    .bar {
-      grid-template-columns: auto 1fr auto;
-      grid-template-areas: "brand nav actions";
-      gap: 16px;
-      padding-block: 14px;
-    }
-  }
-
-  /* Radbryts bara på mycket smala skärmar, så att sidan aldrig skrollar i sidled. */
-  .actions {
-    grid-area: actions;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: 12px 20px;
   }
 
   .brand {
-    grid-area: brand;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     min-height: 44px;
+    color: var(--color-on-accent);
     text-decoration: none;
   }
 
@@ -114,11 +129,11 @@ const { lang, current } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--color-gold);
     border-radius: 12px;
-    background-color: var(--color-accent);
-    color: var(--color-gold);
+    color: var(--color-gold-light);
   }
 
   .brand-text {
@@ -128,21 +143,127 @@ const { lang, current } = Astro.props;
   }
 
   .brand-short {
-    font-family: var(--font-body);
+    font-family: var(--font-heading);
+    font-size: 1.375rem;
     font-weight: 700;
-    color: var(--color-accent);
   }
 
   .brand-name {
     font-size: 0.8125rem;
-    color: var(--color-muted);
+    color: var(--color-on-accent-muted);
   }
 
-  /* Mobil: det långa namnet får inte plats bredvid knapparna. Det döljs för ögat men läses av skärmläsare. */
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav ul {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-on-accent);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .nav-link:hover {
+    color: var(--color-gold-light);
+    box-shadow: inset 0 -2px 0 var(--color-gold);
+  }
+
+  /* Aktuell sida: ljust guld och en guldlinje under. aria-current bär betydelsen för skärmläsare. */
+  .nav-link[aria-current="page"] {
+    color: var(--color-gold-light);
+    font-weight: 700;
+    box-shadow: inset 0 -2px 0 var(--color-gold);
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .tool {
+    min-height: 44px;
+    padding-inline: 18px;
+    white-space: nowrap;
+  }
+
+  /* Guldknappen är redan markerad som knapp. Aktuell sida visas med en vit kant. */
+  .support[aria-current="page"] {
+    border-color: var(--color-on-accent);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding-inline: 14px;
+    border: 1px solid var(--color-on-accent-line);
+    border-radius: var(--radius-button);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  /* Safaris egen pil. */
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Den öppna menyn ligger ovanpå sidan, i hela skärmens bredd under raden. */
+  .panel {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 12px 20px 24px;
+    background-color: var(--color-footer);
+    border-block-end: 2px solid var(--color-gold);
+  }
+
+  .panel-link {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    border-block-end: 1px solid var(--color-accent-strong);
+    color: var(--color-on-accent);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .panel-link[aria-current="page"] {
+    color: var(--color-gold-light);
+    font-weight: 700;
+  }
+
+  .panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* Mobil: guldknappen ligger i menyn, och det långa namnet döljs för ögat men läses av skärmläsare. */
   @media (max-width: 47.99rem) {
+    .support {
+      display: none;
+    }
+
     .brand {
       position: relative;
-      gap: 8px;
     }
 
     .brand-name {
@@ -155,62 +276,26 @@ const { lang, current } = Astro.props;
     }
   }
 
-  .nav {
-    grid-area: nav;
-  }
-
-  .nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    /* Inget mellanrum i sidled på mobil: länkarnas egen luft räcker, och menyn får plats på en rad på 360 px. */
-    gap: 4px 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  @media (min-width: 64rem) {
-    .nav ul {
-      justify-content: flex-end;
-      gap: 8px 16px;
+  @media (max-width: 79.99rem) {
+    .wide-only {
+      display: none;
     }
   }
 
-  .nav-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding-inline: 8px;
-    font-weight: 500;
-    text-decoration: none;
-  }
-
-  .nav-link:hover {
-    text-decoration: underline;
-  }
-
-  /* Aktuell sida: fet text och en guldlinje under. Linjen är prydnad, fetstilen och aria-current bär betydelsen. */
-  .nav-link[aria-current="page"] {
-    font-weight: 700;
-    box-shadow: inset 0 -2px 0 var(--color-gold);
-  }
-
-  .support {
-    min-height: 44px;
-    padding-inline: 12px;
-    border-radius: 10px;
-    white-space: nowrap;
-  }
-
-  @media (min-width: 48rem) {
-    .support {
-      padding-inline: 18px;
+  /* Bred skärm: allt på en rad, med en tunn avdelare före verktygen. */
+  @media (min-width: 80rem) {
+    .bar {
+      padding: 18px 24px;
     }
-  }
 
-  /* Guldknappen är redan markerad som knapp. Aktuell sida visas med en mörkgrön kant. */
-  .support[aria-current="page"] {
-    border-color: var(--color-accent);
+    .menu {
+      display: none;
+    }
+
+    .tools {
+      gap: 16px;
+      padding-inline-start: 24px;
+      border-inline-start: 1px solid var(--color-on-accent-line);
+    }
   }
 </style>

@@ -1,10 +1,11 @@
 ---
 /**
- * Ramen för varje sida: `lang` och `dir` på `<html>` (arabiska vänds höger-till-vänster), sidhuvud, remsan som säger
- * att allt är exempeldata, sidans enda `<main>` och sidfot.
+ * Ramen för varje sida: `lang` och `dir` på `<html>` (arabiska vänds höger-till-vänster), sidhuvud, sidans
+ * enda `<main>`, etiketten som säger att allt är exempeldata, och sidfot.
  */
 import "../styles/global.css";
 
+import PrototypeNotice from "../components/PrototypeNotice.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { directionOf, type Language, t } from "../i18n";
@@ -33,11 +34,10 @@ const { lang, title, section } = Astro.props;
   <body>
     <a class="skip-link" href="#content">{t(lang, "site.skipToContent")}</a>
     <SiteHeader lang={lang} current={section} />
-    <p class="prototype-notice no-print">
-      <span class="container">{t(lang, "prototype.notice")}</span>
-    </p>
     <main id="content" tabindex="-1">
       <slot />
+      {/* Startsidan har ingen sektion och visar etiketten i hjälten i stället. */}
+      {section && <PrototypeNotice lang={lang} />}
     </main>
     <SiteFooter lang={lang} />
   </body>
@@ -61,19 +61,6 @@ const { lang, title, section } = Astro.props;
   .skip-link:focus {
     transform: none;
     outline-color: var(--color-gold);
-  }
-
-  .prototype-notice {
-    padding-block: 8px;
-    background-color: var(--color-reminder);
-    border-block-end: 1px solid var(--color-reminder-line);
-    color: var(--color-reminder-ink);
-    font-size: 0.875rem;
-    font-weight: 600;
-  }
-
-  .prototype-notice .container {
-    display: block;
   }
 
   main:focus {

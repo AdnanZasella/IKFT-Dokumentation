@@ -2,8 +2,12 @@
  * Hemsidans datalager. Tills det publika API:et finns (Fas 4) läser det påhittad exempeldata ur `example/`. Sidorna
  * hämtar bara data härifrån, så att filerna senare kan bytas mot anrop till `/api/v1/public/*` (docs/08-frontend.md).
  */
+import type { Article } from "./article";
 import activities from "./example/activities.json";
+import { ARTICLES } from "./example/articles";
 import prayerTimes from "./example/prayer-times.json";
+
+export type { Article, ArticleBlock, ArticleMotif } from "./article";
 
 /** En dags bönetider i svensk lokal tid, `HH:mm`. `shuruq` är soluppgången, som visas men inte är en bön. */
 export interface PrayerDay {
@@ -58,6 +62,11 @@ export interface Activity {
 
 function isAudience(value: string): value is Audience {
   return (AUDIENCES as readonly string[]).includes(value);
+}
+
+/** Artiklarna, de senaste först. */
+export function getArticles(): Article[] {
+  return [...ARTICLES].sort((a, b) => b.date.localeCompare(a.date));
 }
 
 /** Veckans verksamheter, i filens ordning. Kastar om en målgrupp är okänd, så att bygget stoppar. */

@@ -1,10 +1,11 @@
 ---
 /**
- * Sidfoten: föreningens namn, adressen (en platshållare tills föreningen har gett den) och en diskret länk till
- * inloggningen för Admin och Dokumenterare (docs/02-hemsida.md).
+ * Sidfoten: om föreningen, länkar till alla sidor, kontaktuppgifter och hur man stödjer moskén. Inloggningen finns
+ * bara i sidhuvudet, utan förklaring av vem den är till för. Uppgifter inom hakparentes är platshållare.
  */
-import { type Language, t } from "../i18n";
-import { ADMIN_LOGIN_URL } from "../site";
+import { type Language, localizedPath, t } from "../i18n";
+import { NAV_LINKS } from "../navigation";
+import ContactDetails from "./ContactDetails.astro";
 
 interface Props {
   lang: Language;
@@ -14,9 +15,40 @@ const { lang } = Astro.props;
 ---
 
 <footer class="site-footer on-dark no-print">
-  <div class="container row">
-    <p>{t(lang, "site.name")} · {t(lang, "footer.address")}</p>
-    <a href={ADMIN_LOGIN_URL}>{t(lang, "footer.login")}</a>
+  <div class="container columns">
+    <div class="column">
+      <p class="name">{t(lang, "site.name")}</p>
+      <p>{t(lang, "home.lead")}</p>
+    </div>
+
+    <nav class="column" aria-labelledby="footer-pages">
+      <h2 id="footer-pages">{t(lang, "footer.pages")}</h2>
+      <ul>
+        {
+          NAV_LINKS.map(({ path, label }) => (
+            <li>
+              <a href={localizedPath(lang, path)}>{t(lang, label)}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="column">
+      <h2>{t(lang, "footer.contact")}</h2>
+      <ContactDetails lang={lang} />
+    </div>
+
+    <div class="column">
+      <h2>{t(lang, "support.title")}</h2>
+      <p>{t(lang, "support.swish")}: {t(lang, "support.swishNumber")}</p>
+      <p>{t(lang, "support.bankgiro")}: {t(lang, "support.bankgiroNumber")}</p>
+      <a href={localizedPath(lang, "/stod-mosken/")}>{t(lang, "home.supportLink")}</a>
+    </div>
+  </div>
+
+  <div class="container bottom">
+    <p>© {t(lang, "site.name")}</p>
   </div>
 </footer>
 
@@ -24,16 +56,34 @@ const { lang } = Astro.props;
   .site-footer {
     background-color: var(--color-footer);
     color: var(--color-on-accent-muted);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
-  .row {
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 32px;
+    padding-block: 48px 32px;
+  }
+
+  .column {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 16px;
-    padding-block: 24px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .name,
+  h2 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--color-on-accent);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   a {
@@ -45,5 +95,15 @@ const { lang } = Astro.props;
 
   a:hover {
     color: var(--color-on-accent);
+  }
+
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding-block: 12px 20px;
+    font-size: 0.875rem;
   }
 </style>

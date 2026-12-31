@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 // Måndag 21 december 2026 kl. 13:00 i Sverige. Exempeltiden för asr den dagen är 13:12.
 const NU = new Date("2026-12-21T12:00:00Z");
@@ -9,6 +9,10 @@ const SIDOR = [
   { adress: "/", sv: "En plats för bön, kunskap och gemenskap", ar: "مكان للصلاة والعلم والأخوّة" },
   { adress: "/bonetider/2026-12/", sv: "Bönetider", ar: "مواقيت الصلاة" },
   { adress: "/verksamhet/", sv: "Verksamhet", ar: "الأنشطة" },
+  { adress: "/artiklar/", sv: "Artiklar", ar: "المقالات" },
+  // Artikeln är på svenska även under /ar/, eftersom artiklar inte översätts.
+  { adress: "/artiklar/kvinnans-stallning/", sv: "Kvinnans ställning i islam", ar: "Kvinnans ställning i islam" },
+  { adress: "/om-oss/", sv: "Om oss", ar: "من نحن" },
   { adress: "/stod-mosken/", sv: "Stöd moskén", ar: "ادعم المسجد" },
   { adress: "/bli-medlem/", sv: "Bli medlem", ar: "انضم كعضو" },
 ] as const;
@@ -16,6 +20,13 @@ const SIDOR = [
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(NU);
 });
+
+/** På mobil ligger länkarna bakom menyknappen. */
+async function oppnaMenyn(page: Page, isMobile: boolean) {
+  if (isMobile) {
+    await page.getByRole("banner").getByText("Meny", { exact: true }).click();
+  }
+}
 
 test("startsidan visar nästa bön, och språkväljaren vänder sidan till arabiska", async ({ page }) => {
   await page.goto("/sv/");
@@ -32,8 +43,9 @@ test("startsidan visar nästa bön, och språkväljaren vänder sidan till arabi
   await expect(page.getByText("الصلاة القادمة: العصر")).toBeVisible();
 });
 
-test("menyn leder till månadens bönetider, med dagens rad och nästa bön markerade", async ({ page }) => {
+test("menyn leder till månadens bönetider, med dagens rad och nästa bön markerade", async ({ page, isMobile }) => {
   await page.goto("/sv/");
+  await oppnaMenyn(page, isMobile);
   await page.getByRole("navigation", { name: "Huvudmeny" }).getByRole("link", { name: "Bönetider" }).click();
 
   await expect(page).toHaveURL("/sv/bonetider/2026-12/");
@@ -47,6 +59,26 @@ test("menyn leder till månadens bönetider, med dagens rad och nästa bön mark
   await page.emulateMedia({ media: "print" });
   await expect(asr).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await expect(asr).toHaveCSS("color", "rgb(0, 0, 0)");
+});
+
+test("menyn leder till artiklarna, och en arabisk artikel behåller sitt språk på den svenska sidan", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/sv/");
+  await oppnaMenyn(page, isMobile);
+  const meny = page.getByRole("navigation", { name: "Huvudmeny" });
+  const sidhuvud = page.getByRole("banner");
+  await expect(sidhuvud.getByRole("link", { name: "Logga in" })).toHaveAttribute("href", /\/login$/);
+  await meny.getByRole("link", { name: "Artiklar" }).click();
+  await page.getByRole("link", { name: "أهمية طلب العلم" }).click();
+
+  await expect(page).toHaveURL("/sv/artiklar/kunskap/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "sv");
+  const artikel = page.getByRole("article");
+  await expect(artikel).toHaveAttribute("lang", "ar");
+  await expect(artikel).toHaveAttribute("dir", "rtl");
+  await expect(page.getByText("På arabiska")).toBeVisible();
 });
 
 test.describe("utan JavaScript", () => {

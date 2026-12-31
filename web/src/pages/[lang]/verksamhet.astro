@@ -1,12 +1,12 @@
 ---
 /**
- * Verksamhet: veckoschemat med filter per målgrupp, och en ruta om att kontakta föreningen. Rutan har ingen länk,
- * eftersom prototypen inte har någon kontaktsida (docs/08-frontend.md).
+ * Verksamhet: veckoschemat med filter per målgrupp, och en ruta om att kontakta föreningen, som leder
+ * till Om oss.
  */
 import ActivitySchedule from "../../components/ActivitySchedule.astro";
 import PageIntro from "../../components/PageIntro.astro";
 import { getActivities } from "../../data";
-import { languageFrom, languagePaths, t } from "../../i18n";
+import { languageFrom, languagePaths, localizedPath, t } from "../../i18n";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 export const getStaticPaths = languagePaths;
@@ -22,6 +22,7 @@ const lang = languageFrom(Astro.params.lang);
     <section class="contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading">{t(lang, "activities.contactHeading")}</h2>
       <p>{t(lang, "activities.contactText")}</p>
+      <p><a href={localizedPath(lang, "/om-oss/")}>{t(lang, "activities.contactLink")}</a></p>
     </section>
   </div>
 </BaseLayout>

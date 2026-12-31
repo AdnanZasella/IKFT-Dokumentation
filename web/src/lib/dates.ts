@@ -50,6 +50,16 @@ export function formatDayMonth(date: string, language: Language): string {
   return capitalize(text);
 }
 
+/** Dag, månad och år, för artiklar: "14 december 2026" eller "14 ديسمبر 2026". */
+export function formatFullDate(date: string, language: Language): string {
+  return new Intl.DateTimeFormat(intlLocale(language), {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(utcDate(date));
+}
+
 /** Veckodagens namn för 1 (måndag) till 7 (söndag), som i verksamhetens schema: "Måndag" eller "الاثنين". */
 export function formatWeekday(weekday: number, language: Language): string {
   // 2026-12-21 är en måndag.

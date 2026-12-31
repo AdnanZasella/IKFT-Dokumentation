@@ -8,10 +8,14 @@ export const sv = {
   "site.skipToContent": "Hoppa till innehållet",
 
   "nav.label": "Huvudmeny",
+  "nav.menu": "Meny",
   "nav.prayerTimes": "Bönetider",
   "nav.activities": "Verksamhet",
+  "nav.articles": "Artiklar",
+  "nav.about": "Om oss",
   "nav.membership": "Bli medlem",
   "nav.support": "Stöd moskén",
+  "nav.login": "Logga in",
 
   // Namnet på det andra språket, skrivet på det språket. Visas i språkväljaren.
   "language.other": "العربية",
@@ -19,7 +23,39 @@ export const sv = {
   "prototype.notice": "Prototyp: allt på sidan är exempeldata, inte föreningens riktiga uppgifter.",
 
   "footer.address": "[ADRESS]",
-  "footer.login": "Logga in",
+  "footer.pages": "Hitta på sidan",
+  "footer.contact": "Kontakt",
+
+  "contact.address": "Adress",
+  "contact.email": "E-post",
+  "contact.emailValue": "[E-POST]",
+  "contact.phone": "Telefon",
+  "contact.phoneValue": "[TELEFON]",
+
+  "articles.title": "Artiklar",
+  "articles.lead": "Nyheter och texter från föreningen.",
+  "articles.latest": "Senaste artiklarna",
+  "articles.all": "Alla artiklar",
+  "articles.byline": "Av {author}",
+  // Märkning när artikeln är skriven på det andra språket.
+  "articles.otherLanguage": "På arabiska",
+  "articles.example": "Påhittad exempelartikel",
+  "articles.readingTime": "{minutes} min läsning",
+  "articles.more": "Fler artiklar",
+  "articles.category.fundraising": "Insamling",
+  "articles.category.answers": "Frågor och svar",
+  "articles.category.education": "Utbildning",
+  "articles.category.faith": "Tro och kunskap",
+
+  "about.title": "Om oss",
+  "about.lead": "Islamiska Kulturföreningen i Trollhättan driver moskén och ordnar studier, bön och möten för alla åldrar.",
+  "about.contactHeading": "Kontakt",
+  "about.boardHeading": "Styrelsen",
+  "about.boardNote": "Namnen visas först när de som sitter i styrelsen har sagt ja till det.",
+  "about.chair": "Ordförande",
+  "about.secretary": "Sekreterare",
+  "about.treasurer": "Kassör",
+  "about.name": "[NAMN]",
 
   "home.title": "Startsida",
   "home.eyebrow": "Välkommen till moskén i Trollhättan",
@@ -77,6 +113,7 @@ export const sv = {
   "activities.emptyDay": "Ingen verksamhet",
   "activities.contactHeading": "Kontakta oss",
   "activities.contactText": "Vill du starta en grupp eller hjälpa till som ledare? Hör av dig till föreningen.",
+  "activities.contactLink": "Kontaktuppgifter",
 
   "support.title": "Stöd moskén",
   "support.lead": "Moskén drivs av gåvor och avgifter. Du kan ge en moskéavgift via skatten eller en gåva direkt.",

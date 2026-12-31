@@ -1,0 +1,254 @@
+---
+/**
+ * En artikel: ämne, titel, ingress, skribent och datum, huvudbild, brödtext med mellanrubriker, citat, listor och
+ * bilder, och sist fler artiklar. Samma artikel finns under båda språken: ramen följer sidans språk, och artikeln
+ * behåller sitt eget språk och sin skrivriktning.
+ */
+import type { InferGetStaticPropsType } from "astro";
+
+import ArticleImage from "../../../components/ArticleImage.astro";
+import ArticleList from "../../../components/ArticleList.astro";
+import { getArticles } from "../../../data";
+import { directionOf, LANGUAGES, languageFrom, localizedPath, t } from "../../../i18n";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { formatFullDate } from "../../../lib/dates";
+import { readingMinutes } from "../../../lib/reading-time";
+
+export const getStaticPaths = () =>
+  LANGUAGES.flatMap((lang) => getArticles().map((article) => ({ params: { lang, id: article.id }, props: { article } })));
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const lang = languageFrom(Astro.params.lang);
+const { article } = Astro.props;
+const direction = directionOf(article.language);
+const more = getArticles()
+  .filter(({ id }) => id !== article.id)
+  .slice(0, 3);
+---
+
+<BaseLayout lang={lang} title={article.title} section="articles">
+  <div class="container">
+    <div class="column top">
+      <a class="back" href={localizedPath(lang, "/artiklar/")}>
+        <span class="flip-rtl" aria-hidden="true">←</span>
+        {t(lang, "articles.all")}
+      </a>
+      <p class="labels">
+        <span class="category">{t(lang, `articles.category.${article.category}`)}</span>
+        {article.language !== lang && <span class="badge">{t(lang, "articles.otherLanguage")}</span>}
+        <span class="badge">{t(lang, "articles.example")}</span>
+      </p>
+    </div>
+
+    <article lang={article.language} dir={direction}>
+      <header class="column">
+        <h1>{article.title}</h1>
+        <p class="lead">{article.lead}</p>
+        <p class="meta" lang={lang} dir={directionOf(lang)}>
+          <strong>{t(lang, "articles.byline", { author: article.author })}</strong>
+          <time datetime={article.date}>{formatFullDate(article.date, lang)}</time>
+          <span>{t(lang, "articles.readingTime", { minutes: String(readingMinutes(article)) })}</span>
+        </p>
+      </header>
+
+      <div class="hero-image"><ArticleImage motif={article.motif} /></div>
+
+      <div class="column body">
+        {
+          article.body.map((block) => {
+            switch (block.type) {
+              case "heading":
+                return <h2>{block.text}</h2>;
+              case "text":
+                return <p>{block.text}</p>;
+              case "quote":
+                return (
+                  <figure class="quote">
+                    <blockquote>{block.text}</blockquote>
+                    <figcaption>{block.source}</figcaption>
+                  </figure>
+                );
+              case "list":
+                return (
+                  <ul>
+                    {block.items.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                );
+              case "image":
+                return (
+                  <figure class="picture">
+                    <div>
+                      <ArticleImage motif={block.motif} />
+                    </div>
+                    <figcaption>{block.caption}</figcaption>
+                  </figure>
+                );
+            }
+          })
+        }
+      </div>
+    </article>
+
+    <section class="more" aria-labelledby="more-heading">
+      <h2 id="more-heading">{t(lang, "articles.more")}</h2>
+      <ArticleList lang={lang} articles={more} heading="h3" />
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  /* En smal spalt för text: 60–75 tecken per rad är lättast att läsa. */
+  .column {
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+
+  .top {
+    padding-block-start: 32px;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-weight: 600;
+  }
+
+  .labels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-block: 16px 12px;
+    font-size: 0.9375rem;
+  }
+
+  .category {
+    font-weight: 700;
+    color: var(--color-accent-strong);
+  }
+
+  .badge {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background-color: var(--color-reminder);
+    color: var(--color-reminder-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  h1 {
+    font-size: clamp(2.125rem, 5.5vw, 3.25rem);
+  }
+
+  .lead {
+    margin-block-start: 18px;
+    font-size: clamp(1.1875rem, 2.5vw, 1.375rem);
+    line-height: 1.55;
+    color: var(--color-body);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin-block-start: 22px;
+    padding-block-start: 16px;
+    border-block-start: 1px solid var(--color-card-line);
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+  }
+
+  .meta strong {
+    color: var(--color-ink);
+  }
+
+  .hero-image {
+    max-width: 64rem;
+    aspect-ratio: 16 / 8;
+    margin: 32px auto 40px;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+  }
+
+  .body {
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: var(--color-body);
+  }
+
+  .body p,
+  .body ul {
+    margin-block: 0 22px;
+  }
+
+  .body h2 {
+    margin-block: 48px 12px;
+    font-size: 1.75rem;
+  }
+
+  .body ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-inline-start: 1.4em;
+  }
+
+  .body li::marker {
+    color: var(--color-gold);
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  .body .quote {
+    margin-block: 36px;
+    padding: 4px 28px;
+    border-inline-start: 4px solid var(--color-gold);
+  }
+
+  blockquote {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    line-height: 1.45;
+    color: var(--color-accent);
+  }
+
+  blockquote:lang(ar) {
+    font-family: var(--font-heading-ar);
+    line-height: 1.9;
+  }
+
+  figcaption {
+    margin-block-start: 10px;
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+  }
+
+  .body .picture {
+    margin-block: 36px;
+  }
+
+  .picture div {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+  }
+
+  .more {
+    margin-block: 72px 64px;
+    padding-block-start: 40px;
+    border-block-start: 1px solid var(--color-card-line);
+  }
+
+  .more h2 {
+    margin-block-end: 20px;
+    font-size: 1.75rem;
+  }
+</style>

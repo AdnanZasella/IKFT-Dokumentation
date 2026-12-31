@@ -1,15 +1,16 @@
 ---
 /**
  * Startsidan (docs/02-hemsida.md, docs/08-frontend.md): först dagens bönetider och nästa bön, sedan veckans
- * verksamhet, och knapparna "Stöd moskén" och "Bli medlem". Senaste artiklarna är inte med i prototypen, eftersom
- * hemsidan ännu inte har några artiklar.
+ * verksamhet, de senaste artiklarna, och rutorna "Stöd moskén" och "Bli medlem".
  */
+import ArticleList from "../../components/ArticleList.astro";
 import MemberBox from "../../components/MemberBox.astro";
 import PrayerToday from "../../components/PrayerToday.astro";
+import PrototypeNotice from "../../components/PrototypeNotice.astro";
 import StarPattern from "../../components/StarPattern.astro";
 import SupportBox from "../../components/SupportBox.astro";
 import WeeklyActivities from "../../components/WeeklyActivities.astro";
-import { getActivities } from "../../data";
+import { getActivities, getArticles } from "../../data";
 import { languageFrom, languagePaths, localizedPath, t } from "../../i18n";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
@@ -37,6 +38,7 @@ const lang = languageFrom(Astro.params.lang);
         <PrayerToday lang={lang} />
       </div>
     </div>
+    <PrototypeNotice lang={lang} />
   </section>
 
   <section class="container section" aria-labelledby="week-heading">
@@ -48,6 +50,17 @@ const lang = languageFrom(Astro.params.lang);
       </a>
     </div>
     <WeeklyActivities lang={lang} activities={getActivities()} />
+  </section>
+
+  <section class="container section" aria-labelledby="articles-heading">
+    <div class="section-head">
+      <h2 id="articles-heading">{t(lang, "articles.latest")}</h2>
+      <a class="more" href={localizedPath(lang, "/artiklar/")}>
+        {t(lang, "articles.all")}
+        <span class="flip-rtl" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <ArticleList lang={lang} articles={getArticles().slice(0, 3)} heading="h3" />
   </section>
 
   <div class="container section boxes">

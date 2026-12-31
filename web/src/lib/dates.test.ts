@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   dayOfMonth,
   formatDayMonth,
+  formatFullDate,
   formatMonth,
   formatMonthYear,
   formatWeekday,
@@ -31,6 +32,11 @@ describe("datum på svenska och arabiska", () => {
     expect(formatWeekday(5, "sv")).toBe("Fredag");
     expect(formatWeekday(7, "sv")).toBe("Söndag");
     expect(formatWeekday(5, "ar")).toBe("الجمعة");
+  });
+
+  it("skriver dag, månad och år för artiklar", () => {
+    expect(formatFullDate("2026-12-14", "sv")).toBe("14 december 2026");
+    expect(formatFullDate("2026-12-14", "ar")).toBe("14 ديسمبر 2026");
   });
 
   it("känner igen fredagar och dagen i månaden", () => {

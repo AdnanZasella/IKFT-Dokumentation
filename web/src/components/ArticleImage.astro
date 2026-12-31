@@ -1,0 +1,163 @@
+---
+/**
+ * Tecknade illustrationer i sidans färger, som platshållare tills föreningen har egna bilder. Ritade som SVG här i koden,
+ * så att ingen har rätt till dem och inget hämtas från en annan webbplats. Dolda för skärmläsare: det de visar står i
+ * rubriken eller i bildtexten.
+ */
+import type { ArticleMotif } from "../data";
+
+interface Props {
+  motif: ArticleMotif;
+}
+
+const { motif } = Astro.props;
+
+const STARS = [
+  [90, 70],
+  [210, 130],
+  [330, 60],
+  [470, 110],
+  [590, 50],
+  [700, 150],
+  [140, 210],
+  [400, 190],
+];
+const ARCHES = [0, 1, 2, 3, 4];
+const LANTERNS = [
+  { x: 170, y: 150, s: 0.9 },
+  { x: 400, y: 210, s: 1.25 },
+  { x: 630, y: 130, s: 0.8 },
+];
+---
+
+<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  {
+    motif === "mosque" && (
+      <>
+        <rect width="800" height="450" fill="#174a3a" />
+        <rect y="250" width="800" height="200" fill="#2c6350" />
+        {STARS.map(([cx, cy]) => (
+          <circle cx={cx} cy={cy} r="3" fill="#e6c77a" />
+        ))}
+        <circle cx="268" cy="100" r="36" fill="#e6c77a" />
+        <circle cx="284" cy="90" r="33" fill="#174a3a" />
+        <path d="M270 260a130 130 0 0 1 260 0z" fill="#c9a24a" />
+        <path d="M400 130v-42" stroke="#e6c77a" stroke-width="6" />
+        <circle cx="400" cy="84" r="8" fill="#e6c77a" />
+        <path d="M230 260h340v150H230z" fill="#f6f4ee" />
+        <path d="M130 170h56v240h-56zM614 170h56v240h-56z" fill="#e4e0d5" />
+        <path d="M122 170l36-62 36 62zM606 170l36-62 36 62z" fill="#c9a24a" />
+        <path d="M362 410v-70a38 38 0 0 1 76 0v70z" fill="#0f3b2e" />
+        <path d="M272 372v-40a20 20 0 0 1 40 0v40zM488 372v-40a20 20 0 0 1 40 0v40z" fill="#c9a24a" />
+        <path d="M0 408h800v42H0z" fill="#0b2e24" />
+        <path d="M438 408l110 42H400v-42z" fill="#d9b45f" opacity=".5" />
+      </>
+    )
+  }
+  {
+    motif === "arches" && (
+      <>
+        <rect width="800" height="450" fill="#e9dfc6" />
+        {ARCHES.map((i) => (
+          <g transform={`translate(${i * 170 - 25} 0)`}>
+            <path d="M20 340V170a65 65 0 0 1 130 0v170z" fill="#0f3b2e" />
+            <path d="M36 340V174a49 49 0 0 1 98 0v166z" fill="#2c6350" />
+            <path d="M85 125v50" stroke="#e6c77a" stroke-width="3" />
+            <path d="M69 175h32l-6 34H75z" fill="#e6c77a" />
+            <circle cx="85" cy="192" r="34" fill="#e6c77a" opacity=".22" />
+          </g>
+        ))}
+        <path d="M0 340h800v110H0z" fill="#8f3f2b" />
+        {ARCHES.map((i) => (
+          <g transform={`translate(${i * 170 - 25} 0)`}>
+            <path d="M22 440v-52a63 30 0 0 1 126 0v52z" fill="#a9553c" />
+            <path d="M40 440v-46a45 20 0 0 1 90 0v46z" fill="#c9a24a" opacity=".55" />
+          </g>
+        ))}
+        <path d="M0 340h800" stroke="#c9a24a" stroke-width="8" />
+      </>
+    )
+  }
+  {
+    motif === "diploma" && (
+      <>
+        <rect width="800" height="450" fill="#d3dfd7" />
+        <circle cx="400" cy="225" r="200" fill="#e9efe9" />
+        <g transform="rotate(-9 300 230)">
+          <rect x="170" y="110" width="330" height="230" rx="8" fill="#e9dfc6" />
+        </g>
+        <g transform="rotate(5 430 230)">
+          <rect x="250" y="100" width="350" height="245" rx="8" fill="#ffffff" />
+          <rect x="266" y="116" width="318" height="213" rx="4" fill="none" stroke="#c9a24a" stroke-width="4" />
+          <path d="M340 160h170" stroke="#0f3b2e" stroke-width="12" stroke-linecap="round" />
+          <path d="M310 200h230M310 226h230M330 252h110" stroke="#b9cbbf" stroke-width="7" stroke-linecap="round" />
+          <path d="M508 290l-16 62 24-14 24 14-14-62z" fill="#8f3f2b" />
+          <circle cx="517" cy="278" r="32" fill="#c9a24a" />
+          <circle cx="517" cy="278" r="21" fill="#e6c77a" />
+        </g>
+        <path d="M150 90l8 18 18 8-18 8-8 18-8-18-18-8 18-8zM660 330l7 15 15 7-15 7-7 15-7-15-15-7 15-7z" fill="#c9a24a" />
+      </>
+    )
+  }
+  {
+    motif === "book" && (
+      <>
+        <rect width="800" height="450" fill="#0f3b2e" />
+        <circle cx="400" cy="200" r="190" fill="#174a3a" />
+        <circle cx="400" cy="200" r="130" fill="#2c6350" />
+        <path d="M400 40v40M285 72l20 36M515 72l-20 36M205 155l38 18M595 155l-38 18" stroke="#e6c77a" stroke-width="7"
+          stroke-linecap="round" />
+        <path d="M400 190c-50-34-120-38-190-22v160c70-16 140-12 190 22 50-34 120-38 190-22V168c-70-16-140-12-190 22z" fill="#ffffff" />
+        <path d="M400 190v160" stroke="#d3dfd7" stroke-width="5" />
+        <path d="M242 204c44-6 86-2 126 14M242 236c44-6 86-2 126 14M242 268c44-6 86-2 126 14M558 204c-44-6-86-2-126 14M558 236c-44-6-86-2-126 14M558 268c-44-6-86-2-126 14"
+          fill="none" stroke="#b9cbbf" stroke-width="7" stroke-linecap="round" />
+        <path d="M210 328c70-16 140-12 190 22 50-34 120-38 190-22v16c-70-16-140-10-190 24-50-34-120-40-190-24z" fill="#c9a24a" />
+        <path d="M300 430l100-62 100 62" fill="none" stroke="#8f3f2b" stroke-width="16" stroke-linecap="round" />
+      </>
+    )
+  }
+  {
+    motif === "dialogue" && (
+      <>
+        <rect width="800" height="450" fill="#fbf1d9" />
+        <circle cx="180" cy="380" r="150" fill="#f3e3b8" />
+        <circle cx="660" cy="90" r="120" fill="#f3e3b8" />
+        <path d="M150 90h300a28 28 0 0 1 28 28v110a28 28 0 0 1-28 28H250l-60 54v-54h-40a28 28 0 0 1-28-28V118a28 28 0 0 1 28-28z" fill="#0f3b2e" />
+        <path d="M178 142h232M178 173h232M178 204h140" stroke="#b9cbbf" stroke-width="10" stroke-linecap="round" />
+        <path d="M390 210h260a28 28 0 0 1 28 28v90a28 28 0 0 1-28 28h-34v50l-58-50H390a28 28 0 0 1-28-28v-90a28 28 0 0 1 28-28z" fill="#c9a24a" />
+        <path d="M416 260h206M416 291h140" stroke="#0f3b2e" stroke-width="10" stroke-linecap="round" />
+      </>
+    )
+  }
+  {
+    motif === "lanterns" && (
+      <>
+        <rect width="800" height="450" fill="#0b2e24" />
+        <path d="M0 450V300a400 260 0 0 1 800 0v150z" fill="#0f3b2e" />
+        {STARS.map(([cx, cy]) => (
+          <circle cx={cx} cy={cy} r="2.5" fill="#e6c77a" opacity=".7" />
+        ))}
+        {LANTERNS.map(({ x, y, s }) => (
+          <>
+            <path d={`M${x} 0V${y}`} stroke="#c9a24a" stroke-width="3" />
+            <g transform={`translate(${x} ${y}) scale(${s})`}>
+              <circle cy="75" r="95" fill="#e6c77a" opacity=".16" />
+              <path d="M-34 28a34 30 0 0 1 68 0z" fill="#c9a24a" />
+              <path d="M-40 28h80l10 78-30 34h-40l-30-34z" fill="#e6c77a" />
+              <path d="M-40 28h80M-50 106h100M0 28v112M-20 28l-8 78 10 34M20 28l8 78-10 34" fill="none" stroke="#8a6a24" stroke-width="4" />
+              <path d="M-16 140h32l-6 16h-20z" fill="#c9a24a" />
+            </g>
+          </>
+        ))}
+      </>
+    )
+  }
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

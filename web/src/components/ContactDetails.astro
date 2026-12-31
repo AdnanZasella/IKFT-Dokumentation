@@ -1,0 +1,48 @@
+---
+/** Adress, e-post och telefon, i sidfoten och på Om oss. Platshållare tills föreningen har gett uppgifterna. */
+import { type Language, t } from "../i18n";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+---
+
+<dl>
+  <div>
+    <dt>{t(lang, "contact.address")}</dt>
+    <dd>{t(lang, "footer.address")}</dd>
+  </div>
+  <div>
+    <dt>{t(lang, "contact.email")}</dt>
+    <dd>{t(lang, "contact.emailValue")}</dd>
+  </div>
+  <div>
+    <dt>{t(lang, "contact.phone")}</dt>
+    <dd>{t(lang, "contact.phoneValue")}</dd>
+  </div>
+</dl>
+
+<style>
+  dl {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+  }
+
+  dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+  }
+</style>

@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 
 import { nextDate, toMinutes } from "../lib/stockholm";
-import { getActivities, getAllPrayerDays, getPrayerMonth, getPrayerMonths, type PrayerDay } from "./index";
+import {
+  getActivities,
+  getAllPrayerDays,
+  getArticles,
+  getPrayerMonth,
+  getPrayerMonths,
+  type PrayerDay,
+} from "./index";
 
 // Samma kontroller som importen av moskéns fil ska göra (docs/02-hemsida.md, Bönetider: import och visning).
 describe("exempelbönetiderna", () => {
@@ -57,6 +64,37 @@ describe("exempelverksamheten", () => {
         expect(text.trim(), id).not.toBe("");
       }
     }
+  });
+});
+
+describe("exempelartiklarna", () => {
+  const articles = getArticles();
+
+  it("kommer med de senaste först", () => {
+    const dates = articles.map(({ date }) => date);
+    expect(dates).toEqual([...dates].sort().reverse());
+  });
+
+  it("har unika id som går att använda i en adress, och text", () => {
+    expect(new Set(articles.map(({ id }) => id)).size).toBe(articles.length);
+    for (const { id, title, lead, author } of articles) {
+      expect(id).toMatch(/^[a-z0-9-]+$/);
+      for (const text of [title, lead, author]) {
+        expect(text.trim(), id).not.toBe("");
+      }
+    }
+  });
+
+  it("är riktiga artiklar, med mellanrubriker, bild och citat", () => {
+    for (const { id, body } of articles) {
+      const types = body.map(({ type }) => type);
+      expect(types.filter((type) => type === "heading").length, id).toBeGreaterThanOrEqual(2);
+      expect(types, id).toEqual(expect.arrayContaining(["text", "image", "quote", "list"]));
+    }
+  });
+
+  it("finns på båda språken, så att märkningen av språket syns i prototypen", () => {
+    expect(new Set(articles.map(({ language }) => language))).toEqual(new Set(["sv", "ar"]));
   });
 });
 

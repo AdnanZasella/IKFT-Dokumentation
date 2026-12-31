@@ -1,0 +1,83 @@
+---
+/**
+ * Om oss och kontakt: kort om föreningen, kontaktuppgifter och styrelsen (docs/02-hemsida.md). Uppgifterna är
+ * platshållare. Kartan är inte med: en inbäddad karta skulle skicka besökarens uppgifter till en annan webbplats.
+ */
+import ContactDetails from "../../components/ContactDetails.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import { languageFrom, languagePaths, t } from "../../i18n";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export const getStaticPaths = languagePaths;
+
+const lang = languageFrom(Astro.params.lang);
+const board = ["about.chair", "about.secretary", "about.treasurer"] as const;
+---
+
+<BaseLayout lang={lang} title={t(lang, "about.title")} section="about">
+  <div class="container page">
+    <PageIntro title={t(lang, "about.title")} lead={t(lang, "about.lead")} />
+
+    <div class="boxes">
+      <section class="box" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">{t(lang, "about.contactHeading")}</h2>
+        <ContactDetails lang={lang} />
+      </section>
+
+      <section class="box" aria-labelledby="board-heading">
+        <h2 id="board-heading">{t(lang, "about.boardHeading")}</h2>
+        <ul>
+          {
+            board.map((role) => (
+              <li>
+                <strong>{t(lang, role)}</strong> {t(lang, "about.name")}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="note">{t(lang, "about.boardNote")}</p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block-end: 64px;
+  }
+
+  .boxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 20px;
+  }
+
+  .box {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px;
+    border: 1px solid var(--color-card-line);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    color: var(--color-body);
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .note {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+</style>
