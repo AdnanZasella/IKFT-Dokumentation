@@ -36,9 +36,10 @@ export const sv = {
   "role.ADMIN": "Admin",
   "role.DOCUMENTER": "Dokumenterare",
 
-  "auth.about": "Om admin-appen",
-  "auth.tagline": "Föreningens arbete, samlat på ett ställe.",
-  "auth.description": "Medlemmar, sammankomster, möten och dokumentation för Admin och föreningens dokumenterare.",
+  // Sidan nås av alla, så texten säger inget om vad systemet innehåller eller vilka roller som finns.
+  "auth.about": "Vers ur Koranen",
+  "auth.verse": "Kan lönen för godhet vara något annat än godhet?",
+  "auth.verseSource": "Koranen 55:60",
 
   "login.title": "Inloggning",
   "login.username": "Användarnamn",

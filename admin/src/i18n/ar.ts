@@ -39,9 +39,9 @@ export const ar: Record<MessageKey, string> = {
   "role.ADMIN": "المسؤول",
   "role.DOCUMENTER": "موثّق",
 
-  "auth.about": "عن تطبيق الإدارة",
-  "auth.tagline": "عمل الجمعية في مكان واحد.",
-  "auth.description": "الأعضاء واللقاءات والاجتماعات والتوثيق، للمسؤول وموثّقي الجمعية.",
+  "auth.about": "آية من القرآن الكريم",
+  "auth.verse": "هَلْ جَزَاءُ الْإِحْسَانِ إِلَّا الْإِحْسَانُ",
+  "auth.verseSource": "سورة الرحمن، الآية 60",
 
   "login.title": "تسجيل الدخول",
   "login.username": "اسم المستخدم",

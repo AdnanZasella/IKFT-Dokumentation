@@ -12,7 +12,7 @@ import { LanguageSwitch } from "../ui/LanguageSwitch";
 export function AuthLayout({ title, children }: { title: string; children: ReactNode }) {
   const t = useT();
   const { language } = useLanguage();
-  // Under devisen står den på det andra språket, som en hälsning till den som läser det.
+  // Versen står på båda språken. Texten säger med flit inget om vad systemet innehåller: sidan nås av alla.
   const other = language === "sv" ? "ar" : "sv";
 
   return (
@@ -26,11 +26,11 @@ export function AuthLayout({ title, children }: { title: string; children: React
           <Brand />
         </div>
         <div className="relative flex max-w-md flex-col gap-3">
-          <p className="text-2xl leading-tight font-bold text-white md:text-4xl">{t("auth.tagline")}</p>
-          <p className="hidden text-base leading-relaxed text-on-accent-muted md:block">{t("auth.description")}</p>
-          <p lang={other} dir={directionOf(other)} className="text-lg leading-relaxed text-gold-light">
-            {translate(other, "auth.tagline")}
+          <p className="text-2xl leading-snug font-bold text-white md:text-4xl md:leading-snug">{t("auth.verse")}</p>
+          <p lang={other} dir={directionOf(other)} className="text-xl leading-relaxed text-gold-light md:text-2xl">
+            {translate(other, "auth.verse")}
           </p>
+          <p className="text-sm text-on-accent-muted">{t("auth.verseSource")}</p>
         </div>
       </section>
       <main className="flex flex-1 items-center justify-center px-4 py-10 md:px-6">
